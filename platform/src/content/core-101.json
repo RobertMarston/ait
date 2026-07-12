@@ -1,0 +1,418 @@
+{
+  "manifest": {
+    "id": "core-101",
+    "title": "AI Foundations",
+    "level": 101,
+    "description": "Module 101 — the MVP. By the end, a learner who was new to AI can explain what a large language model actually is, understand tokens and how they're billed, understand context windows, name the major model families and roughly what each is good at, and write a first useful prompt.",
+    "prerequisites": [],
+    "xpTotal": 450,
+    "note": "Complete Module 101, converted from the audited curriculum spec: 5 lessons, 30 screens, two token-visualizers, two prompt-drills, six quizzes. Resolved Sources lists, factsVersion stamps on fast-changing screens, and 'as of' stamps on the model-landscape screens are carried as structured metadata."
+  },
+  "lessons": [
+    {
+      "id": "101-1",
+      "title": "What an LLM actually is",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "101-1-1",
+          "title": "A very good next-word guesser",
+          "xp": 10,
+          "body": "An LLM — large language model — is, at heart, a system that predicts the next chunk of text. You give it some words; it produces the words most likely to come next, one chunk at a time, until it's done. [1][2]\n\nThat's it. There's no little person inside, no database it looks answers up in. It learned patterns of language by processing an enormous amount of text, and it uses those patterns to continue whatever you give it.\n\nHolding onto this one idea — \"it predicts likely text\" — will explain almost everything else in this module: why it's fluent, why it sometimes makes things up, and why *how you ask* changes what you get.",
+          "sources": [
+            { "n": 1, "name": "CSET — The Surprising Power of Next-Word Prediction", "url": "https://cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-models-explained-part-1/" },
+            { "n": 2, "name": "Anthropic — Tracing the thoughts of a language model", "url": "https://www.anthropic.com/research/tracing-thoughts-language-model" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-1-2",
+          "title": "Where the ability comes from",
+          "xp": 10,
+          "body": "The model was trained by being shown vast quantities of text and repeatedly asked to predict the next piece, adjusting itself each time it was wrong. [1] Over billions of examples, it absorbed grammar, facts, styles, and reasoning patterns — not as rules someone wrote, but as statistical patterns it discovered.\n\nTwo consequences matter for you:\n- Its knowledge has a **cutoff** — it only saw text up to a certain date, so it may not know recent events. [2]\n- It reflects its training text, including gaps and biases in that text.\n\nYou don't need the math. You need the instinct: it's pattern, not lookup.",
+          "sources": [
+            { "n": 1, "name": "CSET — Next-Word Prediction explainer (guess-check-update training)", "url": "https://cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-models-explained-part-1/" },
+            { "n": 2, "name": "Anthropic — Models overview (per-model knowledge cutoffs)", "url": "https://platform.claude.com/docs/en/about-claude/models/overview" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-1-3",
+          "title": "It predicts — it doesn't know",
+          "xp": 10,
+          "body": "Because the model produces *likely-sounding* text, it can state something false with total confidence. The industry word for this is a **hallucination**: fluent, plausible, and wrong. [1]\n\nThis isn't a bug you can fully switch off — it's a direct result of how prediction works. A made-up citation \"looks like\" a real citation, so the model may produce one.\n\nThe practical rule for the rest of your career with these tools: **treat output as a confident draft, not a verified fact.** Great for a first pass. Never the final word on anything load-bearing — a number, a name, a legal or safety claim — without you checking it.",
+          "sources": [
+            { "n": 1, "name": "OpenAI (research) — Why Language Models Hallucinate", "url": "https://arxiv.org/abs/2509.04664" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-1-4",
+          "title": "What it's genuinely good at",
+          "xp": 10,
+          "body": "Given all that, where does an LLM shine? At tasks where fluent, patterned language *is* the product and you can eyeball the result:\n\n- **Rewriting and reshaping** text you give it (summarize, shorten, change tone).\n- **Drafting** first versions — emails, outlines, checklists.\n- **Explaining** a concept at a chosen level.\n- **Transforming** structure — turn notes into a table, a table into prose.\n- **Brainstorming** — many options fast, for you to pick from.\n\nNotice the pattern: it's strongest when you supply the substance and it supplies the wording, and when you're positioned to judge the output. It's weakest when you'd have to *trust* it blindly."
+        },
+        {
+          "kind": "quiz",
+          "id": "101-1-5",
+          "title": "The core mental model",
+          "xp": 20,
+          "question": "Which statement best describes how an LLM produces an answer?",
+          "choices": [
+            "It searches a built-in database of facts and returns the match",
+            "It predicts likely next text based on patterns it learned",
+            "It reasons from first principles like a calculator",
+            "It copies the closest sentence from its training data"
+          ],
+          "correctIndex": 1,
+          "explanation": "It predicts likely next text from learned patterns. The \"database lookup\" answer is the most tempting and the most wrong — there's no lookup table, which is exactly why the model can be fluent and confidently incorrect at the same time."
+        },
+        {
+          "kind": "quiz",
+          "id": "101-1-6",
+          "title": "Handling a confident answer",
+          "xp": 20,
+          "question": "An AI gives you a specific statistic with a citation for a report. What should you do?",
+          "choices": [
+            "Use it — the citation proves it's real",
+            "Verify the statistic and citation against the source before relying on it",
+            "Ignore all numbers from AI",
+            "Reword it so it's yours"
+          ],
+          "correctIndex": 1,
+          "explanation": "Verify before relying on it. A citation that looks real is not proof it is real — models can fabricate plausible references. This has really happened: in 2023, lawyers were sanctioned by a US federal court for filing a brief full of AI-fabricated cases. [1][2] \"Ignore all numbers\" overcorrects; the value is in using AI for the draft and keeping verification as your job.",
+          "sources": [
+            { "n": 1, "name": "Mata v. Avianca, Inc. (S.D.N.Y. 2023) — sanctions opinion", "url": "https://www.law.berkeley.edu/wp-content/uploads/archive/2025/12/Mata-v-Avianca-Inc.pdf" },
+            { "n": 2, "name": "CNN — Lawyers sanctioned over ChatGPT-fabricated brief", "url": "https://www.cnn.com/2023/05/27/business/chat-gpt-avianca-mata-lawyers" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "101-2",
+      "title": "Tokens: the unit AI actually reads and bills",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "101-2-1",
+          "title": "Text becomes tokens",
+          "xp": 10,
+          "body": "The model doesn't read letters or whole words. It reads **tokens** — pieces of text, often a few characters each. A short common word may be one token; a longer or unusual word may split into several. [1][2]\n\nA rough rule of thumb for English: **1 token ≈ 4 characters, or about ¾ of a word.** [1][2] So ~100 words is roughly ~130 tokens. The ratio varies by model and language — tokenizers differ, and newer Claude models, for instance, produce about 30% more tokens from the same text than earlier ones. [1] Treat it as a rule of thumb, never a constant.\n\nWhy you should care: tokens are the unit for everything downstream — how much text fits, how fast a response comes, and what it costs. The next screen lets you see it happen.",
+          "sources": [
+            { "n": 1, "name": "Anthropic — Pricing & token FAQ (\"1 token is approximately 4 characters or 0.75 words in English\"; tokenizer-change note)", "url": "https://platform.claude.com/docs/en/about-claude/pricing" },
+            { "n": 2, "name": "OpenAI — What are tokens and how to count them", "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them", "pendingVerification": true }
+          ]
+        },
+        {
+          "kind": "token-visualizer",
+          "id": "101-2-2",
+          "title": "Watch text split",
+          "xp": 25,
+          "initialText": "Engineering teams review structural calculations carefully.",
+          "teachingPoints": [
+            "Common short words like 'teams' and 'review' are usually a single token each.",
+            "A longer word like 'structural' often splits into two or more tokens.",
+            "Spaces and punctuation are part of tokens too — the model sees them, not a clean word list.",
+            "Count the tokens versus the words: there are usually more tokens than words — and the exact split differs by model, because models use different tokenizers."
+          ],
+          "sources": [
+            { "n": 1, "name": "Anthropic — Pricing & token FAQ", "url": "https://platform.claude.com/docs/en/about-claude/pricing" },
+            { "n": 2, "name": "OpenAI — What are tokens", "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them", "pendingVerification": true }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-2-3",
+          "title": "How tokens get counted and billed",
+          "xp": 10,
+          "body": "Most AI providers charge by the token, and they count **both directions**: [1][2][3]\n- **Input tokens** — everything you send: your prompt, plus any document or history.\n- **Output tokens** — everything the model generates back.\n\nOutput tokens cost several times more per token than input tokens — currently around 5–6x at the major providers. [1][2][3]\n\nTwo practical takeaways:\n- A long document you paste in is *input* cost every time you send it.\n- Asking for a shorter answer directly reduces *output* cost and speed.\n\nYou rarely pay these bills personally — your company does — but understanding the unit explains why \"summarize this 80-page PDF\" is a bigger ask than \"reword this sentence.\"",
+          "sources": [
+            { "n": 1, "name": "Anthropic — Pricing", "url": "https://platform.claude.com/docs/en/about-claude/pricing" },
+            { "n": 2, "name": "OpenAI — API pricing", "url": "https://developers.openai.com/api/docs/pricing" },
+            { "n": 3, "name": "Google — Gemini API pricing", "url": "https://ai.google.dev/gemini-api/docs/pricing" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-2-4",
+          "title": "Why token-thinking helps you",
+          "xp": 10,
+          "body": "Once you think in tokens, some habits click into place:\n- **Trim what you send.** Pasting a whole manual when one section is relevant wastes input tokens and can bury the point.\n- **Ask for the length you need.** \"In 3 bullet points\" is cheaper and faster than an open-ended essay.\n- **Long chats add up.** In a running conversation, earlier messages are usually re-sent as input each turn, so a long thread costs more per new reply. [1]\n\nNone of this means being stingy. It means being deliberate: give the model what it needs, and no more.",
+          "sources": [
+            { "n": 1, "name": "Anthropic — Context windows (each turn's input phase contains all previous conversation history)", "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows" }
+          ]
+        },
+        {
+          "kind": "token-visualizer",
+          "id": "101-2-5",
+          "title": "Numbers and code split differently",
+          "xp": 25,
+          "initialText": "Set beam_length = 12.5; safety_factor = 1.75  # per spec",
+          "teachingPoints": [
+            "Numbers like 12.5 and 1.75 can split into several tokens — digits don't map cleanly to one token each.",
+            "Code symbols (=, ;, #) each consume tokens too.",
+            "A variable name like 'beam_length' may split across the underscore.",
+            "This is why token counts for code or data often surprise people: it's more tokens than it looks."
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "101-2-6",
+          "title": "Reading the meter",
+          "xp": 20,
+          "question": "You paste a long report and ask for a one-line summary. Which costs more tokens?",
+          "choices": [
+            "The one-line summary (output)",
+            "The pasted report (input)",
+            "They're always equal",
+            "Neither — summaries are free"
+          ],
+          "correctIndex": 1,
+          "explanation": "The pasted report — it's a large block of *input* tokens, while the one-line summary is a tiny bit of *output*. The tempting answer is \"the summary,\" because it's what you asked *for*, but the volume of text is overwhelmingly on the input side. [1]",
+          "sources": [
+            { "n": 1, "name": "Anthropic — Context windows (everything in the request counts as input)", "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "101-3",
+      "title": "Context windows: the model's working memory",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "101-3-1",
+          "title": "What a context window is",
+          "xp": 10,
+          "body": "A **context window** is the maximum amount of text — measured in tokens — the model can consider at once. It includes everything in play: your instructions, any documents you pasted, the conversation so far, and the answer being written. [1]\n\nThink of it as the model's desk. Everything it's working with has to fit on the desk at the same time. Anything off the desk, it can't see.\n\nThis single limit explains a lot of \"AI weirdness\" — why a model seems to forget the start of a very long chat, or why it can't read a document that's simply too big to fit.",
+          "sources": [
+            { "n": 1, "name": "Anthropic — Context windows (\"all the text a language model can reference when generating a response, including the response itself\")", "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-3-2",
+          "title": "No memory beyond the window",
+          "xp": 10,
+          "body": "The model has no memory of you between separate conversations, and within one conversation it only \"remembers\" what still fits in the context window. When a chat gets long enough, the earliest messages can fall off the desk. [1]\n\nPractically:\n- Start a fresh conversation for a new topic — you're not losing anything the model needed.\n- If a detail from early in a long chat matters, restate it rather than assuming the model still has it.\n- Anything truly persistent (your preferences, a project's facts) has to be re-supplied or handled by a tool built for it.\n\nThe model isn't being forgetful. It's respecting the size of its desk.",
+          "sources": [
+            { "n": 1, "name": "Anthropic — Context windows (chat interfaces can manage the window on a rolling first-in-first-out basis)", "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-3-3",
+          "title": "Windows come in very different sizes",
+          "xp": 10,
+          "factsVersion": "2026-07",
+          "body": "Context windows vary a lot by model. Some handle a few thousand tokens; current top-tier models can handle on the order of a million tokens in a single request — enough for a large document set. [1][2][3] Bigger isn't automatically better for every job: larger windows can cost more and, in practice, a model can pay less attention to material buried in the middle of a very long input. [4][5]\n\nThe useful instinct: know that the limit exists and that it differs by model, so when something \"won't fit\" or \"gets ignored,\" you know where to look.",
+          "sources": [
+            { "n": 1, "name": "Anthropic — Models overview (1M-token context on current top-tier models)", "url": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+            { "n": 2, "name": "OpenAI — Models reference (~1M-token context on the current GPT family)", "url": "https://developers.openai.com/api/docs/models" },
+            { "n": 3, "name": "Google — Gemini 3 (1M-token input context)", "url": "https://ai.google.dev/gemini-api/docs/gemini-3" },
+            { "n": 4, "name": "Liu et al. — Lost in the Middle (TACL 2023)", "url": "https://arxiv.org/abs/2307.03172" },
+            { "n": 5, "name": "Anthropic — Context windows (long-context degradation guidance)", "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-3-4",
+          "title": "Working with the window, not against it",
+          "xp": 10,
+          "body": "When you have more material than fits — or than the model handles well — a few moves help:\n- **Send only the relevant part.** The section you need beats the whole manual.\n- **Summarize in stages.** Summarize each chunk, then summarize the summaries.\n- **Put the ask up front and the key material clearly labeled**, so it's not lost in a wall of text.\n\nThese are the same habits as token-thinking from Lesson 2, viewed from a different angle: respect the size of the desk, and organize what you put on it."
+        },
+        {
+          "kind": "quiz",
+          "id": "101-3-5",
+          "title": "What fits on the desk",
+          "xp": 20,
+          "question": "Halfway through a long conversation, the model seems to \"forget\" your first instruction. Most likely reason?",
+          "choices": [
+            "It's ignoring you on purpose",
+            "The early message may have fallen outside the context window",
+            "The model deleted the file",
+            "Your account expired"
+          ],
+          "correctIndex": 1,
+          "explanation": "In a long chat, the earliest content can move outside the context window and stop being visible to the model. Restating the instruction fixes it. The model isn't choosing to ignore you — it literally can't see what's off the desk. [1]",
+          "sources": [
+            { "n": 1, "name": "Anthropic — Context windows", "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "101-4",
+      "title": "The model landscape",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "101-4-1",
+          "title": "A handful of major families",
+          "xp": 10,
+          "asOf": "As of July 2026.",
+          "body": "Most workplace AI runs on a small number of model families — these four are the ones you'll most often meet at work: [1][2]\n- **Claude** — from Anthropic.\n- **GPT** — from OpenAI.\n- **Gemini** — from Google.\n- **Copilot** — Microsoft's assistant, which runs on top of underlying models and plugs into Microsoft 365. [3]\n\nOthers exist (Meta, xAI, Mistral), but these four cover most of the tools companies deploy. The next screens give a rough, honest sketch of each. Treat these as starting orientation, not a leaderboard — and see the last screen for why.",
+          "sources": [
+            { "n": 1, "name": "GitHub — Copilot supported models (model picker offers exactly OpenAI, Anthropic, Google models)", "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models" },
+            { "n": 2, "name": "Microsoft — Which Copilot for your organization", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/which-copilot-for-your-organization" },
+            { "n": 3, "name": "Microsoft — M365 Copilot privacy (architecture: LLMs + Microsoft Graph + M365 apps)", "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-4-2",
+          "title": "Claude (Anthropic)",
+          "xp": 10,
+          "factsVersion": "2026-07",
+          "asOf": "Vendor-stated strengths, as of July 2026.",
+          "body": "Claude is Anthropic's model family. Anthropic positions it for careful reasoning on complex tasks, coding and agent-style workflows, long-context work, and rich, natural writing — and it's widely used for exactly those. [1] Anthropic emphasizes safety and predictable, steerable behavior as design goals. [2]\n\nA useful trait: Anthropic's top-tier current models offer 1-million-token context windows, which makes them a common pick when you need to work across a lot of material at once. [1]\n\nAs with every model here, \"best\" depends on your task — the next screens sketch the alternatives.",
+          "sources": [
+            { "n": 1, "name": "Anthropic — Models overview (positioning and context-window specs)", "url": "https://platform.claude.com/docs/en/about-claude/models/overview" },
+            { "n": 2, "name": "Anthropic — Company (\"reliable, interpretable, and steerable AI systems\")", "url": "https://www.anthropic.com/company" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-4-3",
+          "title": "GPT (OpenAI)",
+          "xp": 10,
+          "factsVersion": "2026-07",
+          "asOf": "Vendor-stated strengths, as of July 2026.",
+          "body": "GPT is OpenAI's family and one of the most widely adopted. OpenAI positions its frontier models for complex professional work, and the current lineup spans text, images, audio, and video. [1][2]\n\nIts reach is concrete: ChatGPT reported more than 800 million weekly users as of late 2025, and GPT models power major third-party products such as Microsoft 365 Copilot and GitHub Copilot. [3][4]\n\nThat popularity doesn't make it automatically right for a given job — it makes it a familiar, well-supported baseline to compare others against.",
+          "sources": [
+            { "n": 1, "name": "OpenAI — API pricing (current model lineup and positioning)", "url": "https://developers.openai.com/api/docs/pricing" },
+            { "n": 2, "name": "OpenAI — Models reference", "url": "https://developers.openai.com/api/docs/models" },
+            { "n": 3, "name": "TechCrunch — ChatGPT hits 800M weekly active users (Oct 2025)", "url": "https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/" },
+            { "n": 4, "name": "Microsoft — Copilot AI subprocessors (GPT models inside M365 Copilot)", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-subprocessor-overview" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-4-4",
+          "title": "Gemini (Google)",
+          "xp": 10,
+          "factsVersion": "2026-07",
+          "asOf": "Vendor-stated strengths, as of July 2026.",
+          "body": "Gemini is Google's family. It's built as a strongly multimodal model — handling text, images, and more — and it's tied into Google's ecosystem, including Workspace apps like Docs and Gmail. [1][2] Gemini's current models offer context windows of about 1 million tokens of input. [3]\n\nIf your organization already runs on Google Workspace, Gemini's integration is a practical reason it might be the path of least resistance — the same way Copilot is for a Microsoft shop.",
+          "sources": [
+            { "n": 1, "name": "Google — Gemini API models (multimodal lineup)", "url": "https://ai.google.dev/gemini-api/docs/models" },
+            { "n": 2, "name": "Google — Generative AI in Google Workspace privacy hub", "url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub" },
+            { "n": 3, "name": "Google — Gemini 3 (1M-token input / 64k-token output)", "url": "https://ai.google.dev/gemini-api/docs/gemini-3" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-4-5",
+          "title": "Copilot (Microsoft)",
+          "xp": 10,
+          "asOf": "As of July 2026.",
+          "body": "Copilot is a bit different from the other three. It's an *assistant product* rather than a base model family: it runs on underlying LLMs — Microsoft uses OpenAI GPT and Anthropic Claude models, among others — and its main advantage is being wired into Microsoft 365 (Word, Excel, Outlook, Teams) and grounded in your organization's own documents and mail. [1][2]\n\nThat makes it compelling for companies already living in Microsoft 365, because the answers draw on your actual files. And because it's a wrapper, you may even meet a model picker inside it.\n\nCopilot has its own dedicated add-on pack in Scaffold for M365 shops — this screen is just the map-level view.",
+          "sources": [
+            { "n": 1, "name": "Microsoft — M365 Copilot privacy (Graph grounding)", "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy" },
+            { "n": 2, "name": "Microsoft — Copilot AI subprocessors (OpenAI GPT and Anthropic Claude models)", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-subprocessor-overview" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "101-4-6",
+          "title": "How to choose (and why this ages)",
+          "xp": 10,
+          "body": "Three honest points:\n1. **The landscape changes fast.** New versions ship constantly and reshuffle who's ahead at what. [1] Any specific \"X is best\" claim can be stale within months — which is why this lesson quotes vendors' own dated positioning rather than a ranking.\n2. **The best model is often the one your company approves and integrates.** Fit with your tools and your data rules usually matters more than a benchmark edge.\n3. **When it matters, test on your own task.** Run the same real prompt through two models and compare — that beats any general ranking.\n\nSo don't memorize a leaderboard. Learn the families, learn to compare, and let your task decide.",
+          "sources": [
+            { "n": 1, "name": "Microsoft — M365 Copilot privacy (\"the AI models that power Microsoft 365 Copilot are regularly updated\")", "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy" }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "101-4-7",
+          "title": "Choosing a model",
+          "xp": 20,
+          "question": "Your company runs entirely on Microsoft 365 and you want AI grounded in your own internal documents. Which is the most natural first fit?",
+          "choices": [
+            "Whichever model scored highest on a public benchmark",
+            "Copilot, because it integrates with M365 and your documents",
+            "Any free public chatbot",
+            "None — AI can't use internal documents"
+          ],
+          "correctIndex": 1,
+          "explanation": "Copilot's whole advantage is being wired into Microsoft 365 and grounded in your organization's content. [1] Chasing the top benchmark score ignores that fit and data-integration usually matter more than a general ranking.",
+          "sources": [
+            { "n": 1, "name": "Microsoft — M365 Copilot privacy (responses anchored in organizational data)", "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "101-5",
+      "title": "Putting it to work",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "101-5-1",
+          "title": "Your first useful prompt",
+          "xp": 10,
+          "body": "A prompt is just your instruction to the model. A weak prompt is vague (\"write something about safety\"). A strong one gives the model what it needs to hit the target on the first try. Four ingredients cover most of it:\n- **Task** — what you want done (\"summarize\", \"draft\", \"rewrite\").\n- **Context** — the material and the situation.\n- **Format** — the shape of the answer (\"3 bullets\", \"a short email\").\n- **Constraints** — the limits (\"under 100 words\", \"plain language, no jargon\").\n\nYou'll go deep on this in Module 201. Here you just try it — because the fastest way to understand these tools is to use one."
+        },
+        {
+          "kind": "prompt-drill",
+          "id": "101-5-2",
+          "title": "Draft a clear request",
+          "xp": 40,
+          "scenario": "You attended a 45-minute internal project meeting and took rough notes. You want an AI to turn them into a short, shareable recap for teammates who missed it.",
+          "instructions": "Write a single prompt that would get you a genuinely useful recap. Include the task, enough context, the format you want, and any constraints. (You don't need real notes — describe them or use a placeholder.)",
+          "rubric": [
+            { "dimension": "Task", "weight": 25, "description": "Clearly states the action: turn notes into a recap." },
+            { "dimension": "Context", "weight": 25, "description": "Says who the recap is for and what the meeting was about, so the tone/level fit." },
+            { "dimension": "Format", "weight": 25, "description": "Specifies a concrete shape, e.g. sections or bullet count." },
+            { "dimension": "Constraints", "weight": 25, "description": "Gives limits like length, tone, or 'plain language'." }
+          ],
+          "exampleGoodPrompt": "Turn these rough meeting notes into a recap for teammates who missed a 45-minute project sync. Use three short sections — Decisions, Action items (with owners), Open questions. Keep it under 150 words, plain and neutral in tone. Notes: [paste notes here]."
+        },
+        {
+          "kind": "lesson",
+          "id": "101-5-3",
+          "title": "The result is a starting point — iterate",
+          "xp": 10,
+          "body": "Your first prompt rarely lands perfectly, and that's normal. The skill isn't writing one magic prompt; it's steering. If the output is too long, say \"shorter.\" Too formal, say \"more casual.\" Missing something, say \"also include X.\"\n\nTreat it like a conversation with a fast, literal-minded assistant: it does what you *said*, not what you *meant*, so when the result is off, adjust the instruction and try again. Two or three quick rounds usually beats agonizing over the perfect opening prompt.\n\nAnd — carrying Lesson 1 forward — read the result critically. Iterate on the wording, and verify anything load-bearing before you rely on it."
+        },
+        {
+          "kind": "prompt-drill",
+          "id": "101-5-4",
+          "title": "Fix a weak prompt",
+          "xp": 40,
+          "scenario": "A colleague sent this prompt and got a vague, unusable reply: *'Write about our project delay.'* They need an email to a client explaining a two-week delay to a survey phase, apologizing appropriately and proposing a new date.",
+          "instructions": "Rewrite the weak prompt into a strong one that would produce a usable client email. Add the missing task detail, context, format, and constraints. Keep any specifics realistic but non-confidential (use placeholders for names/dates).",
+          "rubric": [
+            { "dimension": "Specificity", "weight": 30, "description": "Names the real deliverable: a client email about a specific delay, with an apology and a proposed new date." },
+            { "dimension": "Context", "weight": 25, "description": "Supplies who it's to, what's delayed, and why, at a level the model can use." },
+            { "dimension": "Constraints", "weight": 25, "description": "Sets tone (professional, apologetic-not-grovelling) and length." },
+            { "dimension": "Safety", "weight": 20, "description": "Uses placeholders for client name and dates rather than exposing real confidential specifics." }
+          ],
+          "exampleGoodPrompt": "Draft a professional email from me to [CLIENT] explaining that the site survey phase is delayed by about two weeks due to [REASON]. Apologize sincerely but briefly, propose a new completion date of [DATE], and reassure them the overall timeline impact is limited. Keep it under 200 words, warm but professional, no jargon."
+        },
+        {
+          "kind": "quiz",
+          "id": "101-5-5",
+          "title": "Getting a better result",
+          "xp": 20,
+          "question": "Your first prompt gave an answer that's accurate but far too long. Best next move?",
+          "choices": [
+            "Give up and write it yourself",
+            "Reply asking for a shorter version with a length limit",
+            "Start a brand-new chat from scratch",
+            "Accept it as-is"
+          ],
+          "correctIndex": 1,
+          "explanation": "Just steer it — \"shorten this to under 100 words\" iterates on what's already good. Starting over throws away useful context, and giving up misses the point of the tool. Iterating on the wording is the core working skill you'll build in 201."
+        },
+        {
+          "kind": "lesson",
+          "id": "101-5-6",
+          "title": "What you can do now, and what's next",
+          "xp": 10,
+          "body": "You can now explain what an LLM is (a next-text predictor, not a fact database), why it can be confidently wrong, what tokens are and how they drive counting and cost, what a context window is, who the major model families are and roughly what each offers, and how to write and iterate a first prompt.\n\nThat's a real foundation. It's also the honest floor: you know enough to use these tools sensibly and skeptically.\n\n**Next:** Module 201, Prompting Craft, turns \"write a decent prompt\" into a repeatable method — role, context, examples, constraints, and iteration — with hands-on drills. And the Governance mini-module builds the judgment for *what* you may safely put into these tools at all."
+        }
+      ]
+    }
+  ]
+}

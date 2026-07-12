@@ -33,12 +33,51 @@ export const rubricDimensionSchema = z.object({
 });
 export type RubricDimension = z.infer<typeof rubricDimensionSchema>;
 
-/** Fields shared by every screen kind. */
+/**
+ * A resolved citation for a screen. Produced when the Research & Validation
+ * audit resolves an inline `[CITE: ...]` marker into a numbered reference. The
+ * numbered `[n]` markers stay inline in the screen prose; this list renders as a
+ * footnote panel (see content-model.md §2.1) and does not count against the
+ * lesson word budget. `pendingVerification` flags a source that could not be
+ * machine-verified (it 403s automated fetching) and belongs on the
+ * pre-publication checklist.
+ */
+export const sourceSchema = z.object({
+  n: z.number().int().positive(),
+  name: z.string().min(1),
+  url: z.string().min(1),
+  pendingVerification: z.boolean().optional(),
+});
+export type Source = z.infer<typeof sourceSchema>;
+
+/**
+ * Fields shared by every screen kind.
+ *
+ * The audit-metadata fields (`sources`, `factsVersion`, `asOf`) are optional and
+ * additive, so packs authored before they existed (e.g. `sample-101.json`) still
+ * validate. They live on the shared base rather than a single kind because any
+ * screen can carry citations or a freshness stamp.
+ */
 const screenBase = {
   id: z.string().min(1),
   title: z.string().min(1),
   /** XP awarded for completing this screen. */
   xp: z.number().int().nonnegative(),
+  /** Resolved Sources list rendered as a footnote panel. */
+  sources: z.array(sourceSchema).optional(),
+  /**
+   * `YYYY-MM` stamp on fast-changing screens (model specs, pricing multiples).
+   * Puts the screen on the quarterly refresh list.
+   */
+  factsVersion: z
+    .string()
+    .regex(/^\d{4}-\d{2}$/, "factsVersion must be formatted YYYY-MM")
+    .optional(),
+  /**
+   * Visible "as of" attribution for vendor-positioning claims, e.g.
+   * "As of July 2026." or "Vendor-stated strengths, as of July 2026."
+   */
+  asOf: z.string().min(1).optional(),
 };
 
 /** A read-only teaching screen rendered from markdown. */
@@ -104,6 +143,12 @@ export const manifestSchema = z.object({
   prerequisites: z.array(z.string().min(1)),
   /** Total XP available across all screens in the pack. */
   xpTotal: z.number().int().nonnegative(),
+  /**
+   * Optional editorial note about the pack (e.g. that it is a preview subset of
+   * a larger module, or an early-shipping bridge). Additive and optional so it
+   * does not disturb existing packs.
+   */
+  note: z.string().min(1).optional(),
 });
 export type Manifest = z.infer<typeof manifestSchema>;
 
