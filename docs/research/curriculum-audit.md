@@ -1,0 +1,241 @@
+# Curriculum Citation Audit — [CITE] Marker Resolution
+
+**Auditor:** Research & Validation. **Audit date:** 2026-07-12. **Basis:** `C:\ait\docs\research\dossier.md` (dossier section IDs referenced as §n.n) plus sources fetched during this audit and added to the dossier.
+
+**Inventory note:** grep found 48 `[CITE:` occurrences across the five files. Three are authoring-template examples, not claims (module-101.md line 18 `[CITE: ...]`; content-model.md lines 44 and 162). **45 substantive markers audited below.** Verdicts: SUPPORTED / NEEDS REVISION / UNSUPPORTED / CONTESTED.
+
+---
+
+## module-101.md (28 markers)
+
+### M1 — 101-1-1 (line 27)
+- **Claim:** "large language models generate text by predicting the next token given the preceding tokens"
+- **Verdict: SUPPORTED.** §1.1, §1.2. Sources: https://cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-models-explained-part-1/ ; https://www.anthropic.com/research/tracing-thoughts-language-model
+
+### M2 — 101-1-2 (line 41)
+- **Claim:** "LLMs are trained on large text corpora using next-token prediction with gradient-based optimization"
+- **Verdict: SUPPORTED.** §1.3 (CSET explainer describes guess-check-update via backpropagation). Source: CSET URL above. The lesson's plain-language rendering ("adjusting itself each time it was wrong") is accurate.
+
+### M3 — 101-1-2 (line 47)
+- **Claim:** "LLMs have a training-data cutoff date after which they lack built-in knowledge"
+- **Verdict: SUPPORTED.** §4.1 (Anthropic publishes per-model "reliable knowledge cutoff" and "training data cutoff"). Source: https://platform.claude.com/docs/en/about-claude/models/overview
+
+### M4 — 101-1-3 (line 57)
+- **Claim:** "LLMs can generate confident but factually incorrect output, commonly called hallucination"
+- **Verdict: SUPPORTED.** §1.5 (OpenAI research: hallucinations "arise through natural statistical pressures" of training). Source: https://arxiv.org/abs/2509.04664. The lesson's "not a bug you can fully switch off — a direct result of how prediction works" matches the paper's thesis precisely.
+
+### M5 — 101-1-6 (line 100)
+- **Claim:** "LLMs can fabricate citations that appear authentic"
+- **Verdict: SUPPORTED.** §1.6a — canonical documented case: Mata v. Avianca (S.D.N.Y. 2023), $5,000 sanctions for a ChatGPT-fabricated brief. Sources: https://www.law.berkeley.edu/wp-content/uploads/archive/2025/12/Mata-v-Avianca-Inc.pdf ; https://www.cnn.com/2023/05/27/business/chat-gpt-avianca-mata-lawyers. Optional enrichment: the case makes a memorable one-line example for this screen.
+
+### M6 — 101-2-1 (line 112)
+- **Claim:** "tokenizers split text into subword units; common words are often single tokens while rarer words split into multiple tokens"
+- **Verdict: SUPPORTED.** §2.1, §2.5. Sources: https://platform.claude.com/docs/en/about-claude/pricing (FAQ) ; https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them (note: OpenAI page 403s to automated fetch; snippet-corroborated — browser-verify before ship).
+
+### M7 — 101-2-1 (line 115) — **stakeholder-flagged item (1)**
+- **Claim:** "for typical English text, one token corresponds to roughly 4 characters or about 0.75 words"
+- **Verdict: SUPPORTED** — this is near-verbatim official language from both major providers. Anthropic: "1 token is approximately 4 characters or 0.75 words in English" (https://platform.claude.com/docs/en/about-claude/pricing, directly fetched); OpenAI: same figures (help URL above, snippet-corroborated). The lesson's "~100 words ≈ ~130 tokens" is arithmetically consistent (100/0.75 ≈ 133).
+- **Tightening (recommended):** add one clause: the ratio varies by model and language — newer Claude models use a tokenizer producing ~30% more tokens for the same text than earlier ones (§2.4, same pricing page). This also underwrites the token-visualizer teaching points ("usually more tokens than words" — consistent with 0.75 words/token) and the content-model build requirement (see M44). Teach the ratio as "rule of thumb for English, varies by model," never as a constant.
+
+### M8 — 101-2-3 (line 137, first marker)
+- **Claim:** "major AI providers bill per token and price input and output tokens separately"
+- **Verdict: SUPPORTED.** §2.2, §2.5, §4.3. Sources: https://platform.claude.com/docs/en/about-claude/pricing ; https://developers.openai.com/api/docs/pricing ; https://ai.google.dev/gemini-api/docs/pricing (all directly fetched).
+
+### M9 — 101-2-3 (line 137, second marker) — **stakeholder-flagged item (2)**
+- **Claim:** "for major providers, output tokens are typically priced higher per token than input tokens"
+- **Verdict: SUPPORTED** — and stronger than "typically": it holds for every current frontier model at all three API providers as of 2026-07-11/12. Anthropic: 5x (e.g. Opus 4.8 $5/$25). OpenAI: 6x (gpt-5.6-sol $5/$30). Google: 6x (Gemini 3.5 Flash $1.50/$9.00). Same three pricing URLs as M9. Suggested tightened wording: "output tokens cost several times more than input tokens (currently ~5–6x at the major providers)." Volatility: the multiple is FAST-CHANGING; the direction (output > input) has been stable across generations.
+
+### M10 — 101-2-4 (line 155)
+- **Claim:** "in multi-turn chats, prior conversation is typically resent as input tokens on each request"
+- **Verdict: SUPPORTED.** §3.1 — Anthropic: each turn's "input phase contains all previous conversation history plus the current user message"; progressive token accumulation. Source: https://platform.claude.com/docs/en/build-with-claude/context-windows. Nuance (optional, don't overload the screen): prompt caching can cut the *price* of resent history ~90% (§2.3), but the tokens still count — the lesson's cost intuition stands.
+
+### M11 — 101-2-6 (line 179)
+- **Claim:** "providers count input tokens including pasted documents, typically far exceeding a short summary's output tokens"
+- **Verdict: SUPPORTED.** §3.1 (everything in the request counts as input, including documents) + pricing pages for the input/output split. Source: https://platform.claude.com/docs/en/build-with-claude/context-windows. The comparative ("far exceeding") is arithmetic given a long report vs a one-line summary.
+
+### M12 — 101-3-1 (line 190)
+- **Claim:** "a context window is the maximum number of tokens a model can process in a single request, covering prompt, inputs, and output together"
+- **Verdict: SUPPORTED.** §3.1 — near-verbatim from Anthropic: "all the text a language model can reference when generating a response, including the response itself." Source: https://platform.claude.com/docs/en/build-with-claude/context-windows
+
+### M13 — 101-3-2 (line 203)
+- **Claim:** "content exceeding the context window is not available to the model; long conversations can lose earliest turns"
+- **Verdict: SUPPORTED**, with a precision note. First half: directly supported (§3.1). Second half: supported for chat products — Anthropic documents that "chat interfaces such as claude.ai can manage the context window on a rolling 'first in, first out' basis" (same URL). Precision note for the author: behavior varies by surface — raw API calls *error* on overflow rather than silently dropping, and some products *summarize/compact* rather than drop. The lesson's advice (restate important early details) is correct in all three cases; suggested hedge already present ("can fall off").
+
+### M14 — 101-3-3 (line 220)
+- **Claim:** "current leading models offer context windows up to approximately 1 million tokens"
+- **Verdict: SUPPORTED.** §3.3–3.6: Claude Fable 5/Opus 4.8/Sonnet 5 = 1M (official); OpenAI GPT-5.6 family ≈ 1.05M (official); Gemini 3 = 1M input (official). Sources: https://platform.claude.com/docs/en/about-claude/models/overview ; https://developers.openai.com/api/docs/models ; https://ai.google.dev/gemini-api/docs/gemini-3. FAST-CHANGING — quarterly refresh; version-stamp this screen.
+
+### M15 — 101-3-3 (line 222)
+- **Claim:** "models can attend less reliably to information located in the middle of very long inputs ('lost in the middle' effect)"
+- **Verdict: SUPPORTED.** §3.6a: Liu et al. 2023 (TACL) — "performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle." Source: https://arxiv.org/abs/2307.03172. Corroborated by Anthropic's current "context rot" guidance (§3.2, https://platform.claude.com/docs/en/build-with-claude/context-windows). Note: the paper studied 2023-era models; newer models mitigate but Anthropic still documents degradation — the lesson's hedged wording ("can pay less attention") is exactly right.
+
+### M16 — 101-3-5 (line 249)
+- **Claim:** "content beyond the context window is not available to the model"
+- **Verdict: SUPPORTED.** Same basis as M13.
+
+### M17 — 101-4-1 (line 267)
+- **Claim:** "Microsoft Copilot is an assistant built on top of large language models and integrated with Microsoft 365"
+- **Verdict: SUPPORTED.** §4.4, §4.4a. Sources: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy (ms.date 2026-07-09: Copilot coordinates "LLMs + Microsoft Graph content + M365 apps") ; https://learn.microsoft.com/en-us/microsoft-365/copilot/which-copilot-for-your-organization. **Enrichment (see escalation E1):** "large language models" plural is officially confirmed and worth making explicit — M365 Copilot runs Azure OpenAI GPT models *and* Anthropic Claude models (https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-subprocessor-overview).
+
+### M18 — 101-4-1 (line 269)
+- **Claim:** "Anthropic (Claude), OpenAI (GPT), Google (Gemini), and Microsoft (Copilot) are the major providers/model families in common professional use"
+- **Verdict: SUPPORTED** as orientation framing, with tightening. Each is individually sourced (§4.1–4.4); their joint dominance in professional tooling is corroborated by GitHub Copilot's model picker offering exactly OpenAI + Anthropic + Google models (https://docs.github.com/en/copilot/reference/ai-models/supported-models). **Tightening:** avoid implying a measured market-share ranking; "the providers you'll most often meet at work" is defensible, "the major providers" as an exhaustive list is not (Meta, xAI, Mistral exist — §4.5–4.6). The lesson's "a small number of model families from a few providers" framing is fine.
+
+### M19 — 101-4-2 (line 278) — **stakeholder-flagged item (3)**
+- **Claim:** "Claude models are noted for strengths in writing, reasoning, long-context tasks, and coding"
+- **Verdict: SUPPORTED as provider positioning — label it.** Anthropic's own docs claim "top-tier results in reasoning, coding, multilingual tasks, long-context handling, honesty, and image processing" and position the lineup for agentic coding/enterprise work/long-running agents; "engaging, rich, human-like" responses covers the writing claim. Source: https://platform.claude.com/docs/en/about-claude/models/overview. **Required labeling:** these are the vendor's claims, not independent benchmarks (dossier §4.7). Suggested wording: "Anthropic positions Claude for ... and it is widely used for ..." No independent benchmark was verified in this pass — if the team wants third-party rankings, that is a separate research task (see escalation E2).
+
+### M20 — 101-4-2 (line 279)
+- **Claim:** "Anthropic positions Claude around safety and steerability"
+- **Verdict: SUPPORTED.** §4.1a — Anthropic's own language: "reliable, interpretable, and steerable AI systems"; "AI safety as a systematic science"; Public Benefit Corporation for "the responsible development and maintenance of advanced AI for the long-term benefit of humanity." Source: https://www.anthropic.com/company (directly fetched). Correctly framed as positioning in the lesson ("Anthropic emphasizes ... as design goals").
+
+### M21 — 101-4-2 (line 282)
+- **Claim:** "recent Claude models offer context windows up to approximately 1 million tokens"
+- **Verdict: SUPPORTED**, with tightening. Fable 5, Opus 4.8, Sonnet 5: 1M official; but Haiku 4.5 (also current) is 200k. Source: https://platform.claude.com/docs/en/about-claude/models/overview. Suggested wording: "Anthropic's top-tier current models offer 1M-token context windows" (the lesson already says "newer Claude models," which is acceptable; "top-tier" is safer). FAST-CHANGING — quarterly.
+
+### M22 — 101-4-3 (line 292) — **stakeholder-flagged item (3)**
+- **Claim:** "OpenAI's GPT models are broadly capable generalists with a large surrounding ecosystem and multimodal features"
+- **Verdict: SUPPORTED** (mixed spec + positioning — label the positioning part). Spec: the current lineup spans text (GPT-5.6 family), image (gpt-image-2), audio/realtime (gpt-realtime-2.1), and video (sora-2) — https://developers.openai.com/api/docs/pricing and /models (directly fetched). "Frontier model for complex professional work" is OpenAI's own positioning for gpt-5.6-sol. Ecosystem breadth is corroborated by third-party integration (e.g. GPT models inside GitHub Copilot and M365 Copilot — official Microsoft/GitHub pages in dossier §4.4).
+
+### M23 — 101-4-3 (line 295)
+- **Claim:** "GPT models are among the most widely deployed and integrated into third-party applications"
+- **Verdict: NEEDS REVISION.** Directionally right but the comparative superlative lacks a comparative source. What IS sourced: ChatGPT hit 800M weekly active users (OpenAI DevDay announcement, 2025-10-06 — https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/), and GPT models power M365 Copilot and GitHub Copilot (official Microsoft/GitHub pages, dossier §4.4). **Corrected wording:** "ChatGPT reports hundreds of millions of weekly users (800M+ as of late 2025), and GPT models power major third-party products such as Microsoft 365 Copilot and GitHub Copilot." Drop or soften "among the *most* widely deployed" unless a comparative source is added. FAST-CHANGING — the user figure grows; quarterly refresh.
+
+### M24 — 101-4-4 (line 305, first marker)
+- **Claim:** "Google's Gemini is a multimodal model family integrated with Google Workspace"
+- **Verdict: SUPPORTED.** §4.3 (multimodal lineup incl. image/video/audio lines) + §6.7 (Gemini in Google Workspace is an official product with its own privacy hub). Sources: https://ai.google.dev/gemini-api/docs/models ; https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub
+
+### M25 — 101-4-4 (line 305, second marker)
+- **Claim:** "Gemini models have offered very large context windows, on the order of up to 1 million or more tokens"
+- **Verdict: NEEDS REVISION.** The current official figure is exactly **1M input / 64k output** for Gemini 3 models (https://ai.google.dev/gemini-api/docs/gemini-3, directly fetched). The "or more" almost certainly traces to the previous-generation Gemini 1.5 Pro's 2M window, which is not on Google's current model pages and was not verified in this pass. **Corrected wording:** "Gemini's current models offer context windows of about 1 million tokens." Dossier §3.5 records this as a resolved CONTESTED point (a third-party source claimed 2M for Gemini 3.1 Pro; official page says 1M — teach the official number). FAST-CHANGING — quarterly.
+
+### M26 — 101-4-5 (line 317)
+- **Claim:** "Microsoft 365 Copilot is grounded in organizational Microsoft 365 content via Microsoft Graph"
+- **Verdict: SUPPORTED.** §4.4a — official: Copilot "accesses content and context through Microsoft Graph" and generates "responses anchored in your organizational data." Source: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy (ms.date 2026-07-09). **Enrichment (escalation E1):** the screen says Copilot "runs on underlying LLMs" — accurate; consider one clause noting those include both OpenAI GPT and Anthropic Claude models (officially documented), since learners will meet the model picker in real products.
+
+### M27 — 101-4-6 (line 330)
+- **Claim:** "leading AI models are updated frequently, changing relative capabilities over time"
+- **Verdict: SUPPORTED.** §4.7 and the dossier's own audit trail (multiple lineup changes within weeks of the research window); Microsoft officially documents that "the AI models that power Microsoft 365 Copilot are regularly updated" (https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy). The lesson's aging disclaimer is exactly the right design — keep it.
+
+### M28 — 101-4-7 (line 347)
+- **Claim:** "Microsoft 365 Copilot grounds answers in the organization's M365 content"
+- **Verdict: SUPPORTED.** Same basis as M26.
+
+---
+
+## governance-mini.md (8 markers)
+
+### G1 — Screen G-1 (line 25)
+- **Claim:** "consumer vs enterprise/business tiers of AI providers differ in data retention and whether inputs are used for model training"
+- **Verdict: SUPPORTED** — this is the core, four-provider-corroborated pattern of dossier Area 6. Anthropic: consumer training setting + 5yr/30d retention split vs commercial no-training default (https://www.anthropic.com/news/updates-to-our-consumer-terms ; https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training). OpenAI: consumer trains by default, API/Enterprise does not (https://developers.openai.com/api/docs/guides/your-data ; https://openai.com/enterprise-privacy/ — latter 403-flagged, browser-verify). Google: Gemini Apps "Keep Activity" trains vs Workspace/Vertex no-training (https://support.google.com/gemini/answer/13594961 ; https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub). Microsoft: EDP no-training for work accounts (https://learn.microsoft.com/en-us/microsoft-365/copilot/enterprise-data-protection). FAST-CHANGING (consumer tiers) — quarterly refresh.
+
+### G2 — Screen G-2 (line 45)
+- **Claim:** "PII is subject to data-protection regulations such as GDPR and CCPA that constrain processing and transfer"
+- **Verdict: SUPPORTED.** §6.14. Sources: https://gdpr-info.eu/art-9-gdpr/ (directly fetched; Regulation (EU) 2016/679) ; https://oag.ca.gov/privacy/ccpa (directly fetched, California AG official).
+
+### G3 — Scenario G-3 (line 69)
+- **Claim:** "consumer AI chatbot tiers may retain inputs and use them for model training unless configured otherwise"
+- **Verdict: SUPPORTED** — and well-hedged ("may ... unless configured"). ChatGPT consumer: trains by default, opt-out available (§6.4, 403-flagged official pages). Anthropic consumer: trains when the setting is enabled, 5-year retention (§6.1, directly fetched). Gemini Apps: trains with Keep Activity on; human-reviewed chats kept up to 3 years even after deletion (§6.6, directly fetched). The explanation's "deleting the chat afterward doesn't undo whatever storage or use already happened" is specifically supported by Google's 3-year human-review retention that survives user deletion, and by Samsung's memo point (§6.12). **Keep the hedged wording** — do not strengthen to "consumer tiers train by default" universally; Anthropic's official page frames it as a user choice (default value is CONTESTED press characterization, §6.1 note).
+
+### G4 — Scenario G-4 (line 80)
+- **Claim:** "enterprise AI agreements can contractually exclude customer inputs from training and set retention limits"
+- **Verdict: SUPPORTED.** Anthropic commercial terms + ZDR (§6.2, https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training ; https://platform.claude.com/docs/en/manage-claude/api-and-data-retention); OpenAI Enterprise (§6.4); Microsoft DPA/EDP (§6.8); Google Workspace CDPA (§6.7). Optional nuance for a later 301: litigation holds can override stated deletion windows (NYT v. OpenAI, §6.5 — CONTESTED/monthly-refresh; do not add to this mini-module).
+
+### G5 — Scenario G-5 (line 91)
+- **Claim:** "PII such as job applicant data is regulated under laws like GDPR/CCPA"
+- **Verdict: SUPPORTED.** Same basis as G2 (§6.14). Note: the explanation's re-identification point (employer + dates + school) and the bias/accountability point are presented as reasoning, not cited fact — acceptable as pedagogy. If the team wants a hard source for AI-in-hiring risk, NIST AI RMF's MAP/MEASURE functions and the UW policy's "high-risk uses (hiring, admissions) require a privacy impact assessment" (§6.11, https://it.uw.edu/guides/security-authentication/artificial-intelligence-guidelines/) both serve.
+
+### G6 — Scenario G-8 (line 124)
+- **Claim:** "LLMs can produce confident but incorrect statements ('hallucinations'), including about technical standards"
+- **Verdict: SUPPORTED.** §1.5 (https://arxiv.org/abs/2509.04664). "Including about technical standards" is a straightforward instance of the general mechanism (the paper's point is that plausible-looking specifics are exactly what statistical pressure produces); no standards-specific study needed for this teaching level.
+
+### G7 — Scenario G-9 (line 132)
+- **Claim:** "LLMs can fabricate citations and specific figures that appear authoritative but are wrong"
+- **Verdict: SUPPORTED.** §1.6a — Mata v. Avianca is the precise, documented instance (fabricated cases with fabricated quotations, professionally sanctioned). Sources: court opinion PDF + https://www.cnn.com/2023/05/27/business/chat-gpt-avianca-mata-lawyers. The scenario (engineer about to forward an AI-cited ASTM figure) is a strong analog of the real case; consider a one-line "this has really happened — lawyers were sanctioned for it in 2023" to anchor it.
+
+### G8 — Scenario G-10 (line 143)
+- **Claim:** "health information is treated as a special/sensitive category under regulations such as GDPR and HIPAA"
+- **Verdict: SUPPORTED.** GDPR Art. 9 explicitly lists "data concerning health" among special categories with processing prohibited absent conditions (https://gdpr-info.eu/art-9-gdpr/, directly fetched). HIPAA Privacy Rule protects individually identifiable health information (https://www.hhs.gov/hipaa/for-professionals/privacy/index.html — **403-flagged:** canonical URL, content well-established, browser-verify before ship).
+
+---
+
+## addon-copilot-outline.md (6 markers)
+
+### C1 — Positioning (line 11)
+- **Claim:** "Microsoft Copilot is built on top of large language models and adds retrieval over Microsoft 365 organizational data (Microsoft Graph)"
+- **Verdict: NEEDS REVISION (minor, but curriculum-relevant).** The Graph-retrieval half is fully supported (§4.4a). The surrounding prose says Copilot "wraps **an underlying model**" — singular is now officially wrong. Microsoft documents a multi-model architecture: Azure OpenAI GPT models plus Anthropic Claude Opus/Sonnet models as contracted AI subprocessors (Claude selectable in Researcher, Copilot in Excel, Copilot Cowork), plus xAI and Microsoft's own models. **Corrected wording:** "wraps underlying models — Microsoft uses OpenAI GPT and Anthropic Claude models, among others — and adds retrieval over your organization's files and mail via Microsoft Graph." Sources: https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-subprocessor-overview (ms.date 2026-06-03) ; https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy. FAST-CHANGING (which models) — refresh with the add-on's release cycle.
+
+### C2 — Lesson A (line 18)
+- **Claim:** "Microsoft 365 Copilot grounds responses in the user's Microsoft 365 content via Microsoft Graph"
+- **Verdict: SUPPORTED.** §4.4a. Source: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy ("accesses content and context through Microsoft Graph ... responses anchored in your organizational data").
+
+### C3 — Lesson A (line 20)
+- **Claim:** "Microsoft 365 Copilot respects existing user permissions and does not surface content a user lacks access to"
+- **Verdict: SUPPORTED.** Official, near-verbatim: "Microsoft 365 Copilot only surfaces organizational data to which individual users have at least view permissions." Source: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy (ms.date 2026-07-09, directly fetched). Teaching caveat worth one line: Microsoft's same page stresses this is only as good as the org's permission hygiene (over-shared SharePoint content WILL surface) — that's the real-world governance lesson.
+
+### C4 — Lesson A (line 22)
+- **Claim:** "Microsoft's enterprise data protection / commercial data protection terms for Microsoft 365 Copilot"
+- **Verdict: NEEDS REVISION (terminology).** The substance is fully supported: prompts/responses/Graph data not used to train foundation LLMs; DPA coverage; encryption and tenant isolation (§6.8, https://learn.microsoft.com/en-us/microsoft-365/copilot/enterprise-data-protection, ms.date 2026-05-29). But **"commercial data protection" is superseded branding** (the old Bing Chat Enterprise term). Current official term: **Enterprise Data Protection (EDP)**. Also carry the dossier's correction: under EDP, prompts/responses ARE logged and retained for audit/eDiscovery/Purview — the old "prompts are not saved" claim is obsolete. And note the boundary: web queries from Copilot pass to Bing as a separate data controller outside the DPA. **Corrected wording:** "the Enterprise Data Protection commitments that apply (not used for training; logged and retained under your organization's compliance controls)."
+
+### C5 — Lesson B (line 27)
+- **Claim:** "Microsoft 365 Copilot in Excel works best on data formatted as a table"
+- **Verdict: SUPPORTED.** Official support doc: data must be "in a supported format such as a table" (ranges must meet specific requirements), plus the file must be on OneDrive/SharePoint with AutoSave on. Source: https://support.microsoft.com/en-us/topic/format-data-for-copilot-in-excel-1604c8eb-57f1-4db1-8363-d53336228c65. Suggested addition: the OneDrive/AutoSave requirement is a bigger real-world stumbling block than table formatting — worth a bullet in the same lesson. FAST-CHANGING (page itself says requirements may change).
+
+### C6 — Lesson D (line 40)
+- **Claim:** "Microsoft 365 Copilot can still produce inaccurate or fabricated content despite grounding"
+- **Verdict: SUPPORTED.** Microsoft's own words: "The responses that generative AI produces aren't guaranteed to be 100% factual ... users should still use their judgment when reviewing the output before sending them to others." Source: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy (directly fetched). This is a vendor admitting the limitation — the strongest possible citation class for this claim.
+
+---
+
+## content-model.md (1 substantive marker; lines 44 and 162 are template examples — N/A)
+
+### CM1 — token-visualizer build note (line 120)
+- **Claim:** "different model families use different tokenizers, so token counts for the same text differ by model"
+- **Verdict: SUPPORTED** — including *within* one provider: Anthropic officially documents that Claude Opus 4.7+/Fable 5/Sonnet 5 use a newer tokenizer producing ~30% more tokens for the same text than earlier Claude models (§2.4). Sources: https://platform.claude.com/docs/en/about-claude/pricing (tokenizer note) ; https://platform.claude.com/docs/en/about-claude/models/overview. This makes the build requirement (visualizer must use the target model's tokenizer) not just correct but load-bearing: a generic splitter could be off by 30%+ even between two Claude models.
+
+---
+
+## module-201.md (2 markers)
+
+### T1 — 201-2-1 (line 84)
+- **Claim:** "an LLM has access only to the text provided in the request plus in-window conversation history, not external files or prior sessions unless supplied"
+- **Verdict: SUPPORTED.** §3.1 — the context window "represents a 'working memory' for the model," distinct from training data; everything the model sees is in the request. Source: https://platform.claude.com/docs/en/build-with-claude/context-windows. The "unless supplied" hedge correctly covers modern product features (memory tools, RAG, Copilot's Graph grounding) — those work precisely by *supplying* content into the window, so the claim survives them. Keep the hedge.
+
+### T2 — 201-3-1 (line 137)
+- **Claim:** "providing example input-output pairs in the prompt ('few-shot prompting') guides the model to follow a demonstrated pattern"
+- **Verdict: SUPPORTED.** §5.4 — corroborated by all three providers' official guides. Sources: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices ("Use examples effectively") ; https://developers.openai.com/api/docs/guides/prompt-engineering ; https://ai.google.dev/gemini-api/docs/prompting-strategies ("Include few-shot examples").
+- **Advisory (see escalation E3):** the surrounding lesson teaches "one or two examples" and screen 201-3-6 is titled "start with one or two; more isn't always better." Anthropic's official guidance recommends **3–5 examples** for best results; Google recommends always including examples and warns that too many cause overfitting. The curriculum's "start small" pedagogy is defensible and the overfitting caution matches Google, but it diverges from Anthropic's stated optimum — a deliberate call for the team, not a mechanical fix.
+
+---
+
+## Cross-checks requested by the coordinator
+
+- **Prefill:** grep for `prefill|pre-fill` across all curriculum files: **zero matches.** Nothing teaches the deprecated technique. No action needed; keep it out (dossier §5.10 — prefill now 400-errors on current Claude models).
+- **M365 Copilot multi-vendor (Claude inside Copilot):** curriculum never contradicts it but never states it. Addressed in C1 (NEEDS REVISION) and as enrichment notes on M17/M26. See escalation E1.
+- **Anthropic Aug 2025 consumer-terms change / tier distinction:** the governance module's G-1, G-3, G-4 teach exactly the right tier-based pattern and are fully sourced (G1, G3, G4 above). The module wisely avoids naming per-provider defaults, which keeps it durable. No revision required; suggested optional footnote for the facilitator guide: the Anthropic consumer change (2025-08-28) is a live example that consumer-tier policies flip — cite https://www.anthropic.com/news/updates-to-our-consumer-terms.
+- **Token rule of thumb / visualizers:** M7 and CM1 — supported verbatim by two providers; add the per-model-tokenizer caveat.
+- **Output > input pricing:** M9 — supported at all three providers, currently 5–6x.
+- **Per-model "best at":** M19–M25 — all resolvable, but every strength claim is provider positioning and must be labeled as such (escalation E2).
+
+---
+
+## Summary table
+
+| Verdict | Count | Markers |
+|---|---|---|
+| SUPPORTED | 41 | M1–M18, M20–M22, M24, M26–M28, G1–G8, C2, C3, C5, C6, CM1, T1, T2 |
+| NEEDS REVISION | 4 | M23 (GPT "most widely deployed"), M25 (Gemini "1M or more"), C1 ("an underlying model" — singular), C4 ("commercial data protection" — superseded term) |
+| UNSUPPORTED | 0 | — |
+| CONTESTED | 0 | (one resolved-contested noted inside M25; one inside G3's note on consumer defaults) |
+| N/A — template examples, not claims | 3 | module-101.md line 18; content-model.md lines 44, 162 |
+| **Total substantive** | **45** | |
+
+**No marker required removal.** Four need wording/terminology fixes; roughly ten more carry optional tightenings or enrichment notes (flagged inline).
+
+## PM-escalation-worthy items (judgment calls, not mechanical fixes)
+
+- **E1 — Should Module 101 Lesson 4 name Copilot's underlying vendors?** Officially, M365 Copilot runs OpenAI GPT *and* Anthropic Claude models (and GitHub Copilot offers all three majors' models in a picker). Teaching "four families" without this risks learners misreading Copilot as a fourth *model*; teaching it adds complexity to an intro lesson. Curriculum-architecture call. (Sources in M17/C1.)
+- **E2 — Attribution style for "best at" claims.** Every strengths claim in Lesson 4 is provider self-positioning; no independent benchmark was verified in this pass. Decide: (a) add "according to the vendor" phrasing in learner-facing text, (b) commission a third-party-benchmark research pass (LMArena etc.), or (c) accept the current soft framing plus the lesson's own aging disclaimer. Tone-vs-rigor tradeoff.
+- **E3 — Few-shot count guidance.** Curriculum teaches "start with one or two examples"; Anthropic officially recommends 3–5. Deliberate pedagogical simplification vs vendor alignment — the stakeholder specifically wants Claude docs referenced, so this divergence should be a conscious choice.
+- **E4 — Ship-blocker verification:** the governance module's OpenAI consumer/enterprise claims rest on official pages that 403 automated fetching (snippet-corroborated only), and the HIPAA hhs.gov page likewise. Someone must open ~5 URLs in a browser before publication (listed in G1, G8, and dossier Appendix items 1–2).
+- **E5 — Refresh governance for Lesson 4 and pricing screens.** M14, M21, M23, M25, C1, C5 are all FAST-CHANGING with quarterly-or-faster cadence; they should carry the version-stamp mechanism from evergreen-strategy.md, including diary entries for 2026-08-31/09-01 (Sonnet 5 price change) if pricing numbers ever enter learner-facing text (currently they don't — keep it that way).

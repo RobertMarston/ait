@@ -1,0 +1,107 @@
+# Scaffold Dossier — Source List
+
+All sources accessed 2026-07-11 or 2026-07-12. Credibility legend: **[OFFICIAL]** provider/gov documentation or policy page; **[BLOG]** provider engineering/research blog; **[PAPER]** peer-reviewed or primary research paper; **[NEWS]** reputable news outlet; **[REF]** reputable third-party reference/explainer.
+
+## Anthropic (official docs — primary anchor set)
+- https://platform.claude.com/docs/en/about-claude/models/overview — **[OFFICIAL]** Current Claude lineup, specs, positioning, cutoffs. Directly fetched.
+- https://platform.claude.com/docs/en/about-claude/pricing — **[OFFICIAL]** Per-MTok pricing, caching/batch multipliers, tokenizer note, token FAQ. Directly fetched.
+- https://platform.claude.com/docs/en/build-with-claude/context-windows — **[OFFICIAL]** Context-window definition, sizes, context rot, thinking-token accounting. Directly fetched.
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview — **[OFFICIAL]** Prompt-engineering entry point; success-criteria precondition. Directly fetched.
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices — **[OFFICIAL]** Consolidated living reference for all Claude prompting techniques (former sub-pages redirect here). Directly fetched.
+- https://platform.claude.com/docs/en/build-with-claude/structured-outputs — **[OFFICIAL]** Schema-guaranteed output feature (referenced from best-practices).
+- https://www.anthropic.com/research/tracing-thoughts-language-model — **[BLOG]** Anthropic interpretability research; planning-ahead and motivated-reasoning findings. Directly fetched.
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents — **[BLOG]** Context-rot mechanics and mitigation (linked from official docs).
+
+## OpenAI
+- https://developers.openai.com/api/docs/models — **[OFFICIAL]** Current GPT lineup (GPT-5.6 Sol/Terra/Luna; 1.05M context). Directly fetched.
+- https://developers.openai.com/api/docs/pricing — **[OFFICIAL]** Token pricing for all current models. Directly fetched.
+- https://developers.openai.com/api/docs/guides/prompt-engineering — **[OFFICIAL]** OpenAI prompt-engineering guide (six strategies). Directly fetched (redirect from platform.openai.com).
+- https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them — **[OFFICIAL]** Token rule of thumb. NOTE: 403 to automated fetch; confirmed via snippets + Anthropic corroboration.
+- https://arxiv.org/abs/2509.04664 — **[PAPER]** "Why Language Models Hallucinate" (Kalai, Nachum et al., OpenAI). Directly fetched (arXiv mirror of the OpenAI publication).
+- https://arxiv.org/abs/2203.02155 — **[PAPER]** InstructGPT / RLHF (Ouyang et al., 2022). Directly fetched.
+- https://openai.com/index/gpt-5-6-preferred-model-microsoft-365-copilot/ — **[BLOG]** GPT-5.6 as M365 Copilot preferred model. NOTE: 403 to fetch; title/snippet only — medium confidence.
+
+## Google
+- https://ai.google.dev/gemini-api/docs/models — **[OFFICIAL]** Gemini lineup and positioning. Directly fetched.
+- https://ai.google.dev/gemini-api/docs/gemini-3 — **[OFFICIAL]** Gemini 3 context window (1M in / 64k out). Directly fetched.
+- https://ai.google.dev/gemini-api/docs/pricing — **[OFFICIAL]** Gemini API pricing. Directly fetched.
+- https://ai.google.dev/gemini-api/docs/prompting-strategies — **[OFFICIAL]** Gemini prompt-design strategies guide. Directly fetched.
+
+## Microsoft / GitHub
+- https://learn.microsoft.com/en-us/microsoft-365/copilot/which-copilot-for-your-organization — **[OFFICIAL]** Copilot product family map (ms.date 2026-03-24). Directly fetched.
+- https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-subprocessor-overview — **[OFFICIAL]** AI-subprocessor architecture; Anthropic Claude in Researcher/Excel/Cowork (ms.date 2026-06-03). Directly fetched.
+- https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-anthropic-apps — **[OFFICIAL]** Claude models in M365 Copilot apps.
+- https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-application-card — **[OFFICIAL]** M365 Copilot model composition (Azure OpenAI GPT + Anthropic Claude).
+- https://docs.github.com/en/copilot/reference/ai-models/supported-models — **[OFFICIAL]** GitHub Copilot multi-vendor model list. Directly fetched.
+
+## Meta
+- https://ai.meta.com/blog/llama-4-multimodal-intelligence/ — **[BLOG/OFFICIAL]** Llama 4 announcement (Scout/Maverick/Behemoth). Directly fetched.
+- https://ai.meta.com/blog/introducing-muse-spark-msl/ — **[BLOG/OFFICIAL]** Muse Spark announcement (closed-weight frontier pivot). Directly fetched.
+- https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/ — **[BLOG/OFFICIAL]** Corporate announcement of Muse Spark / MSL. Directly fetched.
+
+## Other providers
+- https://docs.x.ai/developers/models — **[OFFICIAL]** xAI Grok lineup/specs/pricing. Directly fetched.
+- https://mistral.ai/models/ — **[OFFICIAL]** Mistral model family and positioning. Directly fetched.
+- https://cohere.com/blog/command-a-plus — **[BLOG/OFFICIAL]** Command A+ announcement. Directly fetched.
+- https://docs.cohere.com/docs/models — **[OFFICIAL]** Cohere model docs. Directly fetched.
+- https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html — **[OFFICIAL]** Amazon Nova family (v1 guide; Nova 2 flagged). Directly fetched.
+- DeepSeek — **NO OFFICIAL SOURCE VERIFIED.** Third-party aggregators only; excluded from teachable claims.
+
+## Explainers (Area 1)
+- https://cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-models-explained-part-1/ — **[REF]** Georgetown CSET lay explainer of next-token prediction, pretraining, and the instruction-tuning gap. Directly fetched.
+
+## Added during curriculum audit (2026-07-12)
+- https://arxiv.org/abs/2307.03172 — **[PAPER]** "Lost in the Middle" (Liu et al., 2023, TACL): mid-context information degradation. Directly fetched.
+- https://www.law.berkeley.edu/wp-content/uploads/archive/2025/12/Mata-v-Avianca-Inc.pdf — **[PRIMARY/court]** Mata v. Avianca opinion (fabricated ChatGPT citations, sanctions).
+- https://www.cnn.com/2023/05/27/business/chat-gpt-avianca-mata-lawyers — **[NEWS]** Contemporary coverage of the Avianca fake-citations case.
+- https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy — **[OFFICIAL]** M365 Copilot privacy/permissions/no-training/accuracy page (ms.date 2026-07-09). Directly fetched. Anchor for five audit items.
+- https://support.microsoft.com/en-us/topic/format-data-for-copilot-in-excel-1604c8eb-57f1-4db1-8363-d53336228c65 — **[OFFICIAL]** Copilot in Excel data-format requirements (table format).
+- https://www.anthropic.com/company — **[OFFICIAL]** Anthropic positioning: "reliable, interpretable, and steerable AI systems." Directly fetched.
+- https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/ — **[NEWS]** ChatGPT 800M weekly active users (OpenAI DevDay announcement, 2025-10-06).
+- https://gdpr-info.eu/art-9-gdpr/ — **[REF/official-law mirror]** GDPR Art. 9 special categories incl. health data. Directly fetched.
+- https://oag.ca.gov/privacy/ccpa — **[OFFICIAL/gov]** California AG CCPA page. Directly fetched.
+- https://www.hhs.gov/hipaa/for-professionals/privacy/index.html — **[OFFICIAL/gov]** HIPAA Privacy Rule. 403 to automated fetch; canonical URL, verify in browser.
+
+## Governance & data safety (Area 6)
+
+### Provider data policies
+- https://www.anthropic.com/news/updates-to-our-consumer-terms — **[OFFICIAL]** Anthropic consumer training/retention change (2025-08-28). Directly fetched.
+- https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training — **[OFFICIAL]** Anthropic commercial no-training default (updated 2026-03-16). Directly fetched.
+- https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data — **[OFFICIAL]** Anthropic consumer retention. Directly fetched.
+- https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data — **[OFFICIAL]** Anthropic org retention. Directly fetched.
+- https://platform.claude.com/docs/en/manage-claude/api-and-data-retention — **[OFFICIAL]** Anthropic API retention / ZDR. Directly fetched.
+- https://developers.openai.com/api/docs/guides/your-data — **[OFFICIAL]** OpenAI API no-training default, 30-day abuse logs, ZDR. Directly fetched.
+- https://help.openai.com/en/articles/7730893-data-controls-faq — **[OFFICIAL]** ChatGPT consumer data controls. 403 to fetch; snippet-corroborated.
+- https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance — **[OFFICIAL]** ChatGPT consumer training default. 403 to fetch; snippet-corroborated.
+- https://openai.com/enterprise-privacy/ — **[OFFICIAL]** OpenAI business-tier privacy. 403 to fetch; snippet-corroborated.
+- https://openai.com/index/response-to-nyt-data-demands/ — **[OFFICIAL]** OpenAI statement on NYT litigation retention. 403 to fetch.
+- https://cdn.arstechnica.net/wp-content/uploads/2025/06/NYT-v-OpenAI-Preservation-Order-5-13-25.pdf — **[PRIMARY/court]** Preservation order PDF (not machine-parsed).
+- https://support.google.com/gemini/answer/13594961?hl=en — **[OFFICIAL]** Gemini Apps activity/training/retention (updated 2026-06-29). Directly fetched.
+- https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub — **[OFFICIAL]** Workspace genAI privacy hub (updated 2026-05-26). Directly fetched.
+- https://docs.cloud.google.com/gemini/docs/discover/data-governance — **[OFFICIAL]** Gemini for Google Cloud data governance (updated 2026-07-10). Directly fetched.
+- https://cloud.google.com/transform/google-cloud-enterprise-ready-generative-ai — **[OFFICIAL]** Google Cloud enterprise genAI commitments (2023). Directly fetched.
+- https://learn.microsoft.com/en-us/microsoft-365/copilot/enterprise-data-protection — **[OFFICIAL]** M365 Copilot Enterprise Data Protection (ms.date 2026-05-29). Directly fetched.
+- https://support.microsoft.com/en-us/privacy/data-protection-when-using-microsoft-365-copilot-chat-for-work-or-school — **[OFFICIAL]** Copilot Chat EDP. Directly fetched.
+- https://learn.microsoft.com/en-us/copilot/faq — **[OFFICIAL]** Copilot FAQ, consumer vs commercial boundary (ms.date 2026-02-04). Directly fetched.
+
+### Frameworks
+- https://www.nist.gov/itl/ai-risk-management-framework — **[OFFICIAL/gov]** NIST AI RMF hub. Directly fetched.
+- https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ — **[OFFICIAL/gov]** AI RMF Core (Govern/Map/Measure/Manage). Directly fetched.
+- https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf — **[OFFICIAL/gov]** AI RMF 1.0 PDF.
+- https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence — **[OFFICIAL/gov]** Generative AI Profile (NIST AI 600-1).
+- https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-42001 — **[OFFICIAL]** ISO/IEC 42001 description + Microsoft AI certifications (iso.org itself 403s). Directly fetched.
+- https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689 — **[OFFICIAL/gov]** EU AI Act text.
+- https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — **[OFFICIAL/gov]** EU AI Act framework overview. Directly fetched.
+
+### Published corporate/university policies
+- https://policy.usc.edu/generative-ai-general-policy/ — **[Published policy]** USC Generative AI General Policy (2026-01-09). Directly fetched.
+- https://it.uw.edu/guides/security-authentication/artificial-intelligence-guidelines/ — **[Published policy]** UW GenAI use guidelines (updated 2026-06-30). Directly fetched.
+
+### Incidents
+- https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/ — **[NEWS]** Samsung ban after source-code leak. Directly fetched.
+- https://www.forbes.com/sites/siladityaray/2023/05/02/samsung-bans-chatgpt-and-other-chatbots-for-employees-after-sensitive-code-leak/ — **[NEWS]** Independent corroboration of Samsung ban.
+- https://techcrunch.com/2025/08/28/anthropic-users-face-a-new-choice-opt-out-or-share-your-data-for-ai-training/ — **[NEWS]** Press characterization of Anthropic consumer toggle default (CONTESTED vs official page).
+- https://www.cyberhaven.com/blog/4-2-of-workers-have-pasted-company-data-into-chatgpt — **[Vendor research]** 2023 data-pasting prevalence; attribute to Cyberhaven explicitly.
+- https://www.cyberhaven.com/press-releases/cyberhaven-report-majority-of-corporate-ai-tools-present-critical-data-security-risks — **[Vendor research]** 2025 sensitive-data trend figure.
+- https://www.forbes.com/sites/brianbushard/2023/02/24/workers-chatgpt-use-restricted-at-more-banks-including-goldman-citigroup/ — **[NEWS]** Bank restrictions wave (Feb 2023).
+- https://www.forbes.com/sites/siladityaray/2023/05/19/apple-joins-a-growing-list-of-companies-cracking-down-on-use-of-chatgpt-by-staffers-heres-why/ — **[NEWS]** Apple restriction (May 2023; original break by WSJ).
