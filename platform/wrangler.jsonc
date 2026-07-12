@@ -1,0 +1,22 @@
+{
+  // Cloudflare Workers configuration for Scaffold.
+  //
+  // The Next.js app is intended to deploy to Cloudflare Workers via the
+  // OpenNext adapter (@opennextjs/cloudflare). That adapter is not wired up yet
+  // — see docs/architecture.md — but the D1 binding below is declared now so
+  // the data/auth backend has a stable name (env.DB) to target.
+  //
+  // Fill in database_id after creating the D1 database:
+  //   npx wrangler d1 create scaffold
+  //   npx wrangler d1 execute scaffold --file=./db/schema.sql
+  "name": "scaffold",
+  "compatibility_date": "2026-07-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "scaffold",
+      "database_id": ""
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "manifest": {
+    "id": "sample-101",
+    "title": "Prompting 101: Getting Started",
+    "level": 101,
+    "description": "A tiny placeholder pack proving the content pipeline works end to end. Real curriculum arrives later.",
+    "prerequisites": [],
+    "xpTotal": 45
+  },
+  "lessons": [
+    {
+      "id": "lesson-intro",
+      "title": "What Makes a Good Prompt",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "screen-what-is-a-prompt",
+          "title": "What is a prompt?",
+          "xp": 10,
+          "body": "A **prompt** is the instruction you give an AI model. Clear prompts state the goal, the audience, and the desired format. This is placeholder content."
+        },
+        {
+          "kind": "quiz",
+          "id": "screen-quiz-basics",
+          "title": "Quick check",
+          "xp": 10,
+          "question": "Which of these makes a prompt clearer?",
+          "choices": [
+            "Leaving the format unspecified",
+            "Stating the audience and desired output format",
+            "Using as few words as possible always"
+          ],
+          "correctIndex": 1,
+          "explanation": "Naming the audience and the output format gives the model the context it needs to respond well."
+        },
+        {
+          "kind": "prompt-drill",
+          "id": "screen-drill-summary",
+          "title": "Write a summary prompt",
+          "xp": 15,
+          "scenario": "You need a one-paragraph summary of a quarterly report for a busy executive.",
+          "instructions": "Write a prompt that would produce a crisp, executive-ready summary.",
+          "rubric": [
+            {
+              "dimension": "clarity",
+              "description": "Is the request unambiguous?",
+              "weight": 1
+            },
+            {
+              "dimension": "specificity",
+              "description": "Does it name the audience, length, and format?",
+              "weight": 2
+            }
+          ],
+          "exampleGoodPrompt": "Summarize the attached quarterly report in one paragraph (under 80 words) for a time-pressed executive. Lead with the single most important result."
+        },
+        {
+          "kind": "token-visualizer",
+          "id": "screen-tokens",
+          "title": "See the tokens",
+          "xp": 10,
+          "initialText": "Prompts are made of tokens, not words.",
+          "teachingPoints": [
+            "Models read text as tokens, roughly 4 characters each.",
+            "Shorter, denser prompts cost fewer tokens."
+          ]
+        }
+      ]
+    }
+  ]
+}

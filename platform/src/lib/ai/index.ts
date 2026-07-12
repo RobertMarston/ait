@@ -1,0 +1,265 @@
+import "server-only";
+import Anthropic from "@anthropic-ai/sdk";
+
+/**
+ * AI service seam.
+ *
+ * Server-side only. Three capabilities back the learning loop:
+ *   - `chat`         : converse with Claude (tutor / hints).
+ *   - `judge`        : score a learner's prompt against a rubric.
+ *   - `countTokens`  : count tokens for the token-visualizer engine.
+ *
+ * When `MOCK_AI === 'true'` (the default in local dev) every function returns
+ * deterministic, realistic mock data derived from simple heuristics, so the
+ * demo feels alive without an API key or network calls. Set `MOCK_AI=false`
+ * and provide `ANTHROPIC_API_KEY` to hit the real Anthropic API.
+ */
+
+/** Model used for scoring and token counting — fast and cheap. */
+const JUDGE_MODEL = "claude-haiku-4-5-20251001";
+/** Model used for open-ended chat. */
+const CHAT_MODEL = "claude-sonnet-5";
+
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface ChatOptions {
+  /** Optional system prompt to steer the tutor persona. */
+  system?: string;
+  /** Max tokens for the response. Defaults to a chat-appropriate value. */
+  maxTokens?: number;
+}
+
+/** A single dimension of a judging rubric (mirrors the content schema). */
+export interface RubricDimension {
+  dimension: string;
+  description: string;
+  weight: number;
+}
+
+export interface JudgeResult {
+  /** Overall score, 0-100. */
+  score: number;
+  /** Per-dimension scores, 0-100, keyed by dimension name. */
+  dimensionScores: Record<string, number>;
+  /** Human-readable feedback for the learner. */
+  feedback: string;
+}
+
+function isMockAi(): boolean {
+  return process.env.MOCK_AI === "true";
+}
+
+let cachedClient: Anthropic | null = null;
+function client(): Anthropic {
+  if (!cachedClient) {
+    const apiKey = process.env.ANTHROPIC_API_KEY;
+    if (!apiKey) {
+      throw new Error(
+        "ANTHROPIC_API_KEY is not set. Set it in platform/.env.local, or set MOCK_AI=true to use mock AI.",
+      );
+    }
+    cachedClient = new Anthropic({ apiKey });
+  }
+  return cachedClient;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Deterministic mock helpers                                                 */
+/* -------------------------------------------------------------------------- */
+
+/** Small deterministic hash so mock output varies by input but is stable. */
+function hash(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+function clamp(n: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, n));
+}
+
+/* -------------------------------------------------------------------------- */
+/* chat                                                                       */
+/* -------------------------------------------------------------------------- */
+
+export async function chat(
+  messages: ChatMessage[],
+  opts: ChatOptions = {},
+): Promise<string> {
+  if (isMockAi()) {
+    const last = messages[messages.length - 1]?.content ?? "";
+    return (
+      `(mock tutor) You said: "${last.slice(0, 120)}". ` +
+      `Here's a thought: try being more specific about the audience and the ` +
+      `desired format — that usually sharpens a prompt the most.`
+    );
+  }
+
+  const response = await client().messages.create({
+    model: CHAT_MODEL,
+    max_tokens: opts.maxTokens ?? 1024,
+    system: opts.system,
+    messages: messages.map((m) => ({ role: m.role, content: m.content })),
+  });
+
+  return response.content
+    .filter((block) => block.type === "text")
+    .map((block) => (block as Anthropic.TextBlock).text)
+    .join("");
+}
+
+/* -------------------------------------------------------------------------- */
+/* judge                                                                      */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Score a learner's prompt against a rubric.
+ *
+ * Mock scoring uses cheap, legible heuristics (length, structure, specificity
+ * signals) so scores feel earned and vary sensibly by input.
+ */
+export async function judge(
+  prompt: string,
+  rubric: RubricDimension[],
+): Promise<JudgeResult> {
+  if (isMockAi()) {
+    return mockJudge(prompt, rubric);
+  }
+
+  const rubricText = rubric
+    .map(
+      (r, i) =>
+        `${i + 1}. ${r.dimension} (weight ${r.weight}): ${r.description}`,
+    )
+    .join("\n");
+
+  const system =
+    "You are a strict but fair prompt-engineering judge. Score the learner's " +
+    "prompt against each rubric dimension from 0-100. Respond with ONLY a JSON " +
+    'object of the form {"dimensionScores": {"<dimension>": <0-100>, ...}, ' +
+    '"feedback": "<one short paragraph>"}. Do not include any other text.';
+
+  const response = await client().messages.create({
+    model: JUDGE_MODEL,
+    max_tokens: 1024,
+    system,
+    messages: [
+      {
+        role: "user",
+        content:
+          `Rubric:\n${rubricText}\n\n` +
+          `Learner's prompt:\n"""\n${prompt}\n"""`,
+      },
+    ],
+  });
+
+  const text = response.content
+    .filter((block) => block.type === "text")
+    .map((block) => (block as Anthropic.TextBlock).text)
+    .join("");
+
+  let parsed: { dimensionScores?: Record<string, number>; feedback?: string };
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new Error(`Judge returned non-JSON response: ${text.slice(0, 200)}`);
+  }
+
+  const dimensionScores: Record<string, number> = {};
+  let weightedSum = 0;
+  let weightTotal = 0;
+  for (const r of rubric) {
+    const raw = parsed.dimensionScores?.[r.dimension] ?? 0;
+    const s = clamp(Math.round(raw), 0, 100);
+    dimensionScores[r.dimension] = s;
+    weightedSum += s * r.weight;
+    weightTotal += r.weight;
+  }
+
+  return {
+    score: weightTotal > 0 ? Math.round(weightedSum / weightTotal) : 0,
+    dimensionScores,
+    feedback: parsed.feedback ?? "",
+  };
+}
+
+function mockJudge(prompt: string, rubric: RubricDimension[]): JudgeResult {
+  const trimmed = prompt.trim();
+  const words = trimmed.split(/\s+/).filter(Boolean).length;
+  const sentences = trimmed.split(/[.!?]+/).filter((s) => s.trim()).length;
+  const hasStructure = /[\n\-*:]|\d\./.test(prompt);
+  const specificity = (prompt.match(/\b(format|audience|tone|example|step|constraint|because|specifically)\b/gi) ?? []).length;
+
+  const dimensionScores: Record<string, number> = {};
+  let weightedSum = 0;
+  let weightTotal = 0;
+
+  for (const r of rubric) {
+    // Base signal from overall prompt quality heuristics.
+    const lengthScore = clamp(40 + words * 2, 30, 95);
+    const structureScore = hasStructure ? 88 : 62;
+    const specificityScore = clamp(55 + specificity * 12, 40, 96);
+    const clarityScore = clamp(90 - Math.abs(sentences * 8 - 40), 45, 95);
+
+    // Blend the signals, then nudge deterministically by dimension so each
+    // rubric row gets a distinct-but-stable score.
+    const blend = Math.round(
+      (lengthScore + structureScore + specificityScore + clarityScore) / 4,
+    );
+    const nudge = (hash(r.dimension + trimmed) % 15) - 7;
+    const s = clamp(blend + nudge, 0, 100);
+
+    dimensionScores[r.dimension] = s;
+    weightedSum += s * r.weight;
+    weightTotal += r.weight;
+  }
+
+  const score = weightTotal > 0 ? Math.round(weightedSum / weightTotal) : 0;
+
+  let feedback: string;
+  if (score >= 85) {
+    feedback =
+      "(mock judge) Strong prompt — clear intent, good structure, and specific " +
+      "constraints. Tightening the requested output format would make it even better.";
+  } else if (score >= 65) {
+    feedback =
+      "(mock judge) Solid attempt. Add more specificity about the audience and " +
+      "desired format, and break the request into explicit steps to raise your score.";
+  } else {
+    feedback =
+      "(mock judge) This prompt is too vague. State who the output is for, what " +
+      "format you want, and give at least one concrete constraint or example.";
+  }
+
+  return { score, dimensionScores, feedback };
+}
+
+/* -------------------------------------------------------------------------- */
+/* countTokens                                                                */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Count the tokens in a piece of text (for the token-visualizer engine).
+ *
+ * Mock mode uses a ~4-chars-per-token approximation, which is close enough for
+ * teaching. Real mode uses the Anthropic count-tokens API.
+ */
+export async function countTokens(text: string): Promise<number> {
+  if (isMockAi()) {
+    // Rough heuristic: ~4 characters per token, min 1 for non-empty text.
+    const approx = Math.ceil(text.length / 4);
+    return text.length === 0 ? 0 : Math.max(1, approx);
+  }
+
+  const response = await client().messages.countTokens({
+    model: JUDGE_MODEL,
+    messages: [{ role: "user", content: text }],
+  });
+  return response.input_tokens;
+}
