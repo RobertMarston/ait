@@ -1,0 +1,231 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { cn } from "@/lib/cn";
+import { DUR, EASE } from "./motion";
+import { CardLabel } from "./Card";
+import { ProgressBar } from "./ProgressBar";
+
+export const BUILD_STAGES = [
+  "Quiet site",
+  "Groundworks",
+  "Falsework",
+  "Deck",
+  "Superstructure",
+  "Fit-out",
+  "Opened",
+] as const;
+
+export interface TeamBuildPanelProps {
+  /** Structure name, e.g. "Kingsway Bridge". */
+  name: string;
+  /** Current stage 0–6. 0 is the idle "quiet site". */
+  stage: number;
+  /** % toward the next stage (collective) — shown partway, never reset to 0. */
+  progressToNext: number;
+  teamXp: { value: number; max: number };
+  todayGain?: ReactNode;
+  /** This learner's slice of today's gain, surfaced beneath the team total. */
+  yourContribution?: ReactNode;
+  /** Fired when `stage` increases — parent can raise a celebrate toast. */
+  onStageUp?: (stage: number) => void;
+  className?: string;
+}
+
+/** A layer that settles into place (beam-settle) on mount; opacity-only under reduced motion. */
+function Layer({
+  show,
+  reduce,
+  children,
+}: {
+  show: boolean;
+  reduce: boolean | null;
+  children: ReactNode;
+}) {
+  if (!show) return null;
+  return (
+    <motion.g
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: -16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduce ? 0.1 : DUR.celebrate, ease: EASE.emphasized }}
+    >
+      {children}
+    </motion.g>
+  );
+}
+
+const PIERS = [50, 110, 170, 230];
+
+export function TeamBuildPanel({
+  name,
+  stage,
+  progressToNext,
+  teamXp,
+  todayGain,
+  yourContribution,
+  onStageUp,
+  className,
+}: TeamBuildPanelProps) {
+  const reduce = useReducedMotion();
+  const prevStage = useRef(stage);
+  const stageName = BUILD_STAGES[Math.max(0, Math.min(6, stage))];
+  const summary = `${name}, stage ${stage} of 6, ${stageName}, team ${Math.round(
+    progressToNext,
+  )}% to next stage`;
+
+  useEffect(() => {
+    if (stage > prevStage.current) onStageUp?.(stage);
+    prevStage.current = stage;
+  }, [stage, onStageUp]);
+
+  return (
+    <section
+      className={cn(
+        "flex w-full max-w-sm flex-col gap-4 rounded-lg border border-border bg-surface p-6 shadow-elev-1",
+        className,
+      )}
+      aria-label={summary}
+    >
+      <div className="flex flex-col gap-1">
+        <CardLabel>Team build</CardLabel>
+        <p className="text-md font-semibold text-ink">&ldquo;{name}&rdquo;</p>
+      </div>
+
+      {/* The build — layered SVG primitives. Decorative-augmenting; all info
+          below also exists as text, so screen-reader users lose nothing. */}
+      <div className="overflow-hidden rounded-md bg-surface-sunken">
+        <svg
+          viewBox="0 0 300 180"
+          className="h-auto w-full"
+          role="img"
+          aria-hidden
+        >
+          {/* Ground line — always present */}
+          <line x1="10" y1="150" x2="290" y2="150" stroke="var(--border-strong)" strokeWidth="2" />
+
+          {/* Stage 0: quiet site — stakes, folded plan, one idle pole */}
+          {stage === 0 && (
+            <motion.g
+              animate={reduce ? undefined : { x: [0, 1.2, 0, -1.2, 0] }}
+              transition={reduce ? undefined : { duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <line x1="40" y1="150" x2="40" y2="135" stroke="var(--ink-subtle)" strokeWidth="2" />
+              <path d="M40 135 l8 3 -8 3 z" fill="var(--highlight)" />
+              <line x1="260" y1="150" x2="260" y2="138" stroke="var(--ink-subtle)" strokeWidth="2" />
+              <rect x="120" y="140" width="26" height="8" rx="1" fill="var(--border)" stroke="var(--ink-subtle)" />
+              <line x1="150" y1="150" x2="150" y2="120" stroke="var(--ink-subtle)" strokeWidth="2" strokeDasharray="3 3" />
+            </motion.g>
+          )}
+
+          {/* Stage 1: piers */}
+          <Layer show={stage >= 1} reduce={reduce}>
+            {PIERS.map((x) => (
+              <rect key={x} x={x} y="120" width="14" height="30" rx="1" fill="var(--ink-muted)" />
+            ))}
+          </Layer>
+
+          {/* Stage 2: falsework — scaffold poles + diagonal braces */}
+          <Layer show={stage >= 2} reduce={reduce}>
+            <motion.g
+              animate={reduce ? undefined : { x: [0, 0.8, 0, -0.8, 0] }}
+              transition={reduce ? undefined : { duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            >
+              {PIERS.map((x) => (
+                <g key={x} stroke="var(--ink-subtle)" strokeWidth="1.5">
+                  <line x1={x + 2} y1="120" x2={x + 2} y2="95" />
+                  <line x1={x + 12} y1="120" x2={x + 12} y2="95" />
+                  <line x1={x + 2} y1="120" x2={x + 12} y2="95" />
+                  <line x1={x + 12} y1="120" x2={x + 2} y2="95" />
+                </g>
+              ))}
+            </motion.g>
+          </Layer>
+
+          {/* Stage 3: deck */}
+          <Layer show={stage >= 3} reduce={reduce}>
+            <rect x="44" y="108" width="200" height="8" rx="1" fill="var(--accent)" />
+          </Layer>
+
+          {/* Stage 4: superstructure — towers + cabling */}
+          <Layer show={stage >= 4} reduce={reduce}>
+            {[90, 210].map((x) => (
+              <line key={x} x1={x} y1="108" x2={x} y2="55" stroke="var(--ink-muted)" strokeWidth="3" />
+            ))}
+            <path d="M90 55 L44 108 M90 55 L150 108 M210 55 L150 108 M210 55 L244 108" stroke="var(--accent)" strokeWidth="1.25" fill="none" />
+          </Layer>
+
+          {/* Stage 5: fit-out — railings + lamp posts */}
+          <Layer show={stage >= 5} reduce={reduce}>
+            <line x1="44" y1="104" x2="244" y2="104" stroke="var(--ink-subtle)" strokeWidth="1.5" />
+            {[70, 130, 190, 236].map((x) => (
+              <g key={x}>
+                <line x1={x} y1="108" x2={x} y2="98" stroke="var(--ink-subtle)" strokeWidth="1.5" />
+                <circle cx={x} cy="97" r="1.8" fill="var(--xp)" />
+              </g>
+            ))}
+          </Layer>
+
+          {/* Crane — on site during build (1–5), departs at "Opened" */}
+          {stage >= 1 && stage <= 5 && (
+            <g stroke="var(--highlight-strong)" strokeWidth="2" fill="none">
+              <line x1="270" y1="150" x2="270" y2="40" />
+              <line x1="270" y1="45" x2="215" y2="45" />
+              <line x1="225" y1="45" x2="225" y2="58" stroke="var(--ink-subtle)" strokeWidth="1" />
+            </g>
+          )}
+
+          {/* Stage 6: opened — pennant + lights */}
+          <Layer show={stage >= 6} reduce={reduce}>
+            <line x1="150" y1="108" x2="150" y2="40" stroke="var(--ink-muted)" strokeWidth="2" />
+            <path d="M150 40 l16 5 -16 5 z" fill="var(--highlight)" />
+            {[70, 110, 150, 190, 230].map((x) => (
+              <circle key={x} cx={x} cy="100" r="2" fill="var(--xp)" />
+            ))}
+          </Layer>
+        </svg>
+      </div>
+
+      {/* Stage + progress (text — the real information channel) */}
+      <div className="flex flex-col gap-2">
+        <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-subtle">
+          Stage {stage} of 6 · &ldquo;{stageName}&rdquo;
+        </p>
+        <ProgressBar
+          size="lg"
+          tone="accent"
+          label={`${name} — progress to next stage`}
+          value={progressToNext}
+          seedFill={6}
+          valueLabel={`${Math.round(progressToNext)}% to next`}
+        />
+        <p className="font-mono text-2xs text-ink-subtle tabular-nums">
+          Team XP {teamXp.value.toLocaleString()} / {teamXp.max.toLocaleString()}
+        </p>
+      </div>
+
+      {(todayGain != null || yourContribution != null) && (
+        <div className="flex flex-col gap-0.5 border-t border-border pt-3 text-sm">
+          {todayGain != null && (
+            <p className="font-medium text-ink">+{todayGain} team XP today</p>
+          )}
+          {yourContribution != null && (
+            <p className="text-ink-muted">▸ You added {yourContribution} of it</p>
+          )}
+        </div>
+      )}
+
+      {/* Idle copy — "quiet site," never sad. */}
+      {stage === 0 && (
+        <p className="text-sm text-ink-muted">Site&rsquo;s ready when the team is.</p>
+      )}
+
+      {/* Live stage announcements for screen readers. */}
+      <span aria-live="polite" className="sr-only">
+        {summary}
+      </span>
+    </section>
+  );
+}
+
+export default TeamBuildPanel;
