@@ -19,6 +19,12 @@
 - **SOURCE TYPE:** Reputable third-party explainer (Georgetown CSET)
 - **VOLATILITY:** STABLE.
 
+### 1.1a Sampling and temperature — why repeated runs differ
+- **CLAIM:** Generation samples from a probability distribution over candidate next tokens; a temperature parameter controls randomness. Anthropic's API docs: temperature is the "amount of randomness injected into the response," range 0.0–1.0, lower "for analytical / multiple choice," higher "for creative and generative tasks" — and "even with temperature of 0.0, the results will not be fully deterministic."
+- **SOURCE:** https://platform.claude.com/docs/en/api/messages (temperature parameter) — accessed 2026-07-12 (directly fetched)
+- **SOURCE TYPE:** Official Anthropic API documentation
+- **VOLATILITY:** STABLE (mechanism and parameter semantics).
+
 ### 1.2 Sequential output does not mean purely local "thinking"
 - **CLAIM:** Anthropic's interpretability research shows Claude "writes text one word at a time" yet plans ahead internally (e.g. choosing rhyming words in advance); models are not directly programmed — "they're trained on large amounts of data" and "learn their own strategies to solve problems."
 - **SOURCE:** https://www.anthropic.com/research/tracing-thoughts-language-model — accessed 2026-07-12
@@ -88,6 +94,12 @@
 - **SOURCE:** https://platform.claude.com/docs/en/about-claude/pricing (tokenizer note) and https://platform.claude.com/docs/en/about-claude/models/overview (context-window tooltip) — accessed 2026-07-11
 - **SOURCE TYPE:** Official Anthropic documentation
 - **VOLATILITY:** FAST-CHANGING (tied to model generations). Cadence: re-verify with each new model generation. Teaching point: never treat a chars-per-token ratio as universal.
+
+### 2.4a Subword tokenization mechanism (BPE)
+- **CLAIM:** Subword tokenizers (byte-pair encoding) build a fixed vocabulary of frequent character sequences from which any text can be assembled, so models never hit an unknown word; introduced by Sennrich, Haddow & Birch, "Neural Machine Translation of Rare Words with Subword Units" (2015/ACL 2016).
+- **SOURCE:** https://arxiv.org/abs/1508.07909 — accessed 2026-07-12 (directly fetched)
+- **SOURCE TYPE:** Peer-reviewed paper (canonical BPE reference)
+- **VOLATILITY:** STABLE (mechanism). **NOTE on vocabulary size:** "tens of thousands" understates modern practice — publicly documented vocabularies range from ~50k (GPT-2) to ~100k–256k (current OpenAI/Llama/Gemini tokenizers); exact sizes per current frontier model are mostly not published. Teach "tens to hundreds of thousands" or omit the number.
 
 ### 2.5 OpenAI corroboration — token rule of thumb and pricing
 - **CLAIM:** OpenAI's help center gives the same rule of thumb: ~1 token ≈ 4 characters ≈ 3/4 of a word in English; ~100 tokens ≈ 75 words.

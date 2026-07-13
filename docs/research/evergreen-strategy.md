@@ -4,10 +4,11 @@
 
 ## What rots fastest (in order)
 
-1. **Model lineups, names, and "best at" positioning (Area 4)** — the single fastest-rotting layer. During this research window alone, GPT-5.6 became M365 Copilot's preferred model and Meta shipped Muse Spark 1.1 (both within ~5 days). Point releases now land monthly or faster, and naming is non-linear across every vendor. **Half-life: weeks.**
-2. **Prices, context-window numbers, and API mechanics (Areas 2–3)** — prices change on announced schedules (e.g. Claude Sonnet 5's introductory pricing ends 2026-08-31) and per launch; API techniques get deprecated (prefill now 400-errors on current Claude models; `budget_tokens` replaced by adaptive thinking). **Half-life: one quarter.**
-3. **Provider data-handling policies (Area 6)** — tier structures (consumer vs API vs enterprise) are durable, but defaults and retention windows get revised with notice. **Half-life: ~6 months.**
-4. **Prompting fundamentals and LLM concepts (Areas 1, 5)** — clarity, roles, examples, structure, iteration, next-token prediction, why-hallucination: corroborated across all three providers and stable for years. **Half-life: 1+ year.** Exception: model-specific thinking controls.
+1. **Per-token model prices (pricing.md) — named explicitly: the fastest-rotting artifact in the product.** The curriculum now carries pricing screens that depend on exact per-MTok figures, which change per model launch and on announced schedules. **Cadence: monthly re-fetch of the three official pricing URLs listed in pricing.md**; recompute both worked examples on every change (never patch a single number); keep exact prices out of learner-facing body text — teach ratios/magnitudes there and confine numbers to one version-stamped appendix screen. **Half-life: weeks.**
+2. **Model lineups, names, and "best at" positioning (Area 4)** — during this research window alone, GPT-5.6 became M365 Copilot's preferred model and Meta shipped Muse Spark 1.1 (both within ~5 days). Point releases land monthly or faster, and naming is non-linear across every vendor. **Half-life: weeks.**
+3. **Context-window numbers and API mechanics (Areas 2–3)** — API techniques get deprecated (prefill now 400-errors on current Claude models; `budget_tokens` replaced by adaptive thinking). **Half-life: one quarter.**
+4. **Provider data-handling policies (Area 6)** — tier structures (consumer vs API vs enterprise) are durable, but defaults and retention windows get revised with notice. **Half-life: ~6 months.**
+5. **Prompting fundamentals and LLM concepts (Areas 1, 5)** — clarity, roles, examples, structure, iteration, next-token prediction, why-hallucination: corroborated across all three providers and stable for years. **Half-life: 1+ year.** Exception: model-specific thinking controls.
 
 ## Concrete strategy
 

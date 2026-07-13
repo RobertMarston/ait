@@ -23,6 +23,19 @@ change quickly carry a `factsVersion: 2026-07` stamp and sit on the quarterly re
 list. Citations marked *(pending manual verification)* must be browser-checked before
 publication (they 403 automated fetching).
 
+Depth mechanism (stakeholder round 2): lesson screens may carry an optional collapsed
+**Go deeper** block (≤150 words, no XP) and/or one integral inline worked example (core
+may stretch to ≤180 words). **Lessons 1–2 below demonstrate the treatment; Lessons 3–5
+receive it after stakeholder approval of the direction.** Round-2 claims were drafted
+with `[CITE: ...]` markers (that string is the convention example) and are now fully
+resolved: 7/8 audit-supported as written, 1 corrected (tokenizer vocabulary magnitude),
+all pricing verified against live official pages 2026-07-12. Per process note E7,
+future audit passes run under an edit freeze on this file.
+
+Refresh diary (fast-rotting content): **2026-09-01 — Sonnet 5 introductory pricing
+($2/$10) expires 2026-08-31; update the price tables in 101-2-3/101-2-4 Go deeper
+blocks.** Quarterly check otherwise.
+
 ---
 
 # Lesson 1 — What an LLM actually is (6 screens)
@@ -40,11 +53,21 @@ Holding onto this one idea — "it predicts likely text" — will explain almost
 else in this module: why it's fluent, why it sometimes makes things up, and why *how you
 ask* changes what you get.
 
+**Go deeper — why the same question gets two different answers** *(optional, collapsed)*
+> Under the hood, the model doesn't pick a single next chunk. At every step it computes
+> a ranked list of candidate next chunks, each with a probability, and then draws from
+> that list with a controlled amount of randomness — a setting often called
+> "temperature." [1][3] Ask the same question twice and you'll usually get two different
+> drafts — in fact, even at the *minimum* temperature setting, results aren't fully
+> deterministic. [3] That's not a malfunction — and it makes "regenerate and compare" a
+> perfectly legitimate working technique, not cheating.
+
 *(xp: 10)*
 
 **Sources:**
 - [1] CSET — The Surprising Power of Next-Word Prediction: https://cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-models-explained-part-1/
 - [2] Anthropic — Tracing the thoughts of a language model: https://www.anthropic.com/research/tracing-thoughts-language-model
+- [3] Anthropic — Messages API reference (temperature; results not fully deterministic even at 0.0): https://platform.claude.com/docs/en/api/messages
 
 ### 101-1-2 — `lesson`: Where the ability comes from
 The model was trained by being shown vast quantities of text and repeatedly asked to
@@ -59,11 +82,21 @@ Two consequences matter for you:
 
 You don't need the math. You need the instinct: it's pattern, not lookup.
 
+**Go deeper — from raw predictor to useful assistant** *(optional, collapsed)*
+> Next-word training alone produces a text *continuer*, not a helpful assistant — ask a
+> raw pretrained model a question and it might just continue with more questions in the
+> same style. So after pretraining, models go through a second stage: they're trained on
+> examples of good instruction-following, then refined using human feedback about which
+> answers are better. [1][3] A useful split to remember: a model's *knowledge* comes
+> mostly from pretraining; its *manners* — following your instructions, keeping to a
+> format, declining harmful requests — come mostly from this second stage.
+
 *(xp: 10)*
 
 **Sources:**
 - [1] CSET — Next-Word Prediction explainer (guess-check-update training): https://cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-models-explained-part-1/
 - [2] Anthropic — Models overview (per-model knowledge cutoffs): https://platform.claude.com/docs/en/about-claude/models/overview
+- [3] Ouyang et al. — Training language models to follow instructions with human feedback (InstructGPT, 2022): https://arxiv.org/abs/2203.02155
 
 ### 101-1-3 — `lesson`: It predicts — it doesn't *know*
 Because the model produces *likely-sounding* text, it can state something false with
@@ -77,6 +110,16 @@ The practical rule for the rest of your career with these tools: **treat output 
 confident draft, not a verified fact.** Great for a first pass. Never the final word on
 anything load-bearing — a number, a name, a legal or safety claim — without you checking
 it.
+
+**Go deeper — why it doesn't just say "I don't know"** *(optional, collapsed)*
+> Partly because of how models are trained and measured. Many of the tests used to
+> compare models score a confident wrong answer no worse than a blank — so, like a
+> student sitting an exam with no penalty for guessing, models learned that guessing
+> beats abstaining. [1] Newer
+> models are getting better at flagging uncertainty, but the incentive problem isn't
+> fully solved — which is why verification stays your job, not the model's. You can
+> also simply ask for hedging: "mark anything you're not confident about" is a
+> legitimate prompting move you'll practice in 201.
 
 *(xp: 10)*
 
@@ -92,6 +135,11 @@ the product and you can eyeball the result:
 - **Explaining** a concept at a chosen level.
 - **Transforming** structure — turn notes into a table, a table into prose.
 - **Brainstorming** — many options fast, for you to pick from.
+
+A 20-second worked example of "transforming structure" — you paste: *"site walk Tues;
+Kim to reorder anchor bolts; deadline moved to the 12th"* and ask: *"Turn these notes
+into a task table: Task | Owner | Due."* The substance was yours; the model just
+reshaped it. That's the sweet spot.
 
 Notice the pattern: it's strongest when you supply the substance and it supplies the
 wording, and when you're positioned to judge the output. It's weakest when you'd have to
@@ -142,11 +190,21 @@ from the same text than earlier ones. [1] Treat it as a rule of thumb, never a c
 Why you should care: tokens are the unit for everything downstream — how much text fits,
 how fast a response comes, and what it costs. The next screen lets you see it happen.
 
+**Go deeper — why pieces instead of words** *(optional, collapsed)*
+> A tokenizer is built by scanning huge amounts of text and merging the most frequent
+> character sequences into single vocabulary entries, ending up with a fixed menu of
+> tens to hundreds of thousands of pieces. [3] That fixed menu is the point: any
+> text — typos, brand-new product names, code — can be spelled out from the pieces, so
+> the model never hits an "unknown word." Frequent words earn their own single token;
+> rare ones get assembled from fragments. That's exactly the split pattern you're about
+> to see on the next screen.
+
 *(xp: 10)*
 
 **Sources:**
 - [1] Anthropic — Pricing & token FAQ ("1 token is approximately 4 characters or 0.75 words in English"; tokenizer-change note): https://platform.claude.com/docs/en/about-claude/pricing
 - [2] OpenAI — What are tokens and how to count them: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them *(pending manual verification)*
+- [3] Sennrich, Haddow & Birch — Neural Machine Translation of Rare Words with Subword Units (BPE, ACL 2016): https://arxiv.org/abs/1508.07909
 
 ### 101-2-2 — `token-visualizer`: Watch text split
 - `startingText`: "Engineering teams review structural calculations carefully."
@@ -154,7 +212,7 @@ how fast a response comes, and what it costs. The next screen lets you see it ha
   - "Common short words like 'teams' and 'review' are usually a single token each."
   - "A longer word like 'structural' often splits into two or more tokens."
   - "Spaces and punctuation are part of tokens too — the model sees them, not a clean word list."
-  - "Count the tokens versus the words: there are usually more tokens than words — and the exact split differs by model, because models use different tokenizers."
+  - "The count above is derived from the chips you're looking at — an illustrative split. Every model tokenizes a little differently, so when a live model is connected, its own count is shown alongside and may differ slightly. That mismatch IS the lesson: token counts are per-model."
 
 *(xp: 25)*
 
@@ -177,12 +235,32 @@ Two practical takeaways:
 You rarely pay these bills personally — your company does — but understanding the unit
 explains why "summarize this 80-page PDF" is a bigger ask than "reword this sentence."
 
-*(xp: 10)*
+**Go deeper — what the meter actually reads** *(optional, collapsed)*
+> Prices are quoted per **million tokens** (MTok). A snapshot, verified 2026-07-12: [1][2][3]
+>
+> | Model | Input / MTok | Output / MTok |
+> |---|---|---|
+> | Claude Haiku 4.5 | $1.00 | $5.00 |
+> | Claude Sonnet 5 | $3.00 *(intro $2.00 through 2026-08-31)* | $15.00 *(intro $10.00)* |
+> | Claude Opus 4.8 | $5.00 | $25.00 |
+> | OpenAI gpt-5.6-sol | $5.00 | $30.00 |
+> | Google Gemini 3.5 Flash | $1.50 | $9.00 |
+>
+> *Above the flagship tier sits Claude Fable 5 at $10/$50 — Anthropic's newest, most
+> capable model. The newest top model is usually also the priciest.* [1]
+>
+> Honest warning: these numbers are the fastest-aging facts in this entire course —
+> treat the *patterns* as durable, not the digits. Two patterns outlive any price
+> update: output runs ~5–6x input, and a provider's fast tier and flagship typically
+> sit roughly 5–10x apart. [1][2][3] Before you budget anything real, check the
+> provider's live pricing page.
+
+*(xp: 10 · factsVersion: 2026-07)*
 
 **Sources:**
-- [1] Anthropic — Pricing: https://platform.claude.com/docs/en/about-claude/pricing
-- [2] OpenAI — API pricing: https://developers.openai.com/api/docs/pricing
-- [3] Google — Gemini API pricing: https://ai.google.dev/gemini-api/docs/pricing
+- [1] Anthropic — Pricing (accessed 2026-07-12): https://platform.claude.com/docs/en/about-claude/pricing
+- [2] OpenAI — API pricing (accessed 2026-07-12): https://developers.openai.com/api/docs/pricing
+- [3] Google — Gemini API pricing (accessed 2026-07-12): https://ai.google.dev/gemini-api/docs/pricing
 
 ### 101-2-4 — `lesson`: Why token-thinking helps you
 Once you think in tokens, some habits click into place:
@@ -196,10 +274,23 @@ Once you think in tokens, some habits click into place:
 None of this means being stingy. It means being deliberate: give the model what it needs,
 and no more.
 
-*(xp: 10)*
+**Go deeper — what a real request actually costs** *(optional, collapsed)*
+> Take a real task: summarize a 30-page report. That's roughly 15,000 words ≈ 20,000
+> input tokens, and a 200-word summary ≈ 270 output tokens. Using the verified
+> 2026-07-12 snapshot from the previous screen: [2]
+> - **Fast tier** (Claude Haiku 4.5, $1/$5): 2.0¢ input + 0.1¢ output ≈ **2 cents**
+> - **Flagship** (Claude Opus 4.8, $5/$25): 10.0¢ input + 0.7¢ output ≈ **11 cents**
+>
+> Two lessons hide in there. Single requests are cheap — don't be precious about
+> experimenting. And the bill grows through *volume*: a 50-person team doing this daily,
+> or an automated pipeline re-sending a long thread on every turn, is where
+> token-thinking pays for itself. (Prices age fast; the arithmetic method doesn't.)
+
+*(xp: 10 · factsVersion: 2026-07)*
 
 **Sources:**
 - [1] Anthropic — Context windows (each turn's input phase contains all previous conversation history): https://platform.claude.com/docs/en/build-with-claude/context-windows
+- [2] Anthropic — Pricing (accessed 2026-07-12; basis for the worked arithmetic — if any price changes, recompute both tiers, never patch one number): https://platform.claude.com/docs/en/about-claude/pricing
 
 ### 101-2-5 — `token-visualizer`: Numbers and code split differently
 - `startingText`: "Set beam_length = 12.5; safety_factor = 1.75  # per spec"
@@ -207,7 +298,7 @@ and no more.
   - "Numbers like 12.5 and 1.75 can split into several tokens — digits don't map cleanly to one token each."
   - "Code symbols (=, ;, #) each consume tokens too."
   - "A variable name like 'beam_length' may split across the underscore."
-  - "This is why token counts for code or data often surprise people: it's more tokens than it looks."
+  - "Two takeaways: code and data are more tokens than they look — which also makes them more cost than they look — and, as before, the chip-derived count here is illustrative; the live model's own count may differ slightly."
 
 *(xp: 25)*
 

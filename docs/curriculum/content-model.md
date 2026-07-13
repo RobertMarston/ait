@@ -54,12 +54,30 @@ facts change quickly (model specs, pricing multiples, product capabilities) carr
 list; learner-facing vendor-strength claims are attributed as provider positioning with a
 visible "as of" date.
 
+**Depth mechanism (2026-07, stakeholder round 2).** A lesson screen may additionally
+carry:
+- An optional **`goDeeper`** section — a titled, collapsed-by-default expandable
+  (markdown, **≤150 words**, may contain one small table). Strictly opt-in depth for
+  the curious: the screen must teach its one concept completely without it. Opening it
+  earns **no XP** — paying XP for expanding a panel would train clicking, not learning.
+  New factual claims inside `goDeeper` follow the same citation lifecycle as the body.
+- One **inline worked example** integral to the concept. Only when a worked example is
+  integral may the core body stretch to **≤180 words**; otherwise ≤150 stands.
+
+Fast-rotting facts (prices, model specs) belong in `goDeeper`, never in the core body,
+so core screens stay evergreen while the dated material is contained, stamped with
+`factsVersion`, and honestly labeled for learners as fast-changing.
+
 ```
 {
   "kind": "lesson",
   "id": "101-1-2",
   "title": "Short, plain title",
-  "body": "Markdown, <=150 words.",
+  "body": "Markdown, <=150 words (<=180 only with an integral worked example).",
+  "goDeeper": {
+    "title": "Go deeper — short, curiosity-hooking title",
+    "body": "Markdown, <=150 words. Optional. Collapsed by default. No XP."
+  },
   "xp": 10
 }
 ```
@@ -125,8 +143,17 @@ learner hovers or steps through tokens.
 }
 ```
 
-Note for the build team: the visualizer must tokenize with the **same tokenizer the
-target model uses**, not a generic word splitter, or the counts will mislead. Different
+**Count-derivation rule (stakeholder round 2).** The primary token count shown MUST be
+derived from the chips displayed — what you see is what you count. When a live model
+connection exists, show the target model's real count as a secondary, clearly-labeled
+comparison (e.g. "Claude counts 11 tokens for this text"). The two may legitimately
+differ; surface that as a teaching moment — tokenizers differ per model — never as an
+unexplained discrepancy. Teaching points on visualizer screens should support this
+framing.
+
+Note for the build team: ideally the visualizer tokenizes with the **same tokenizer the
+target model uses**, not a generic word splitter; where the display split is
+illustrative, the count-derivation rule above applies. Different
 model families use different tokenizers — and even within one provider counts shift:
 Anthropic documents that its newer Claude models produce ~30% more tokens from the same
 text than earlier Claude models. A generic splitter could be off by 30%+ even between
@@ -180,6 +207,9 @@ choice — no citation needed.)
    marker text here is a documentation example). When in doubt, mark it. After audit,
    markers resolve to numbered Sources per §2.1's citation lifecycle.
 8. **Second person.** Address the learner as "you".
+9. **Depth is opt-in.** The core body carries exactly one concept; extra substance goes
+   into the `goDeeper` section, not into a longer core. Never hide anything *required*
+   in a `goDeeper` — later screens must not depend on it.
 
 ---
 
@@ -196,4 +226,7 @@ choice — no citation needed.)
 - [ ] Fast-changing screens carry `factsVersion`; vendor-strength claims are attributed
       with a visible "as of" date; *(pending manual verification)* sources are on the
       pre-publication checklist.
-- [ ] Word budgets respected (`lesson` ≤150 words/screen).
+- [ ] Word budgets respected (`lesson` core ≤150 words; ≤180 only with an integral
+      inline worked example; `goDeeper` ≤150 words, opt-in, no XP).
+- [ ] Fast-rotting facts (prices, specs) live only in `goDeeper` blocks, stamped and
+      entered in the refresh diary.

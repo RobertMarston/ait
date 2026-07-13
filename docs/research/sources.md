@@ -62,6 +62,18 @@ All sources accessed 2026-07-11 or 2026-07-12. Credibility legend: **[OFFICIAL]*
 - https://oag.ca.gov/privacy/ccpa — **[OFFICIAL/gov]** California AG CCPA page. Directly fetched.
 - https://www.hhs.gov/hipaa/for-professionals/privacy/index.html — **[OFFICIAL/gov]** HIPAA Privacy Rule. 403 to automated fetch; canonical URL, verify in browser.
 
+## Added for pricing.md (2026-07-12)
+- https://platform.claude.com/docs/en/about-claude/pricing — **[OFFICIAL]** Anthropic API pricing. Re-fetched 2026-07-12 for pricing.md; matches PM 2026-06 cross-check, no drift.
+- https://developers.openai.com/api/docs/pricing — **[OFFICIAL]** OpenAI API pricing. Re-fetched 2026-07-12 (GPT-5.6/5.5/5.4 families incl. cached-input rates).
+- https://ai.google.dev/gemini-api/docs/pricing — **[OFFICIAL]** Gemini API pricing. Re-fetched 2026-07-12 (incl. prompt-size tiering on Pro models).
+- https://claude.com/pricing — **[OFFICIAL]** Claude consumer/team subscription plans (Pro $20/mo, Max from $100/mo, Team seats, Enterprise seat+usage). Directly fetched 2026-07-12.
+- https://chatgpt.com/pricing/ — **[OFFICIAL]** ChatGPT plan pricing (Plus $20/mo). 403 to automated fetch; snippet-corroborated — browser-verify.
+- https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus — **[OFFICIAL]** ChatGPT Plus description. 403 to automated fetch; snippet-corroborated.
+
+## Added during Round 2 curriculum audit (2026-07-12)
+- https://platform.claude.com/docs/en/api/messages — **[OFFICIAL]** Anthropic Messages API reference: temperature parameter semantics; non-determinism note. Directly fetched.
+- https://arxiv.org/abs/1508.07909 — **[PAPER]** Sennrich et al., canonical byte-pair-encoding subword tokenization paper (ACL 2016). Directly fetched.
+
 ## Governance & data safety (Area 6)
 
 ### Provider data policies

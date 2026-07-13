@@ -238,4 +238,78 @@
 - **E2 — Attribution style for "best at" claims.** Every strengths claim in Lesson 4 is provider self-positioning; no independent benchmark was verified in this pass. Decide: (a) add "according to the vendor" phrasing in learner-facing text, (b) commission a third-party-benchmark research pass (LMArena etc.), or (c) accept the current soft framing plus the lesson's own aging disclaimer. Tone-vs-rigor tradeoff.
 - **E3 — Few-shot count guidance.** Curriculum teaches "start with one or two examples"; Anthropic officially recommends 3–5. Deliberate pedagogical simplification vs vendor alignment — the stakeholder specifically wants Claude docs referenced, so this divergence should be a conscious choice.
 - **E4 — Ship-blocker verification:** the governance module's OpenAI consumer/enterprise claims rest on official pages that 403 automated fetching (snippet-corroborated only), and the HIPAA hhs.gov page likewise. Someone must open ~5 URLs in a browser before publication (listed in G1, G8, and dossier Appendix items 1–2).
-- **E5 — Refresh governance for Lesson 4 and pricing screens.** M14, M21, M23, M25, C1, C5 are all FAST-CHANGING with quarterly-or-faster cadence; they should carry the version-stamp mechanism from evergreen-strategy.md, including diary entries for 2026-08-31/09-01 (Sonnet 5 price change) if pricing numbers ever enter learner-facing text (currently they don't — keep it that way).
+- **E5 — Refresh governance for Lesson 4 and pricing screens.** M14, M21, M23, M25, C1, C5 are all FAST-CHANGING with quarterly-or-faster cadence; they should carry the version-stamp mechanism from evergreen-strategy.md, including diary entries for 2026-08-31/09-01 (Sonnet 5 price change) if pricing numbers ever enter learner-facing text (currently they don't — keep it that way). *(Round 2 note: pricing numbers now DO enter learner-facing text in collapsed Go deeper blocks — see Round 2 below; the version-stamp + diary mechanism has been adopted by the Curriculum Architect and the numbers verified.)*
+
+---
+
+# Round 2 — Reconciliation audit of the revised curriculum (2026-07-12)
+
+**Scope:** module-101.md (Lessons 1–2 as revised: resolved sources, new "Go deeper" blocks, new pricing content) and content-model.md (citation-lifecycle and visualizer-note revisions). **Verified pricing baseline:** `C:\ait\docs\research\pricing.md` (all three providers' official pricing pages re-fetched 2026-07-12; Anthropic shows no drift from the PM's 2026-06 cross-check).
+
+**Positive findings first:** all Round 1 recommendations touching these files are adopted correctly (tokenizer caveat on the rule of thumb, "5–6x" phrasing, per-model visualizer counts, Avianca example, factsVersion stamps, pending-manual-verification tags, refresh diary for 2026-09-01). The inventory: **8 new substantive `[CITE]` markers** (at audit time: lines 57, 87, 116, 195, 249–250, 251, 252, 281–282) plus 2 template mentions (lines 19, 30 — N/A). Line numbers may drift; entries below key on screen IDs.
+
+### R2-1 — 101-1-1 Go deeper (temperature/sampling)
+- **Claim:** "at each generation step an LLM produces a probability distribution over candidate next tokens and typically samples from it; a temperature setting controls the randomness, so repeated runs can differ"
+- **Verdict: SUPPORTED.** New source fetched and added to dossier (§1.1a): Anthropic Messages API reference — temperature is the "amount of randomness injected into the response" (0.0–1.0; lower for analytical, higher for creative), and "even with temperature of 0.0, the results will not be fully deterministic." Source: https://platform.claude.com/docs/en/api/messages. The non-determinism note actually *strengthens* the screen's "not a malfunction" point: runs can differ even at minimum temperature. Distribution-over-candidates mechanism corroborated by the CSET explainer already cited on the same screen.
+
+### R2-2 — 101-1-2 Go deeper (instruction tuning / RLHF)
+- **Claim:** "after pretraining, models undergo instruction fine-tuning and reinforcement learning from human feedback (RLHF) to follow instructions and behave as assistants"
+- **Verdict: SUPPORTED.** Dossier §1.4: canonical primary source is the InstructGPT paper (Ouyang et al. 2022) — pretraining alone doesn't produce instruction-following; a 1.3B RLHF model was preferred over a 175B base model. Sources: https://arxiv.org/abs/2203.02155 ; CSET explainer (the "raw model continues with more questions" behavior). The knowledge-vs-manners split is pedagogical framing, not a cited fact — acceptable. Minor note: some labs (incl. Anthropic) also use AI-feedback variants (RLAIF/Constitutional AI); "refined using human feedback" is fine at this level.
+
+### R2-3 — 101-1-3 Go deeper (benchmarks reward guessing)
+- **Claim:** "hallucinations persist partly because training and evaluation benchmarks reward confident guessing over expressing uncertainty"
+- **Verdict: SUPPORTED.** Dossier §1.6: OpenAI's hallucination paper — models "are optimized to be good test-takers, and guessing when uncertain improves test performance"; the exam-with-no-penalty analogy is the paper's own framing. Source: https://arxiv.org/abs/2509.04664 (already listed as [1] on this screen — marker resolves to the same source; no new Sources entry needed). The "partly because" hedge correctly reflects that this is one of two complementary explanations (dossier tags the pairing mildly CONTESTED); keep the hedge.
+
+### R2-4 — 101-2-1 Go deeper (BPE subword tokenizers)
+- **Claim:** "subword tokenizers (e.g., byte-pair encoding) build a fixed vocabulary of frequent character sequences, typically tens of thousands of entries, from which any text can be assembled"
+- **Verdict: NEEDS REVISION (one number).** Mechanism fully supported — new source fetched and added to dossier (§2.4a): Sennrich, Haddow & Birch, "Neural Machine Translation of Rare Words with Subword Units" (ACL 2016), the canonical BPE paper: https://arxiv.org/abs/1508.07909. The open-vocabulary point ("never hits an unknown word") is exactly the paper's contribution. **The correction:** "tens of thousands of entries" understates modern vocabularies — publicly documented sizes run ~50k (GPT-2) up to ~100k–256k for current tokenizers, and most frontier vendors don't publish exact sizes. **Corrected wording:** "tens to hundreds of thousands of pieces" — or drop the number ("a fixed menu of pieces").
+
+### R2-5 — 101-2-3 Go deeper, Anthropic pricing marker
+- **Claim:** Haiku 4.5 $1/$5; Sonnet 5 $3/$15 with introductory $2/$10 through 2026-08-31; Opus 4.8 $5/$25 per MTok
+- **Verdict: SUPPORTED — verified against the live official page 2026-07-12; no drift** (also matches the PM's 2026-06 cross-check exactly). Source: https://platform.claude.com/docs/en/about-claude/pricing (pricing.md §1). The table's presentation (standard price with intro noted inline) is the safest orientation given the 2026-09-01 step, and the module's refresh-diary entry for that date is in place. Resolve marker to: [Anthropic — Pricing, accessed 2026-07-12].
+
+### R2-6 — 101-2-3 Go deeper, OpenAI pricing marker
+- **Claim:** gpt-5.6-sol $5 input / $30 output per MTok
+- **Verdict: SUPPORTED — verified 2026-07-12.** Source: https://developers.openai.com/api/docs/pricing (pricing.md §2). Ratio 6.0x, consistent with the screen's "5–6x" body text.
+
+### R2-7 — 101-2-3 Go deeper, Google pricing marker
+- **Claim:** Gemini 3.5 Flash $1.50 input / $9.00 output per MTok
+- **Verdict: SUPPORTED — verified 2026-07-12.** Source: https://ai.google.dev/gemini-api/docs/pricing (pricing.md §3). Ratio 6.0x. Good model choice: 3.5 Flash is Google's current stable top model (3.1 Pro is preview with prompt-size-tiered pricing that would complicate the table).
+
+### R2-8 — 101-2-4 Go deeper (worked cost arithmetic)
+- **Claim:** 30-page report ≈ 15,000 words ≈ 20,000 input tokens; 200-word summary ≈ 270 output tokens; Haiku 4.5 ≈ 2 cents; Opus 4.8 ≈ 11 cents
+- **Verdict: SUPPORTED — arithmetic independently recomputed and correct.** 15,000 ÷ 0.75 = 20,000 tokens (consistent with the taught rule of thumb); 200 ÷ 0.75 ≈ 267 ≈ 270. Haiku: 20,000 × $1/1M = 2.0¢; 270 × $5/1M = 0.135¢ ≈ 0.1¢; total ≈ 2.1¢ ✓. Opus 4.8: 20,000 × $5/1M = 10.0¢; 270 × $25/1M = 0.675¢ ≈ 0.7¢; total ≈ 10.7¢ ≈ 11¢ ✓. Sources: verified prices (pricing.md §1); parallel worked examples in pricing.md §5. The closing "prices age fast; the arithmetic method doesn't" is exactly the right evergreen posture. Refresh rule: if any price changes, recompute both tiers — never patch one number (same rule in pricing.md).
+
+### R2-9 — Uncited prose claim inside 101-2-3 Go deeper (flag, not a marker)
+- **Claim:** "a provider's fast tier vs flagship sit roughly 5x apart"
+- **Verdict: NEEDS REVISION (minor).** Holds exactly for Anthropic (Haiku $1 → Opus 4.8 $5 = 5x) and OpenAI (luna $1 → sol $5 = 5x), but not for Google (Flash-Lite $0.25 → 3.1 Pro $2.00 = 8x), and Anthropic's true top-priced model, Fable 5 ($10/$50), makes the Anthropic spread 10x. **Corrected wording:** "a provider's fast tier and flagship typically sit roughly 5–10x apart." Same three pricing sources.
+
+### R2-10 — 101-2-2 / 101-2-5 revised teaching points (illustrative chip counts; per-model counts)
+- **Verdict: SUPPORTED.** The "the mismatch IS the lesson" treatment implements Round 1's M7/CM1 recommendation and is backed by dossier §2.4 (Anthropic's documented ~30% tokenizer shift). No new sources needed.
+
+### R2-11 — content-model.md revisions (citation lifecycle §2.1, voice rule 9, visualizer note now cited)
+- **Verdict: SUPPORTED / process-conformant.** The visualizer note's [1][2] resolve correctly (Anthropic pricing tokenizer note + models overview — dossier §2.4); the two `[CITE: short description]` strings are explicitly labeled documentation examples (N/A). The lifecycle text (pending-manual-verification tags, factsVersion stamps, provider-positioning attribution with visible "as of" dates) operationalizes Round 1's E5 and the evergreen strategy. No factual claims to source.
+
+### Round 2 corrections list for the Curriculum Architect
+1. **101-2-1 Go deeper:** "tens of thousands of entries" → "tens to hundreds of thousands" (or drop the number). Add source: https://arxiv.org/abs/1508.07909 (Sennrich et al., BPE).
+2. **101-2-3 Go deeper:** "fast tier vs flagship sit roughly 5x apart" → "roughly 5–10x apart."
+3. **101-1-1 Go deeper:** resolve the temperature marker to https://platform.claude.com/docs/en/api/messages — optionally add its bonus fact: even temperature 0.0 is not fully deterministic.
+4. **101-1-2 Go deeper:** resolve the RLHF marker to https://arxiv.org/abs/2203.02155 (Ouyang et al., InstructGPT) + the existing CSET source.
+5. **101-1-3 Go deeper:** resolve the guessing-incentive marker to the already-listed [1] (https://arxiv.org/abs/2509.04664) — no new Sources entry needed.
+6. **101-2-3 / 101-2-4 pricing markers:** resolve to the three official pricing URLs with access date 2026-07-12 — all numbers verified, none need changing. Consider updating the snapshot caption from "June–July 2026" to "verified 2026-07-12."
+
+### Round 2 summary table
+
+| Verdict | Count | Items |
+|---|---|---|
+| SUPPORTED | 7 of 8 markers (+2 revision checks) | R2-1, R2-2, R2-3, R2-5, R2-6, R2-7, R2-8; R2-10, R2-11 |
+| NEEDS REVISION | 1 marker + 1 uncited prose claim | R2-4 (vocab-size number), R2-9 ("~5x apart" prose) |
+| UNSUPPORTED / CONTESTED | 0 | — |
+| N/A (template) | 2 | module-101.md lines 19, 30 |
+
+**No pricing number in the curriculum disagrees with the verified figures — zero numeric corrections.** The two revisions are a magnitude wording and a ratio range.
+
+### Round 2 escalation items
+- **E6 (minor, judgment call):** the pricing table omits Claude Fable 5 ($10/$50), Anthropic's most capable and priciest model. Defensible — Anthropic itself says start with Opus 4.8 — but learners will see Fable in claude.ai's model picker; a one-line footnote would pre-empt "why isn't the best one listed?" questions. Architect's call.
+- **E7 (process):** module-101.md was edited *while this audit ran* (line numbers shifted between reads mid-audit). Round 2 verdicts reflect the file state at audit close; any Architect changes after that point need a delta check. Recommend an edit-freeze convention during audit passes.
+- **Carry-over from Round 1:** E4 (browser-verify the URLs that 403 automated fetch) remains the only ship-blocker — now including https://chatgpt.com/pricing/ used by pricing.md §6 and the OpenAI token-help page tagged *(pending manual verification)* on screens 101-2-1/2-2.

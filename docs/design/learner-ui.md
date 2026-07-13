@@ -276,6 +276,179 @@ count and cost readout.
 **Motion:** tokens pop in with a 20ms stagger + 0.96→1 scale. *Reduced motion:* all
 chips appear at once, no scale/stagger. Count is an `aria-live="polite"` region.
 
+> **⚠ Superseded in part by §5.1 below** — the readout section (count + cost) is
+> redesigned per stakeholder feedback; the chip display and teaching aside stand.
+
+---
+
+## 5.1 Token visualizer — Revision R1: honest counting + cost comparison
+
+**The flaw (caught by the stakeholder in live testing):** the chips come from an
+illustrative display tokenizer, but the numeric count came from a *separate*
+source (mock heuristic or live API) — and they disagreed, off by ~1, with no
+explanation. Users **will** count the chips. On a screen whose entire purpose is
+teaching what tokens are, a count that contradicts the visual is not a rounding
+error — it's a credibility failure. Engineers are exactly the audience that
+counts the chips. → *Psychology: trust is the substrate all the other motivation
+mechanics run on; adult professionals detect and punish fake precision.*
+
+**The governing rule: what you see is what you count.** The chip array is the
+single source of truth for the primary number. `primaryCount === chips.length`,
+always, by construction — the two can never disagree because they are the same
+value.
+
+### Revised readout section
+
+```
+┌──────────────────────────────────────────────────────────┐
+│  [Draft][ a][ spec][ note][ on][ pump][ cav][ itation][.] │  ← chips (unchanged)
+│                                                           │
+│  ≈ 9 TOKENS · our illustrative split                     │  ← PRIMARY (mono, large)
+│                                                           │
+│  Claude actually counts: 10   ◈ why the difference?      │  ← SECONDARY (live mode only)
+│                                                           │
+│  ┌─ WHAT THIS TEXT COSTS TO SEND ────────────────────┐   │
+│  │  Claude Haiku 4.5   ▓░░░░░░░░░  ~$0.00001          │   │
+│  │  Claude Sonnet 4.6  ▓▓░░░░░░░░  ~$0.00003          │   │  ← cost comparison strip
+│  │  Claude Opus 4.8    ▓▓▓░░░░░░░  ~$0.00005          │   │     (rows from config)
+│  │  GPT-class model    ▓▓▓░░░░░░░  ~$0.00005          │   │
+│  │                                                     │   │
+│  │  AND IF IT WRITES THIS MUCH BACK…                   │   │
+│  │  input  ▓▓          output ▓▓▓▓▓▓▓▓▓▓  ~5× more     │   │  ← output-costs-more viz
+│  │  Prices per provider price sheets · verified 2026-07 │   │
+│  └─────────────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────┘
+```
+
+### (a) Primary count — derived from the chips, labeled honestly
+
+- Reads **"≈ 9 tokens · our illustrative split"** — mono, `--text-lg`. The `≈`
+  and the label are permanent parts of the readout, not fine print. The number
+  is literally `chips.length`.
+- "Illustrative" is deliberate vocabulary: it tells an engineer *this is a
+  teaching model, not the billing meter* — which is true, and disclosed
+  approximation makes the tool more credible, not less. → *Trust through
+  honesty; respects the audience's competence.*
+- Count ticks with the M2 odometer mechanic on change (see
+  [`motion.md`](./motion.md)). *Reduced motion:* snap.
+
+### (b) Secondary live count — the mismatch as a designed teaching beat
+
+- When live model counting is available, a second line appears:
+  **"Claude actually counts: 10"** — `--ink-muted`, clearly subordinate to the
+  primary, sourced from the real tokenizer API, debounced ~500ms so it visibly
+  lags typing (which itself signals "this one phones home").
+- **When N ≠ M** (the common case), the mismatch is *promoted, not hidden*: a
+  quiet `◈ why the difference?` affordance appears beside it (`--accent`, never
+  `--danger` — this is not an error). Expanding reveals a two-sentence teaching
+  beat:
+  > *"Every model splits text its own way — our split is a simplified teaching
+  > model, Claude's is the real one, and GPT-class models split differently
+  > again. **This is exactly why the same prompt costs different amounts on
+  > different models.**"*
+- On the first-ever mismatch per learner, the disclosure auto-expands once (then
+  never again uninvited). → *The discrepancy becomes the curriculum: insight
+  discovered at the moment of surprise lands harder than insight stated
+  (generation effect). It converts the exact moment a skeptical engineer would
+  lose trust into the moment the product proves it knows its subject.*
+- When N = M, the secondary shows the matching number with no badge — a match is
+  not the "success state," so it isn't celebrated.
+
+### (c) Mock mode — no fake authority
+
+- In mock mode the secondary line is **hidden entirely** (default). The primary
+  count + "illustrative split" label is self-sufficient and fully honest.
+- If a demo build must show the comparison row, it renders as
+  **"Simulated model count: 10 · demo data"** in `--ink-subtle` with a dashed
+  underline — visually unmistakable as not-real. Never a vendor's name attached
+  to a number that vendor didn't produce. → *No fake authority — demos are where
+  trust is formed, so the product never lies even there.*
+
+### (d) Cost comparison strip — "what this text costs to send"
+
+Live-updating panel beneath the readout (collapsible; expanded by default on
+this screen only).
+
+- **Rows: 3–4 models from a content-config file** — never hardcoded in UI code.
+  Each row: model display name (mono `--text-xs`), a mini horizontal bar
+  (progress-bar component track, `--accent` fill) scaled against the costliest
+  row, and the computed input cost of the *current text*
+  (`primaryCount × input price`), always displayed with a leading `~`. Rows sort
+  by cost ascending. Bars settle per M7; costs tick per M2. *Reduced motion:*
+  snap.
+- **Config contract** (engineers implement the reader; content team owns values):
+
+  ```json
+  {
+    "verified_at": "2026-07-01",
+    "source": "provider public price sheets",
+    "stale_after_days": 60,
+    "models": [
+      { "id": "claude-opus-4-8",   "label": "Claude Opus 4.8",
+        "input_usd_per_mtok": 5.00, "output_usd_per_mtok": 25.00 },
+      { "id": "claude-sonnet-4-6", "label": "Claude Sonnet 4.6",
+        "input_usd_per_mtok": 3.00, "output_usd_per_mtok": 15.00 },
+      { "id": "claude-haiku-4-5",  "label": "Claude Haiku 4.5",
+        "input_usd_per_mtok": 1.00, "output_usd_per_mtok": 5.00 },
+      { "id": "gpt-class",         "label": "GPT-class model",
+        "input_usd_per_mtok": null, "output_usd_per_mtok": null }
+    ]
+  }
+  ```
+
+  Values above are illustrative-of-shape; **the deployed file's numbers must be
+  verified against provider price sheets at content-release time** and
+  `verified_at` updated then. The strip footer always prints "Prices per
+  provider price sheets · verified {date}". If `today − verified_at >
+  stale_after_days`, the footer swaps to "⟳ prices may have changed — verified
+  {date}" (`--ink-muted`); the strip stays functional. Rows with `null` prices
+  don't render. → *Same honesty contract as the count: visible provenance + a
+  freshness stamp is what lets an engineer trust a number.*
+- **Cross-model caveat baked in:** a one-line footnote under the rows — "counted
+  with our illustrative split; each model's real tokenizer differs (see ↑)" —
+  closing the loop with the teaching beat in (b).
+- **Output-costs-more visualization:** a paired-bar element — a short `input`
+  bar and an `output` bar drawn at input-length × ratio, labeled "~{ratio}×
+  more". The ratio is **computed per model from the config**
+  (`output_usd_per_mtok / input_usd_per_mtok`), shown for the currently
+  highlighted row (default: first row). The caption template is "output tokens
+  typically cost ~{ratio}× input" — the ~5× figure appears only because current
+  config values yield it; **never a hardcoded 5**. Sub-caption: "long answers
+  cost more than long questions — a reason to ask for concise output." →
+  *Cost mechanics made concrete inside a sandbox = the governance module's core
+  lesson landing early; utility value (relevance to real procurement/usage
+  decisions) is a primary adult-learning motivator.*
+
+### States
+
+| State | Primary | Secondary | Cost strip |
+|---|---|---|---|
+| Empty input | "— tokens · type to see the split" | hidden | zeroed bars, prices shown |
+| Typing (live) | ticks per keystroke (150ms debounce) | lags ~500ms | recomputes with primary |
+| Mock mode | normal | hidden (or "Simulated…" demo variant) | normal (config prices are real) |
+| Live, N = M | normal | matching number, no badge | normal |
+| Live, N ≠ M | normal | number + `◈ why the difference?` | normal + footnote link |
+| Config stale | normal | normal | freshness warning in footer |
+| Config missing/invalid | normal | normal | strip hidden entirely (never guess prices) |
+
+### Both themes & accessibility
+
+- All new text sits on already-verified pairings: primary `--ink` (14.1 / 12.0:1),
+  secondary `--ink-muted` (6.4:1 both themes), footer `--ink-subtle` (5.2:1+),
+  bars `--accent` on `--surface-sunken`. No new colors introduced.
+- The disclosure is a `<button aria-expanded>`; the cost strip is semantically a
+  table (screen readers get model/cost pairs); the count remains an
+  `aria-live="polite"` region announcing "approximately 9 tokens".
+- Dark theme: cost-strip bar tracks keep a hairline `--border` so the scale
+  reads on `--surface`.
+
+### Motion (ties to motion.md)
+
+Count/cost tick = **M2** odometer · bar fills = **M7** settle · chips = **M8**
+stagger · disclosure expand = 200ms `--ease-standard` height+fade · the
+first-mismatch auto-expand uses the same, once. *Reduced motion:* all snap;
+disclosure toggles instantly, auto-expand becomes a statically visible callout.
+
 ---
 
 ## 6. XP / progress header
