@@ -20,6 +20,12 @@ export function DemoFooter() {
         </span>
         <div className="flex items-center gap-4">
           <Link
+            href="/manage"
+            className="rounded-sm text-ink-subtle underline decoration-border-strong underline-offset-2 hover:text-ink"
+          >
+            Manager view
+          </Link>
+          <Link
             href="/styleguide"
             className="rounded-sm text-ink-subtle underline decoration-border-strong underline-offset-2 hover:text-ink"
           >
