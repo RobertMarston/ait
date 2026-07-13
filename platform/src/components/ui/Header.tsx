@@ -2,6 +2,7 @@
 
 import { type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { CountUp } from "./CountUp";
 import { ProgressBar } from "./ProgressBar";
 import { StreakChip } from "./StreakChip";
 import { ThemeToggle } from "./ThemeToggle";
@@ -67,9 +68,13 @@ export function Header({
           )}
         </div>
 
-        {/* Center: level + XP bar */}
+        {/* Center: level + XP bar. Marked as the XP meter so the traveling
+            "+XP" chip (M2) knows where to land — source → header. */}
         {xp && (
-          <div className="flex min-w-48 flex-1 items-center gap-3">
+          <div
+            data-xp-meter
+            className="flex min-w-48 flex-1 items-center gap-3"
+          >
             {typeof level === "number" && (
               <span className="shrink-0 font-mono text-sm font-medium text-ink">
                 Lv.{level}
@@ -82,7 +87,11 @@ export function Header({
               value={xp.value}
               max={xp.max}
               seedFill={4}
-              valueLabel={`${xp.value.toLocaleString()} / ${xp.max.toLocaleString()} XP`}
+              valueLabel={
+                <span className="tabular-nums">
+                  <CountUp value={xp.value} /> / {xp.max.toLocaleString()} XP
+                </span>
+              }
             />
           </div>
         )}

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { Button, Card, CardLabel, ProgressBar } from "@/components/ui";
+import { EASE } from "@/components/ui/motion";
 import {
   CheckIcon,
   ChevronRightIcon,
@@ -130,6 +132,11 @@ function PathNode({
 }) {
   const { done, unlocked } = view;
   const minutes = estMinutes(view.total);
+  const reduce = useReducedMotion();
+  // M1 — the single next-action node breathes: a slow glow pulse at whisper
+  // volume that points at the orange "YOU ARE HERE" action without competing
+  // with it. Only ever the one active node.
+  const breathing = isActive && !reduce;
 
   const statusIcon = done ? (
     <CheckIcon size={18} className="text-success" />
@@ -145,12 +152,44 @@ function PathNode({
     <li className="flex gap-4">
       {/* Scaffold-pole rail: a node marker + the connective line. */}
       <div className="flex flex-col items-center">
-        <span
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface"
+        <motion.span
+          className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface"
           aria-hidden
+          animate={breathing ? { scale: [1, 1.015, 1] } : { scale: 1 }}
+          transition={
+            breathing
+              ? { duration: 3.2, ease: EASE.standard, repeat: Infinity }
+              : { duration: 0 }
+          }
         >
+          {/* Breathing glow — box-shadow spread pulse at ~whisper opacity
+              (transform + opacity only, compositor-friendly). */}
+          {breathing && (
+            <motion.span
+              aria-hidden
+              className="absolute inset-0 rounded-full"
+              style={{
+                boxShadow:
+                  "0 0 0 6px color-mix(in oklab, var(--highlight) 22%, transparent)",
+              }}
+              animate={{ opacity: [0, 0.5, 0], scale: [1, 1.06, 1] }}
+              transition={{ duration: 3.2, ease: EASE.standard, repeat: Infinity }}
+            />
+          )}
+          {/* Reduced-motion fallback — a fixed 3px highlight glow, no pulse
+              (the "YOU ARE HERE" tag still carries the meaning). */}
+          {isActive && reduce && (
+            <span
+              aria-hidden
+              className="absolute inset-0 rounded-full"
+              style={{
+                boxShadow:
+                  "0 0 0 3px color-mix(in oklab, var(--highlight) 12%, transparent)",
+              }}
+            />
+          )}
           {statusIcon}
-        </span>
+        </motion.span>
         {!isLastNode && <span className="w-px flex-1 bg-border" />}
       </div>
 

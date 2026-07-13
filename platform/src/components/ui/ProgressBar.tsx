@@ -23,6 +23,12 @@ export interface ProgressBarProps {
   label: string;
   /** Visible value text alongside the bar, e.g. "1,840 / 2,200" or "62%". */
   valueLabel?: ReactNode;
+  /**
+   * Delay (seconds) before the fill animates — used to stagger a group of bars
+   * left→right in a reveal cascade (motion.md M3: 60ms stagger). Ignored under
+   * reduced motion. Default 0.
+   */
+  revealDelay?: number;
   className?: string;
 }
 
@@ -40,6 +46,7 @@ export function ProgressBar({
   seedFill = 0,
   label,
   valueLabel,
+  revealDelay = 0,
   className,
 }: ProgressBarProps) {
   const reduce = useReducedMotion();
@@ -66,7 +73,10 @@ export function ProgressBar({
           animate={{ width: `${shown}%` }}
           transition={{
             duration: reduce ? 0 : DUR.slow,
-            ease: EASE.standard,
+            delay: reduce ? 0 : revealDelay,
+            // Emphasized easing = one critically-damped settle (no bounce),
+            // the "beam settling, not a rubber ball" of motion.md M2/M7.
+            ease: EASE.emphasized,
           }}
         />
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import {
   Button,
   Card,
@@ -69,6 +70,8 @@ export function PromptDrillScreen({
   const [error, setError] = useState<string | null>(null);
   const [scored, setScored] = useState<Scored | null>(null);
   const [showExample, setShowExample] = useState(false);
+  // M3 cascade — coaching text lands last, gated on the dial's reveal callback.
+  const [coachIn, setCoachIn] = useState(false);
   // MODEL RESPONSE panel (§4) — load-on-demand so it costs nothing unless asked.
   const [respOpen, setRespOpen] = useState(false);
   const [response, setResponse] = useState<RespondResult | null>(null);
@@ -123,6 +126,7 @@ export function PromptDrillScreen({
       if (!res.ok) throw new Error("Judge request failed.");
       const result = (await res.json()) as JudgeResult;
       const award = onScored(result.score, result.dimensionScores);
+      setCoachIn(false);
       setScored({ result, award, prompt });
       setShowExample((prev) => prev || award.attempts >= 1);
     } catch {
@@ -250,10 +254,11 @@ export function PromptDrillScreen({
             <ScoreDial
               value={scored.result.score}
               delta={overallDelta}
+              onRevealComplete={() => setCoachIn(true)}
               className="shrink-0"
             />
             <div className="flex min-w-0 flex-1 flex-col gap-3">
-              {screen.rubric.map((r) => {
+              {screen.rubric.map((r, i) => {
                 const cur = scored.result.dimensionScores[r.dimension] ?? 0;
                 const prev = scored.award.prevDimensions?.[r.dimension];
                 const delta = prev != null ? cur - prev : undefined;
@@ -275,6 +280,7 @@ export function PromptDrillScreen({
                       label={`${r.dimension} score`}
                       value={cur}
                       seedFill={4}
+                      revealDelay={0.5 + i * 0.06}
                       tone={cur >= 80 ? "success" : "accent"}
                       valueLabel={`${cur}${deltaText(delta)}`}
                     />
@@ -285,8 +291,10 @@ export function PromptDrillScreen({
           </div>
 
           {/* One strength + one lift — never a wall of criticism. */}
-          <div
+          <motion.div
             aria-live="polite"
+            initial={false}
+            animate={coachIn ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
             className="flex flex-col gap-2 border-t border-border pt-4 text-sm"
           >
             {strengthDim && (
@@ -311,7 +319,7 @@ export function PromptDrillScreen({
               </p>
             )}
             <p className="max-w-prose text-ink-subtle">{scored.result.feedback}</p>
-          </div>
+          </motion.div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Button variant="secondary" onClick={refine}>

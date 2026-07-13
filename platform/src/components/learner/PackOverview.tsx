@@ -1,7 +1,15 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { Badge, Button, Card, CardLabel, ProgressBar } from "@/components/ui";
+import {
+  Badge,
+  BlueprintStamp,
+  Button,
+  Card,
+  CardLabel,
+  ProgressBar,
+} from "@/components/ui";
 import { CheckIcon, ChevronRightIcon, TrophyIcon } from "@/components/ui/Icons";
 import type { ContentPack } from "@/lib/content/schema";
 import { useProgress } from "@/lib/progress/ProgressProvider";
@@ -29,6 +37,10 @@ export function PackOverview({
   const { state } = useProgress();
   const isCompleted = (id: string) => state.screens[id]?.completed ?? false;
 
+  // M5 — the completion stamp plays once when we land on the ?done=1 view.
+  const badgeRef = useRef<HTMLSpanElement>(null);
+  const [stampDone, setStampDone] = useState(false);
+
   const total = screenCount(pack);
   const completed = completedCount(pack, isCompleted);
   const pct = total ? (completed / total) * 100 : 0;
@@ -47,15 +59,25 @@ export function PackOverview({
         ← Learning path
       </Link>
 
+      {done && packDone && !stampDone && (
+        <BlueprintStamp
+          xp={pack.manifest.xpTotal}
+          targetRef={badgeRef}
+          onDone={() => setStampDone(true)}
+        />
+      )}
+
       {done && packDone && (
         <Card className="flex flex-col items-center gap-4 border-highlight-strong text-center">
-          <Badge
-            name="Module complete"
-            detail={pack.manifest.title}
-            state="just-earned"
-            tone="xp"
-            glyph={<TrophyIcon size={22} />}
-          />
+          <span ref={badgeRef} className="inline-flex">
+            <Badge
+              name="Module complete"
+              detail={pack.manifest.title}
+              state="just-earned"
+              tone="xp"
+              glyph={<TrophyIcon size={22} />}
+            />
+          </span>
           <div className="flex flex-col gap-1">
             <h1 className="text-xl font-bold text-ink">Module complete</h1>
             <p className="max-w-prose text-sm text-ink-muted">

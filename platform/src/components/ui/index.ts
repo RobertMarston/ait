@@ -11,6 +11,14 @@ export type { ProgressBarProps, ProgressTone, ProgressSize } from "./ProgressBar
 export { ScoreDial } from "./ScoreDial";
 export type { ScoreDialProps } from "./ScoreDial";
 
+export { CountUp } from "./CountUp";
+export type { CountUpProps } from "./CountUp";
+
+export { BlueprintStamp } from "./BlueprintStamp";
+export type { BlueprintStampProps } from "./BlueprintStamp";
+
+export { useAmbientMotion } from "./useAmbientMotion";
+
 export { StreakChip } from "./StreakChip";
 export type { StreakChipProps } from "./StreakChip";
 

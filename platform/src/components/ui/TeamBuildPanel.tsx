@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "./motion";
 import { CardLabel } from "./Card";
 import { ProgressBar } from "./ProgressBar";
+import { useAmbientMotion } from "./useAmbientMotion";
 
 export const BUILD_STAGES = [
   "Quiet site",
@@ -57,6 +58,79 @@ function Layer({
 
 const PIERS = [50, 110, 170, 230];
 
+/**
+ * M4 layer 2 — blueprint grid drift. A faint 12px grid pans diagonally by
+ * exactly one cell over 60s so the loop is seamless (the "living drawing" feel).
+ * Only mounted when ambient motion is allowed; drifts only while active.
+ */
+const GRID = 12;
+function GridDrift({ active }: { active: boolean }) {
+  const v: number[] = [];
+  for (let x = -GRID; x <= 312; x += GRID) v.push(x);
+  const h: number[] = [];
+  for (let y = -GRID; y <= 192; y += GRID) h.push(y);
+  return (
+    <motion.g
+      aria-hidden
+      stroke="var(--accent)"
+      strokeWidth="0.5"
+      style={{ opacity: 0.08 }}
+      animate={active ? { x: [0, GRID], y: [0, GRID] } : { x: 0, y: 0 }}
+      transition={
+        active
+          ? { duration: 60, ease: "linear", repeat: Infinity }
+          : { duration: 0.3 }
+      }
+    >
+      {v.map((x) => (
+        <line key={`v${x}`} x1={x} y1="-12" x2={x} y2="192" />
+      ))}
+      {h.map((y) => (
+        <line key={`h${y}`} x1="-12" y1={y} x2="312" y2={y} />
+      ))}
+    </motion.g>
+  );
+}
+
+/**
+ * M4 layer 3 — survey glint. Every 45–90s (randomized) a single 300ms specular
+ * sweep (gold, "catching light") crosses a built element. Only scheduled while
+ * ambient motion is active; the timer is torn down when it pauses.
+ */
+function Glint({ active }: { active: boolean }) {
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    let t: ReturnType<typeof setTimeout>;
+    const loop = () => {
+      const delay = 45000 + Math.random() * 45000;
+      t = setTimeout(() => {
+        setTick((n) => n + 1);
+        loop();
+      }, delay);
+    };
+    loop();
+    return () => clearTimeout(t);
+  }, [active]);
+
+  if (!active || tick === 0) return null;
+  return (
+    <motion.line
+      key={tick}
+      x1="-8"
+      y1="118"
+      x2="8"
+      y2="98"
+      stroke="var(--xp)"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      initial={{ x: 40, opacity: 0 }}
+      animate={{ x: 250, opacity: [0, 0.5, 0] }}
+      transition={{ duration: 0.3, ease: "linear" }}
+    />
+  );
+}
+
 export function TeamBuildPanel({
   name,
   stage,
@@ -68,6 +142,10 @@ export function TeamBuildPanel({
   className,
 }: TeamBuildPanelProps) {
   const reduce = useReducedMotion();
+  // Ambient loops run only in the build panel, only when idle: paused while any
+  // text input is focused (resumes ~3s after blur), stopped at stage 6 "Opened"
+  // (the site is finished), never under reduced motion (motion.md M4).
+  const ambient = useAmbientMotion(stage < 6);
   const prevStage = useRef(stage);
   const stageName = BUILD_STAGES[Math.max(0, Math.min(6, stage))];
   const summary = `${name}, stage ${stage} of 6, ${stageName}, team ${Math.round(
@@ -101,6 +179,10 @@ export function TeamBuildPanel({
           role="img"
           aria-hidden
         >
+          {/* M4 layer 2: drifting blueprint grid (behind everything). Removed
+              entirely under reduced motion. */}
+          {!reduce && <GridDrift active={ambient} />}
+
           {/* Ground line — always present */}
           <line x1="10" y1="150" x2="290" y2="150" stroke="var(--border-strong)" strokeWidth="2" />
 
@@ -166,14 +248,36 @@ export function TeamBuildPanel({
             ))}
           </Layer>
 
-          {/* Crane — on site during build (1–5), departs at "Opened" */}
+          {/* Crane — on site during build (1–5), departs at "Opened".
+              M4 layer 1: slews ±4° over 90s with long ~18s dwells at each end
+              ("operator repositioning," not spinning), pivoting on the mast
+              base. Static under reduced motion / while paused. */}
           {stage >= 1 && stage <= 5 && (
-            <g stroke="var(--highlight-strong)" strokeWidth="2" fill="none">
+            <motion.g
+              stroke="var(--highlight-strong)"
+              strokeWidth="2"
+              fill="none"
+              style={{ transformBox: "view-box", transformOrigin: "270px 150px" }}
+              animate={ambient ? { rotate: [0, 4, 4, -4, -4, 0, 0] } : { rotate: 0 }}
+              transition={
+                ambient
+                  ? {
+                      duration: 90,
+                      times: [0, 0.15, 0.35, 0.5, 0.7, 0.85, 1],
+                      ease: "easeInOut",
+                      repeat: Infinity,
+                    }
+                  : { duration: 0.3 }
+              }
+            >
               <line x1="270" y1="150" x2="270" y2="40" />
               <line x1="270" y1="45" x2="215" y2="45" />
               <line x1="225" y1="45" x2="225" y2="58" stroke="var(--ink-subtle)" strokeWidth="1" />
-            </g>
+            </motion.g>
           )}
+
+          {/* M4 layer 3: survey glint. */}
+          {!reduce && <Glint active={ambient} />}
 
           {/* Stage 6: opened — pennant + lights */}
           <Layer show={stage >= 6} reduce={reduce}>

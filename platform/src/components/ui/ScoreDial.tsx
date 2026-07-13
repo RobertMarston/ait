@@ -3,7 +3,9 @@
 import { useId } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
-import { DUR } from "./motion";
+import { DUR, EASE } from "./motion";
+
+const SWEEP = 0.5; // dial arc sweep 0→value, 500ms once (motion.md M3)
 
 export interface ScoreDialProps {
   /** 0–100. Pass null/undefined for the idle state ("—", empty track). */
@@ -13,6 +15,17 @@ export interface ScoreDialProps {
   delta?: number;
   size?: number;
   label?: string;
+  /**
+   * Delay (seconds) before the arc sweep starts. Lets the dial lead a larger
+   * reveal cascade. Ignored under reduced motion. Default 0.
+   */
+  revealDelay?: number;
+  /**
+   * Fired once the sweep + delta have landed (motion.md M3). Lets a sibling —
+   * e.g. the engine-rendered coaching text — choreograph itself to land last
+   * *without* the drill engine needing to know the dial's internal timing.
+   */
+  onRevealComplete?: () => void;
   className?: string;
 }
 
@@ -29,6 +42,8 @@ export function ScoreDial({
   delta,
   size = 132,
   label = "Prompt Quality Score",
+  revealDelay = 0,
+  onRevealComplete,
   className,
 }: ScoreDialProps) {
   const reduce = useReducedMotion();
@@ -40,6 +55,9 @@ export function ScoreDial({
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const targetOffset = c * (1 - pct / 100);
+
+  const hasDelta = !idle && typeof delta === "number" && delta !== 0;
+  const handleRevealComplete = () => onRevealComplete?.();
 
   return (
     <div
@@ -81,7 +99,12 @@ export function ScoreDial({
             strokeDasharray={c}
             initial={{ strokeDashoffset: reduce ? targetOffset : c }}
             animate={{ strokeDashoffset: targetOffset }}
-            transition={{ duration: reduce ? 0 : 0.5, ease: "easeOut" }}
+            transition={{
+              duration: reduce ? 0 : SWEEP,
+              delay: reduce ? 0 : revealDelay,
+              ease: EASE.emphasized,
+            }}
+            onAnimationComplete={hasDelta ? undefined : handleRevealComplete}
           />
         )}
       </svg>
@@ -97,11 +120,15 @@ export function ScoreDial({
       </div>
 
       {/* Delta badge — fades in after the sweep. */}
-      {!idle && typeof delta === "number" && delta !== 0 && (
+      {hasDelta && (
         <motion.span
           initial={{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 4 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduce ? 0 : DUR.base, delay: reduce ? 0 : 0.5 }}
+          transition={{
+            duration: reduce ? 0 : DUR.base,
+            delay: reduce ? 0 : revealDelay + SWEEP,
+          }}
+          onAnimationComplete={handleRevealComplete}
           className={cn(
             "mt-2 inline-flex items-center gap-1 rounded-pill px-2 py-0.5 font-mono text-2xs",
             delta > 0 ? "text-success" : "text-ink-muted",

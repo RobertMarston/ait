@@ -1,11 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Badge,
+  BlueprintStamp,
   Button,
   Card,
   CardLabel,
+  CountUp,
   Header,
   Option,
   OptionGroup,
@@ -21,6 +24,7 @@ import {
   TeamBuildPanel,
   useToast,
 } from "@/components/ui";
+import { EASE } from "@/components/ui/motion";
 import {
   ChevronRightIcon,
   PlayIcon,
@@ -201,18 +205,36 @@ function TokenVisualizerDemo() {
 }
 
 function DrillDemo() {
+  const reduce = useReducedMotion();
   const [attempt, setAttempt] = useState<0 | 1>(0);
+  // Coaching text "lands last" — gated on the dial's onRevealComplete callback
+  // (M3). The drill engine never needs to know the dial's internal timing.
+  const [coachingIn, setCoachingIn] = useState(false);
   const value = attempt === 0 ? null : 78;
+
+  const reveal = () => {
+    setCoachingIn(false);
+    setAttempt(1);
+  };
+  const idle = () => {
+    setCoachingIn(false);
+    setAttempt(0);
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-8">
         <div className="flex flex-col items-center gap-2">
-          <ScoreDial value={value} delta={attempt === 1 ? 12 : undefined} />
+          <ScoreDial
+            value={value}
+            delta={attempt === 1 ? 12 : undefined}
+            onRevealComplete={() => setCoachingIn(true)}
+          />
           <div className="flex gap-2">
-            <Button size="sm" variant="secondary" onClick={() => setAttempt(0)}>
+            <Button size="sm" variant="secondary" onClick={idle}>
               Idle
             </Button>
-            <Button size="sm" variant="secondary" onClick={() => setAttempt(1)}>
+            <Button size="sm" variant="secondary" onClick={reveal}>
               Reveal
             </Button>
           </div>
@@ -223,7 +245,7 @@ function DrillDemo() {
             ["Specificity", 71, 0],
             ["Context set", 88, 9],
             ["Constraints", 54, 0],
-          ].map(([dim, val, d]) => (
+          ].map(([dim, val, d], i) => (
             <div key={dim as string} className="flex items-center gap-3">
               <span className="w-28 shrink-0 font-mono text-2xs uppercase tracking-[0.06em] text-ink-subtle">
                 {dim}
@@ -233,6 +255,8 @@ function DrillDemo() {
                 label={`${dim} score`}
                 value={attempt === 0 ? 0 : (val as number)}
                 seedFill={attempt === 0 ? 0 : 4}
+                // Bars fill left→right after the dial sweep, 60ms stagger (M3).
+                revealDelay={0.5 + i * 0.06}
                 tone={(val as number) >= 80 ? "success" : "accent"}
                 valueLabel={
                   attempt === 0
@@ -244,6 +268,19 @@ function DrillDemo() {
           ))}
         </div>
       </div>
+
+      {/* Coaching line — slides up 8px + fades in only once the cascade lands. */}
+      {attempt === 1 && (coachingIn || reduce) && (
+        <motion.p
+          initial={reduce ? { opacity: 1 } : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduce ? 0 : 0.2 }}
+          className="max-w-prose border-t border-border pt-3 text-sm text-ink"
+        >
+          <span className="font-semibold">Next lift:</span> Constraints — name the
+          length and format so the model has an unmistakable target.
+        </motion.p>
+      )}
     </div>
   );
 }
@@ -338,6 +375,154 @@ function BadgeDemo() {
           </Button>
         </div>
       </Cell>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ motion --- */
+
+/** M1 — the next-node breathing glow, isolated. */
+function NodeBreatheDemo() {
+  const reduce = useReducedMotion();
+  return (
+    <div className="flex items-center gap-6">
+      <div className="flex flex-col items-center">
+        <motion.span
+          className="relative flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface"
+          aria-hidden
+          animate={reduce ? { scale: 1 } : { scale: [1, 1.015, 1] }}
+          transition={
+            reduce
+              ? { duration: 0 }
+              : { duration: 3.2, ease: EASE.standard, repeat: Infinity }
+          }
+        >
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              className="absolute inset-0 rounded-full"
+              style={{
+                boxShadow:
+                  "0 0 0 6px color-mix(in oklab, var(--highlight) 22%, transparent)",
+              }}
+              animate={{ opacity: [0, 0.5, 0], scale: [1, 1.06, 1] }}
+              transition={{ duration: 3.2, ease: EASE.standard, repeat: Infinity }}
+            />
+          )}
+          {reduce && (
+            <span
+              aria-hidden
+              className="absolute inset-0 rounded-full"
+              style={{
+                boxShadow:
+                  "0 0 0 3px color-mix(in oklab, var(--highlight) 12%, transparent)",
+              }}
+            />
+          )}
+          <PlayIcon size={16} className="text-highlight" />
+        </motion.span>
+      </div>
+      <span className="rounded-pill bg-surface-sunken px-2 py-1 font-mono text-2xs uppercase tracking-[0.08em] text-highlight-ink">
+        You are here
+      </span>
+      <p className="max-w-xs text-sm text-ink-muted">
+        3.2s glow pulse + 1.5% scale, only on the single active node. Reduced
+        motion → a fixed 3px glow, no pulse.
+      </p>
+    </div>
+  );
+}
+
+/** M2 — odometer count-up + bar settle on an XP gain, plus a mini travel chip. */
+function XpTickDemo() {
+  const reduce = useReducedMotion();
+  const [xp, setXp] = useState(1840);
+  const [chip, setChip] = useState<{ id: number; amount: number } | null>(null);
+  const nextId = useRef(0);
+  const max = 2200;
+
+  const gain = (amount: number) => {
+    setXp((v) => Math.min(max, v + amount));
+    const id = nextId.current++;
+    setChip({ id, amount });
+    setTimeout(() => setChip((c) => (c && c.id === id ? null : c)), reduce ? 1500 : 900);
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="relative flex max-w-md items-center gap-3">
+        <span className="shrink-0 font-mono text-sm font-medium text-ink">Lv.4</span>
+        <ProgressBar
+          className="flex-1"
+          tone="xp"
+          label="XP to next level"
+          value={xp}
+          max={max}
+          seedFill={4}
+          valueLabel={
+            <span className="tabular-nums">
+              <CountUp value={xp} /> / {max.toLocaleString()} XP
+            </span>
+          }
+        />
+        <AnimatePresence>
+          {chip && (
+            <motion.span
+              key={chip.id}
+              aria-hidden
+              className="pointer-events-none absolute -top-6 left-1/3 whitespace-nowrap rounded-pill border border-xp bg-surface px-2 py-0.5 font-mono text-2xs font-medium text-xp shadow-elev-2"
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
+              animate={{ opacity: reduce ? 1 : [0, 1, 1, 0], y: reduce ? 0 : -4 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduce ? 0 : 0.75, ease: EASE.emphasized }}
+            >
+              +{chip.amount} XP
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </div>
+      <div className="flex gap-2">
+        <Button size="sm" variant="secondary" onClick={() => gain(40)}>
+          +40 XP
+        </Button>
+        <Button size="sm" variant="secondary" onClick={() => gain(120)}>
+          +120 XP
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setXp(1840)}>
+          Reset
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/** M5 — replayable blueprint completion stamp. */
+function StampDemo() {
+  const [playing, setPlaying] = useState(false);
+  const targetRef = useRef<HTMLSpanElement>(null);
+  return (
+    <div className="flex items-center gap-6">
+      <Button variant="secondary" onClick={() => setPlaying(true)} disabled={playing}>
+        Play stamp
+      </Button>
+      <span
+        ref={targetRef}
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface"
+        aria-hidden
+      >
+        <TrophyIcon size={18} className="text-xp" />
+      </span>
+      <p className="max-w-xs text-sm text-ink-muted">
+        Stamp settles (1.15→1.0, 8° tilt) + paper ripple, holds 1.2s, then shrinks
+        into the node ✔. Reduced motion → fade only, no travel/ripple.
+      </p>
+      {playing && (
+        <BlueprintStamp
+          xp={120}
+          targetRef={targetRef}
+          onDone={() => setPlaying(false)}
+        />
+      )}
     </div>
   );
 }
@@ -510,6 +695,44 @@ export default function StyleguidePage() {
 
         <Section n="12" title="Team-build panel (composite)" note="Layered SVG + progress bar + stage-up toast + a11y text summary. Idle = 'quiet site,' never sad.">
           <TeamBuildDemo />
+        </Section>
+
+        <Section
+          n="13"
+          title="Motion pass — M1–M5"
+          note="The approved ambient-motion wave. Every item ships a reduced-motion fallback: turn on your OS 'reduce motion' setting (macOS: Accessibility ▸ Display ▸ Reduce motion; Windows: Settings ▸ Accessibility ▸ Visual effects ▸ Animation effects) and reload — all loops stop, celebrations become opacity-only snaps, and the ambient build-panel layers are removed entirely. No loop ever runs under reduced motion."
+        >
+          <div className="flex flex-col gap-10">
+            <div className="flex flex-col gap-3">
+              <Label>M1 · next-node breathing</Label>
+              <NodeBreatheDemo />
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <Label>M2 · XP tick-up + bar settle + travel chip</Label>
+              <XpTickDemo />
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <Label>M3 · score reveal cascade (dial → staggered bars → deltas → coaching)</Label>
+              <DrillDemo />
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <Label>M4 · ambient site life (crane slew · grid drift · glint)</Label>
+              <p className="max-w-prose text-sm text-ink-muted">
+                Shown live in the team-build panel above (section 12) at stages
+                1–5. The loops pause while any text input on the page is focused
+                (click into the drill editor field to see them go quiet, ~3s to
+                resume) and stop entirely at stage 6 &ldquo;Opened.&rdquo;
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <Label>M5 · blueprint completion stamp</Label>
+              <StampDemo />
+            </div>
+          </div>
         </Section>
       </main>
     </ToastProvider>

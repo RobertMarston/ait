@@ -6,6 +6,7 @@ import { ProgressProvider } from "@/lib/progress/ProgressProvider";
 import { AppHeader } from "./AppHeader";
 import { TeamPanel } from "./TeamPanel";
 import { DemoFooter } from "./DemoFooter";
+import { XpGainFx } from "./XpGainFx";
 
 /**
  * The persistent learner frame (learner-ui.md §0): a fixed XP/progress header
@@ -37,6 +38,7 @@ export function LearnerFrame({
           </div>
 
           <DemoFooter />
+          <XpGainFx />
         </div>
       </ToastProvider>
     </ProgressProvider>
