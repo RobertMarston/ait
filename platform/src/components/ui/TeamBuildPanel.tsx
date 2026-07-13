@@ -249,31 +249,40 @@ export function TeamBuildPanel({
           </Layer>
 
           {/* Crane — on site during build (1–5), departs at "Opened".
-              M4 layer 1: slews ±4° over 90s with long ~18s dwells at each end
-              ("operator repositioning," not spinning), pivoting on the mast
-              base. Static under reduced motion / while paused. */}
+              M4 layer 1 (revised per stakeholder review 2026-07-12): the crane
+              STRUCTURE is fully static — the whole-structure slew read as the
+              crane tilting/broken. Instead the hoist chain + hook swing as a
+              gentle pendulum (±2.5° over 8s, eased turnarounds so it reads as
+              weight settling, not ticking), pivoting exactly at the jib
+              attachment point (225,45) so the rotation can never read as the
+              structure moving. Static under reduced motion / while paused. */}
           {stage >= 1 && stage <= 5 && (
-            <motion.g
-              stroke="var(--highlight-strong)"
-              strokeWidth="2"
-              fill="none"
-              style={{ transformBox: "view-box", transformOrigin: "270px 150px" }}
-              animate={ambient ? { rotate: [0, 4, 4, -4, -4, 0, 0] } : { rotate: 0 }}
-              transition={
-                ambient
-                  ? {
-                      duration: 90,
-                      times: [0, 0.15, 0.35, 0.5, 0.7, 0.85, 1],
-                      ease: "easeInOut",
-                      repeat: Infinity,
-                    }
-                  : { duration: 0.3 }
-              }
-            >
+            <g stroke="var(--highlight-strong)" strokeWidth="2" fill="none">
+              {/* Static structure: mast + jib. Never animates. */}
               <line x1="270" y1="150" x2="270" y2="40" />
               <line x1="270" y1="45" x2="215" y2="45" />
-              <line x1="225" y1="45" x2="225" y2="58" stroke="var(--ink-subtle)" strokeWidth="1" />
-            </motion.g>
+              {/* Chain + hook pendulum — origin is the jib attachment (225,45).
+                  A ~1px vertical drift makes the sway read as hanging weight. */}
+              <motion.g
+                stroke="var(--ink-subtle)"
+                strokeWidth="1"
+                style={{ transformBox: "view-box", transformOrigin: "225px 45px" }}
+                animate={
+                  ambient
+                    ? { rotate: [0, 2.5, 0, -2.5, 0], y: [0, 1, 0, 1, 0] }
+                    : { rotate: 0, y: 0 }
+                }
+                transition={
+                  ambient
+                    ? { duration: 8, ease: "easeInOut", repeat: Infinity }
+                    : { duration: 0.3 }
+                }
+              >
+                <line x1="225" y1="45" x2="225" y2="58" />
+                {/* Hook — a small open curve at the chain's end. */}
+                <path d="M225 58 c0 3.5 -4 3.5 -4 0" />
+              </motion.g>
+            </g>
           )}
 
           {/* M4 layer 3: survey glint. */}

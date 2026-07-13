@@ -719,12 +719,16 @@ export default function StyleguidePage() {
             </div>
 
             <div className="flex flex-col gap-3">
-              <Label>M4 · ambient site life (crane slew · grid drift · glint)</Label>
+              <Label>M4 · ambient site life (chain sway · grid drift · glint)</Label>
               <p className="max-w-prose text-sm text-ink-muted">
                 Shown live in the team-build panel above (section 12) at stages
-                1–5. The loops pause while any text input on the page is focused
-                (click into the drill editor field to see them go quiet, ~3s to
-                resume) and stop entirely at stage 6 &ldquo;Opened.&rdquo;
+                1–5. The crane structure is fully static (revised per stakeholder
+                review — a moving structure read as broken); only the hoist chain
+                + hook swing gently (±2.5&deg;, 8s period) from the jib
+                attachment point. The loops pause while any text input on the
+                page is focused (click into the drill editor field to see them go
+                quiet, ~3s to resume) and stop entirely at stage 6
+                &ldquo;Opened.&rdquo;
               </p>
             </div>
 
