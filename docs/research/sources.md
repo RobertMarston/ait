@@ -74,6 +74,10 @@ All sources accessed 2026-07-11 or 2026-07-12. Credibility legend: **[OFFICIAL]*
 - https://platform.claude.com/docs/en/api/messages — **[OFFICIAL]** Anthropic Messages API reference: temperature parameter semantics; non-determinism note. Directly fetched.
 - https://arxiv.org/abs/1508.07909 — **[PAPER]** Sennrich et al., canonical byte-pair-encoding subword tokenization paper (ACL 2016). Directly fetched.
 
+## Added during Round 3 curriculum audit (2026-07-12)
+- https://arxiv.org/abs/2310.13548 — **[PAPER]** Sharma et al. (Anthropic), "Towards Understanding Sycophancy in Language Models" (ICLR 2024): sycophancy is a general behavior of state-of-the-art assistants, linked to human-preference training. Directly fetched.
+- https://ai.meta.com/blog/llama-4-multimodal-intelligence/ — **[BLOG/OFFICIAL]** Re-verified by lead auditor 2026-07-12: Llama 4 weights downloadable on llama.com/Hugging Face; Scout fits a single H100 (self-hosting). Directly fetched.
+
 ## Governance & data safety (Area 6)
 
 ### Provider data policies

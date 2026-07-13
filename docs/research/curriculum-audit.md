@@ -313,3 +313,65 @@
 - **E6 (minor, judgment call):** the pricing table omits Claude Fable 5 ($10/$50), Anthropic's most capable and priciest model. Defensible — Anthropic itself says start with Opus 4.8 — but learners will see Fable in claude.ai's model picker; a one-line footnote would pre-empt "why isn't the best one listed?" questions. Architect's call.
 - **E7 (process):** module-101.md was edited *while this audit ran* (line numbers shifted between reads mid-audit). Round 2 verdicts reflect the file state at audit close; any Architect changes after that point need a delta check. Recommend an edit-freeze convention during audit passes.
 - **Carry-over from Round 1:** E4 (browser-verify the URLs that 403 automated fetch) remains the only ship-blocker — now including https://chatgpt.com/pricing/ used by pricing.md §6 and the OpenAI token-help page tagged *(pending manual verification)* on screens 101-2-1/2-2.
+
+---
+
+# Round 3 — Go deeper extension to Lessons 3–5 (2026-07-12)
+
+**Scope:** module-101.md Lessons 3–5 as revised (E7 edit freeze active — file state stable during this pass). **9 new substantive `[CITE]` markers.** The Architect's pre-identified resolutions were verified, not assumed; two claims required fresh primary sources, both fetched and added to the dossier (§1.5a sycophancy; Llama 4 re-verification note on §4.5).
+
+### R3-1 — 101-3-1 Go deeper (context-overflow behavior by surface)
+- **Claim:** "behavior at context overflow differs by surface — API requests over the limit return an error, while chat interfaces may drop oldest turns (FIFO) or summarize/compact earlier conversation"
+- **Verdict: SUPPORTED** — Architect's pre-identified source confirmed correct. One directly-fetched Anthropic page documents all three behaviors: "If the input alone already exceeds the model's context window, the API returns a 400 `invalid_request_error` ('prompt is too long')"; "chat interfaces such as claude.ai can manage the context window on a rolling 'first in, first out' basis"; and server-side compaction "automatically summarizes earlier parts of the conversation... so the conversation can continue past the context window limit." Source: https://platform.claude.com/docs/en/build-with-claude/context-windows (dossier §3.1–3.2). Resolve marker to this URL. The "if unsure, assume the oldest material is gone" advice is sound pedagogy on top.
+
+### R3-2 — 101-3-3 Go deeper (premium rates above a context-size threshold)
+- **Claim:** "some providers charge premium per-token rates for requests above a size threshold, e.g. higher input/output pricing beyond 200k tokens on 1M-context models"
+- **Verdict: SUPPORTED, with a valuable contrast note.** Verified on Google's official pricing page (re-fetched 2026-07-12, pricing.md §3): Gemini 3.1 Pro charges $2.00→$4.00 input and $12.00→$18.00 output above 200k-token prompts (2.5 Pro similarly tiered). The "some providers" hedge is exactly right, because the practice is NOT universal: Anthropic explicitly charges standard rates across the full 1M window ("a 900k-token request is billed at the same per-token rate as a 9k-token request" — https://platform.claude.com/docs/en/about-claude/pricing, long-context pricing section), and OpenAI's current page shows no long-context premium. **Sources to attach:** https://ai.google.dev/gemini-api/docs/pricing (the example) + the Anthropic long-context pricing anchor (the counter-example). Optional one-clause enrichment: "…while others explicitly charge flat rates across the whole window — check your provider." FAST-CHANGING (factsVersion stamp already present — correct).
+
+### R3-3 — 101-3-4 Go deeper (prompt caching ~90% cache-read discount)
+- **Claim:** "prompt caching lets repeated input content be reprocessed at a large discount, commonly ~90% off for cache reads"
+- **Verdict: SUPPORTED — the ~90% figure is verified at both major providers on pages re-fetched 2026-07-12.** Anthropic: cache reads cost 0.1x the base input price (= 90% off), with cache-write premiums of 1.25x/2x — https://platform.claude.com/docs/en/about-claude/pricing (prompt caching section; deeper docs at /docs/en/build-with-claude/prompt-caching). OpenAI: cached input ~90% off standard input (e.g. gpt-5.6-sol $0.50 cached vs $5.00) — https://developers.openai.com/api/docs/pricing. Dossier §2.3. Two accuracy nudges (not blockers): (a) "the provider can recognize the repeat" — on Anthropic caching is enabled via a `cache_control` field (automatic *management* once enabled), while OpenAI applies caching automatically; the current "can" hedge keeps the sentence true. (b) The stable-content-first habit the screen teaches is precisely how prefix caching works — well aligned with the official docs. The screen also correctly says "the tokens still count; they're just cheaper" (matches dossier §3.1: caching changes what you pay, not what counts toward the window).
+
+### R3-4 — 101-4-1 Go deeper (Llama open weights / self-hosting)
+- **Claim:** "Meta's Llama models are released with downloadable weights that organizations can self-host, in contrast to API-only hosted frontier models"
+- **Verdict: SUPPORTED — re-verified directly on Meta's official announcement 2026-07-12:** "Download the Llama 4 Scout and Llama 4 Maverick models today on llama.com and Hugging Face"; Scout "fits in a single NVIDIA H100 GPU" (self-hosting on own hardware). Source: https://ai.meta.com/blog/llama-4-multimodal-intelligence/ (dossier §4.5). The screen's trade-off framing (hosting burden, typical capability gap vs hosted frontier) is reasonable characterization; the capability-gap clause is opinion-adjacent — the "typically some capability gap" hedge keeps it defensible. One currency note for the facilitator guide, not the learner screen: Meta's own frontier model (Muse Spark) is now closed-weight — Llama remains the open line (dossier §4.5, FAST-CHANGING).
+
+### R3-5 — 101-4-4 Go deeper (multimodal: understanding vs generating)
+- **Claim:** "multimodal model families include both models that accept non-text inputs (images, audio) for analysis and distinct variants that generate images, audio, or video"
+- **Verdict: SUPPORTED** — cleanly provable from three directly-fetched official pages. Understanding side: every current Claude model supports "text and image input, text output" (https://platform.claude.com/docs/en/about-claude/models/overview) — which also proves the input/output asymmetry in one line: Claude reads images but doesn't generate them. Generating side as distinct variants: OpenAI's lineup prices gpt-image-2 (image gen), gpt-realtime-2.1 (audio), sora-2 (video) as separate models alongside the GPT-5.6 text family (https://developers.openai.com/api/docs/pricing); Google similarly ships separate generation lines (image/video/audio) alongside multimodal-input Gemini models (https://ai.google.dev/gemini-api/docs/models). The screen's closing verification point ("a model can misread an image exactly as confidently as it can misstate a fact") is a sound extension of §1.5 at pedagogy level.
+
+### R3-6 — 101-4-5 Go deeper (Claude in specific M365 Copilot surfaces)
+- **Claim:** "Microsoft documents Anthropic Claude models as selectable in specific M365 Copilot surfaces (e.g., Researcher, Copilot in Excel), alongside Azure OpenAI GPT models"
+- **Verdict: SUPPORTED** — near-verbatim from the already-anchored official page (ms.date 2026-06-03, directly fetched): "Researcher agent in Microsoft 365 Copilot supports working with Claude AI models from Anthropic"; "Copilot in Excel, enterprise users can choose Claude models... after Anthropic is enabled in the Microsoft 365 admin center"; Copilot Cowork "uses Anthropic models." Source: https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-subprocessor-overview (+ the M365 privacy page's Anthropic/OpenAI subprocessor pointers, ms.date 2026-07-09). One admin-relevant nuance available if the add-on pack wants it: Anthropic-subprocessor models are currently excluded from the EU Data Boundary (same privacy page). FAST-CHANGING roster — factsVersion stamp present, now on the named evergreen refresh list.
+
+### R3-7 — 101-4-5 Go deeper (GitHub Copilot model picker)
+- **Claim:** "GitHub Copilot's model picker offers OpenAI, Anthropic, and Google models"
+- **Verdict: SUPPORTED** — Architect's pre-identified source confirmed: https://docs.github.com/en/copilot/reference/ai-models/supported-models (directly fetched) lists OpenAI (GPT-5.4/5.5/5.6 families), Anthropic (Fable 5, Opus 4.5–4.8, Sonnet, Haiku), and Google (Gemini 2.5/3.x) models. The marker's wording is accurate (it doesn't claim exclusivity). **However — related correction on 101-4-1:** that screen's Sources annotation [1] says the picker "offers *exactly* OpenAI, Anthropic, Google models," which is wrong — the same page also lists Microsoft's MAI-Code-1-Flash and Moonshot's Kimi-K2.7-Code. Fix the annotation: "offers OpenAI, Anthropic, and Google models, among others."
+
+### R3-8 — 101-5-1 Go deeper (clear/direct/specific across provider guides)
+- **Claim:** "official provider prompting guides recommend clear, direct, specific instructions over vague or padded phrasing"
+- **Verdict: SUPPORTED** — Architect's pre-identified sources confirmed; this is dossier §5.1, corroborated by all three official guides: Anthropic ("Be clear and direct" — golden rule: a colleague with minimal context should be able to follow it) https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices ; OpenAI (Strategy 1 "Write clear instructions") https://developers.openai.com/api/docs/guides/prompt-engineering ; Google ("Give clear and specific instructions") https://ai.google.dev/gemini-api/docs/prompting-strategies. STABLE. The "politeness doesn't steer" framing is pedagogical gloss — fine. Resolve marker to all three URLs.
+
+### R3-9 — 101-5-3 Go deeper (sycophancy)
+- **Verdict: SUPPORTED — with the strong source the coordinator asked for, now fetched and in the dossier (§1.5a).** Sharma et al. (Anthropic), "Towards Understanding Sycophancy in Language Models" (arXiv 2310.13548, ICLR 2024): "sycophancy is a general behavior of state-of-the-art AI assistants, likely driven in part by human preference judgments" — peer-reviewed, Anthropic-authored, and it studies exactly the claimed behavior (agreeing with the user's stated views/apparent preferences). The screen's countermeasure ("ask for the three weakest points" — a question agreement can't satisfy) is a sound practical application. Resolve marker to https://arxiv.org/abs/2310.13548. STABLE. Note the "documented tendency" wording in the claim is precisely right — keep it; do not strengthen to "always."
+
+### Fast-fact spot-checks requested
+- **101-3-4 caching discount (factsVersion: 2026-07):** figure verified today at 0.1x/~90% for Anthropic and OpenAI. Added to evergreen-strategy.md's named refresh list — covered by the monthly pricing re-fetch (instruction added: check the multipliers, not just the prices).
+- **101-4-5 Copilot model roster (factsVersion: 2026-07):** verified today against the Microsoft subprocessor page and GitHub supported-models page. Added to the named refresh list under the monthly Area 4 spot-check.
+- (Also stamped and verified: 101-3-3's >200k premium tiering — same pricing pages, same monthly cadence; added to the list.)
+
+### Round 3 corrections list for the Curriculum Architect
+1. **101-4-1 Sources annotation [1]:** delete "exactly" — the GitHub picker also includes Microsoft (MAI-Code-1-Flash) and Moonshot (Kimi-K2.7-Code) models. Suggested: "offers OpenAI, Anthropic, and Google models, among others."
+2. **101-3-3 Go deeper:** attach sources — https://ai.google.dev/gemini-api/docs/pricing (the >200k example) and optionally add the contrast clause: "…while others (e.g. Anthropic) explicitly charge flat rates across the whole window" (https://platform.claude.com/docs/en/about-claude/pricing, long-context section). Strengthens accuracy and teaches "check your provider."
+3. **Marker resolutions (no wording changes needed):** R3-1 → Anthropic context-windows URL; R3-3 → Anthropic pricing (prompt-caching section) + OpenAI pricing; R3-4 → Meta Llama 4 announcement; R3-5 → Anthropic models overview + OpenAI pricing + Google models; R3-6 → Microsoft subprocessor-overview (+ M365 privacy); R3-7 → GitHub supported-models; R3-8 → the three provider prompting-guide URLs; R3-9 → arXiv 2310.13548.
+
+### Round 3 summary table
+
+| Verdict | Count | Items |
+|---|---|---|
+| SUPPORTED | 9 of 9 markers | R3-1 through R3-9 |
+| NEEDS REVISION | 0 markers (2 adjacent fixes: one Sources annotation on 101-4-1; one recommended source-attach + optional clause on 101-3-3) | see corrections list |
+| UNSUPPORTED / CONTESTED | 0 | — |
+
+### Round 3 escalation items
+- **None new.** All nine claims resolved to official or peer-reviewed sources; the two corrections are mechanical. Carry-overs: E4 (browser-verify 403'd URLs) remains the ship-blocker; E6 (Fable 5 table footnote) still awaits the Architect's call. E7's edit freeze worked — no mid-audit drift this round; recommend keeping the convention.

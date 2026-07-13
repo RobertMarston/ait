@@ -25,12 +25,13 @@ publication (they 403 automated fetching).
 
 Depth mechanism (stakeholder round 2): lesson screens may carry an optional collapsed
 **Go deeper** block (≤150 words, no XP) and/or one integral inline worked example (core
-may stretch to ≤180 words). **Lessons 1–2 below demonstrate the treatment; Lessons 3–5
-receive it after stakeholder approval of the direction.** Round-2 claims were drafted
-with `[CITE: ...]` markers (that string is the convention example) and are now fully
-resolved: 7/8 audit-supported as written, 1 corrected (tokenizer vocabulary magnitude),
-all pricing verified against live official pages 2026-07-12. Per process note E7,
-future audit passes run under an edit freeze on this file.
+may stretch to ≤180 words). **Depth treatment is rolled out module-wide (stakeholder
+approved 2026-07-12): Lessons 1–2 in round 2, Lessons 3–5 in round 3.** All three audit
+rounds are complete and every drafting-phase `[CITE: ...]` marker (that string is the
+convention example) is resolved to numbered Sources — round 3 closed 9/9 supported,
+zero revisions. The module is content-final and ready for live-pack conversion.
+Remaining pre-publication gate: browser-verify the sources tagged *(pending manual
+verification)*. Per process note E7, audit passes run under an edit freeze.
 
 Refresh diary (fast-rotting content): **2026-09-01 — Sonnet 5 introductory pricing
 ($2/$10) expires 2026-08-31; update the price tables in 101-2-3/101-2-4 Go deeper
@@ -331,10 +332,19 @@ the same time. Anything off the desk, it can't see.
 This single limit explains a lot of "AI weirdness" — why a model seems to forget the
 start of a very long chat, or why it can't read a document that's simply too big to fit.
 
+**Go deeper — what happens when you hit the wall** *(optional, collapsed)*
+> It depends on the surface. A raw API request that exceeds the window is rejected with
+> an error — nothing silently vanishes. Chat products are gentler: they may drop the
+> oldest turns on a first-in-first-out basis, or compress earlier conversation into a
+> summary to make room. [1] That's why the advice two screens from now — restate what
+> matters — works in every case: whatever the product did to your early messages, a
+> fresh restatement puts them back on the desk. If you're unsure what a tool does at
+> the limit, assume the oldest material is gone.
+
 *(xp: 10)*
 
 **Sources:**
-- [1] Anthropic — Context windows ("all the text a language model can reference when generating a response, including the response itself"): https://platform.claude.com/docs/en/build-with-claude/context-windows
+- [1] Anthropic — Context windows (definition "including the response itself"; overflow behaviors: API returns 400 "prompt is too long", chat interfaces manage FIFO, server-side compaction summarizes earlier turns): https://platform.claude.com/docs/en/build-with-claude/context-windows
 
 ### 101-3-2 — `lesson`: No memory beyond the window
 The model has no memory of you between separate conversations, and within one
@@ -366,6 +376,18 @@ buried in the middle of a very long input. [4][5]
 The useful instinct: know that the limit exists and that it differs by model, so when
 something "won't fit" or "gets ignored," you know where to look.
 
+**Go deeper — why bigger windows aren't free** *(optional, collapsed)*
+> Two reasons. **Cost:** the model processes every token in the window on every
+> request, and some providers charge premium per-token rates once a request crosses a
+> size threshold — for example, higher rates beyond 200k tokens on 1M-window models —
+> though not all providers do: Anthropic explicitly charges flat rates across its whole
+> window. Check your provider. [6][7]
+> **Attention:** researchers measured that models retrieve facts best from the
+> beginning or end of a long input, with accuracy sagging in the middle. [4] Newer
+> models mitigate this, but provider guidance still warns about degradation on very
+> long inputs. [5] Practical upshot: position matters. Put your instruction and the key
+> material where they're easy to find — up front — not buried mid-pile.
+
 *(xp: 10 · factsVersion: 2026-07)*
 
 **Sources:**
@@ -374,6 +396,8 @@ something "won't fit" or "gets ignored," you know where to look.
 - [3] Google — Gemini 3 (1M-token input context): https://ai.google.dev/gemini-api/docs/gemini-3
 - [4] Liu et al. — Lost in the Middle (TACL 2023): https://arxiv.org/abs/2307.03172
 - [5] Anthropic — Context windows (long-context degradation guidance): https://platform.claude.com/docs/en/build-with-claude/context-windows
+- [6] Google — Gemini API pricing (higher input/output rates above 200k-token prompts): https://ai.google.dev/gemini-api/docs/pricing
+- [7] Anthropic — Pricing, long-context section (flat per-token rates across the full window): https://platform.claude.com/docs/en/about-claude/pricing
 
 ### 101-3-4 — `lesson`: Working with the window, not against it
 When you have more material than fits — or than the model handles well — a few moves help:
@@ -385,7 +409,21 @@ When you have more material than fits — or than the model handles well — a f
 These are the same habits as token-thinking from Lesson 2, viewed from a different angle:
 respect the size of the desk, and organize what you put on it.
 
-*(xp: 10)*
+**Go deeper — the cache discount** *(optional, collapsed)*
+> One more reason not to fear re-sending context: providers cache. When consecutive
+> requests share the same opening content — the same document, the same long
+> instructions — the provider can recognize the repeat and charge a fraction of the
+> normal rate for the cached part; cache reads are commonly around 90% cheaper. [1][2]
+> The tokens still count; they're just cheaper the second time. This is why a long
+> conversation about one document costs less than the raw arithmetic suggests — and why
+> keeping the *stable* material at the start of your prompt, with the changing question
+> at the end, is a habit that quietly saves money.
+
+*(xp: 10 · factsVersion: 2026-07)*
+
+**Sources:**
+- [1] Anthropic — Pricing, prompt-caching section (cache reads at 0.1x base input price): https://platform.claude.com/docs/en/about-claude/pricing
+- [2] OpenAI — API pricing (cached input ~90% off standard input): https://developers.openai.com/api/docs/pricing
 
 ### 101-3-5 — `quiz`: What fits on the desk
 **Halfway through a long conversation, the model seems to "forget" your first instruction.
@@ -426,12 +464,23 @@ orientation, not a leaderboard — and see the last screen for why.
 
 *As of July 2026.*
 
+**Go deeper — hosted models vs open weights** *(optional, collapsed)*
+> Every family on this screen is a hosted service: you send text to the provider's
+> computers and pay per token. There's a second category — **open-weights models**,
+> like Meta's Llama family, whose trained parameters can be downloaded and run on
+> hardware you control. [4] Companies choose open weights when data can't leave their
+> own infrastructure, or to control per-token costs at very high volume — and in exchange
+> they take on hosting, maintenance, and typically some capability gap versus the
+> hosted frontier. For day-to-day professional use, the hosted four cover it; just know
+> the other door exists, because your IT team may bring it up.
+
 *(xp: 10)*
 
 **Sources:**
-- [1] GitHub — Copilot supported models (model picker offers exactly OpenAI, Anthropic, Google models): https://docs.github.com/en/copilot/reference/ai-models/supported-models
+- [1] GitHub — Copilot supported models (model picker offers OpenAI, Anthropic, and Google models, among others): https://docs.github.com/en/copilot/reference/ai-models/supported-models
 - [2] Microsoft — Which Copilot for your organization: https://learn.microsoft.com/en-us/microsoft-365/copilot/which-copilot-for-your-organization
 - [3] Microsoft — M365 Copilot privacy (architecture: LLMs + Microsoft Graph + M365 apps): https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy
+- [4] Meta — Llama 4 announcement (downloadable weights on llama.com / Hugging Face; runs on own hardware): https://ai.meta.com/blog/llama-4-multimodal-intelligence/
 
 ### 101-4-2 — `lesson`: Claude (Anthropic)
 Claude is Anthropic's model family. Anthropic positions it for careful reasoning on
@@ -488,12 +537,24 @@ shop.
 
 *Vendor-stated strengths, as of July 2026.*
 
+**Go deeper — what "multimodal" actually covers** *(optional, collapsed)*
+> "Multimodal" bundles two abilities that are easy to blur. **Understanding** other
+> media: you attach a photo of a corroded fixture or a chart, and the model reasons
+> about it in text. **Generating** other media: separate model variants produce images,
+> audio, or video from a description. [1][4][5] A single brand name — Gemini, GPT — usually
+> spans a lineup of such variants, not one do-everything model. For professional work
+> the understanding direction is usually the valuable one ("what does this photo of the
+> junction box show?") — and it inherits every verification habit from Lesson 1: a
+> model can misread an image exactly as confidently as it can misstate a fact.
+
 *(xp: 10 · factsVersion: 2026-07)*
 
 **Sources:**
-- [1] Google — Gemini API models (multimodal lineup): https://ai.google.dev/gemini-api/docs/models
+- [1] Google — Gemini API models (multimodal-input Gemini lineup plus separate image/video/audio generation lines): https://ai.google.dev/gemini-api/docs/models
 - [2] Google — Generative AI in Google Workspace privacy hub: https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub
 - [3] Google — Gemini 3 (1M-token input / 64k-token output): https://ai.google.dev/gemini-api/docs/gemini-3
+- [4] Anthropic — Models overview (current Claude models: text and image input, text output): https://platform.claude.com/docs/en/about-claude/models/overview
+- [5] OpenAI — API pricing (distinct generation models — gpt-image-2, gpt-realtime-2.1, sora-2 — alongside the GPT text family): https://developers.openai.com/api/docs/pricing
 
 ### 101-4-5 — `lesson`: Copilot (Microsoft)
 Copilot is a bit different from the other three. It's an *assistant product* rather than
@@ -511,11 +572,21 @@ just the map-level view.
 
 *As of July 2026.*
 
-*(xp: 10)*
+**Go deeper — the picker under the hood** *(optional, collapsed)*
+> Microsoft's own documentation lists both Azure-hosted OpenAI GPT models and Anthropic
+> Claude models among the systems serving Microsoft 365 Copilot — with Claude
+> selectable in specific surfaces such as Researcher and Copilot in Excel. [1][2]
+> GitHub Copilot goes further, offering a model picker across OpenAI, Anthropic, and
+> Google. [3] The takeaway isn't the brand names — it's the architecture: "assistant
+> products" and "models" are separate layers, and the same assistant can swap engines
+> underneath. Expect more of the tools you use to work this way.
+
+*(xp: 10 · factsVersion: 2026-07)*
 
 **Sources:**
-- [1] Microsoft — M365 Copilot privacy (Graph grounding): https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy
-- [2] Microsoft — Copilot AI subprocessors (OpenAI GPT and Anthropic Claude models): https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-subprocessor-overview
+- [1] Microsoft — M365 Copilot privacy (Graph grounding; Anthropic/OpenAI subprocessor pointers): https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy
+- [2] Microsoft — Copilot AI subprocessors (Claude in Researcher, Copilot in Excel, Copilot Cowork; Azure OpenAI GPT models): https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-subprocessor-overview
+- [3] GitHub — Copilot supported models: https://docs.github.com/en/copilot/reference/ai-models/supported-models
 
 ### 101-4-6 — `lesson`: How to choose (and why this ages)
 Three honest points:
@@ -565,7 +636,23 @@ try. Four ingredients cover most of it:
 You'll go deep on this in Module 201. Here you just try it — because the fastest way to
 understand these tools is to use one.
 
+**Go deeper — why specificity beats politeness** *(optional, collapsed)*
+> Being courteous to the model is fine — it just doesn't steer anything. The model
+> conditions its output on the information in your words, and "please do a good job"
+> carries no information about the job. Provider prompting guides converge on the same
+> advice: be clear, direct, and specific rather than padded or vague. [1][2][3]
+> Compare the steering content: "Could you please maybe summarize this nicely?" tells
+> it almost nothing. "Summarize for a client who hasn't read it: 3 bullets, under 60
+> words, no jargon" is four precise instructions. Spend your words on target
+> information — audience, format, length, tone — not on cushioning. (You can still say
+> thanks. It costs a token or two.)
+
 *(xp: 10)*
+
+**Sources:**
+- [1] Anthropic — Prompting best practices ("Be clear and direct"): https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+- [2] OpenAI — Prompt engineering guide (Strategy 1: "Write clear instructions"): https://developers.openai.com/api/docs/guides/prompt-engineering
+- [3] Google — Gemini prompting strategies ("Give clear and specific instructions"): https://ai.google.dev/gemini-api/docs/prompting-strategies
 
 ### 101-5-2 — `prompt-drill`: Draft a clear request
 - `scenario`: "You attended a 45-minute internal project meeting and took rough notes. You
@@ -597,7 +684,21 @@ again. Two or three quick rounds usually beats agonizing over the perfect openin
 And — carrying Lesson 1 forward — read the result critically. Iterate on the wording, and
 verify anything load-bearing before you rely on it.
 
+**Go deeper — three first-prompt failure patterns** *(optional, collapsed)*
+> Watch for these in your own prompts this week:
+> - **The mind-reader:** "Improve this." Improve *how*, for *whom*? Without context the
+>   model guesses, and it guesses generically.
+> - **The kitchen sink:** ten requirements in one breath, some conflicting. The model
+>   satisfies a few and silently drops the rest. Split the job, or rank what matters.
+> - **The yes-man trap:** asking "is this good?" — models have a documented tendency
+>   toward agreeable answers that match the user's apparent hopes, known as
+>   sycophancy. [1] Ask instead for something agreement can't satisfy: "list the three
+>   weakest points."
+
 *(xp: 10)*
+
+**Sources:**
+- [1] Sharma et al. (Anthropic) — Towards Understanding Sycophancy in Language Models (ICLR 2024): https://arxiv.org/abs/2310.13548
 
 ### 101-5-4 — `prompt-drill`: Fix a weak prompt
 - `scenario`: "A colleague sent this prompt and got a vague, unusable reply: *'Write about
