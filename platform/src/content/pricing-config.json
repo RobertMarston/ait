@@ -1,0 +1,38 @@
+{
+  "verified_at": "2026-07-12",
+  "source": "provider public price sheets",
+  "stale_after_days": 60,
+  "models": [
+    {
+      "name": "Claude Haiku 4.5",
+      "provider": "Anthropic",
+      "inputPerMTok": 1.0,
+      "outputPerMTok": 5.0
+    },
+    {
+      "name": "Gemini 3.5 Flash",
+      "provider": "Google",
+      "inputPerMTok": 1.5,
+      "outputPerMTok": 9.0
+    },
+    {
+      "name": "Claude Sonnet 5",
+      "provider": "Anthropic",
+      "inputPerMTok": 3.0,
+      "outputPerMTok": 15.0,
+      "notes": "Standard rate; introductory $2/$10 per MTok through 2026-08-31."
+    },
+    {
+      "name": "Claude Opus 4.8",
+      "provider": "Anthropic",
+      "inputPerMTok": 5.0,
+      "outputPerMTok": 25.0
+    },
+    {
+      "name": "GPT-5.6 Sol",
+      "provider": "OpenAI",
+      "inputPerMTok": 5.0,
+      "outputPerMTok": 30.0
+    }
+  ]
+}

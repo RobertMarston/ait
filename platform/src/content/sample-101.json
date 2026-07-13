@@ -17,7 +17,11 @@
           "id": "screen-what-is-a-prompt",
           "title": "What is a prompt?",
           "xp": 10,
-          "body": "A **prompt** is the instruction you give an AI model. Clear prompts state the goal, the audience, and the desired format. This is placeholder content."
+          "body": "A **prompt** is the instruction you give an AI model. Clear prompts state the goal, the audience, and the desired format. This is placeholder content.",
+          "goDeeper": {
+            "title": "Go deeper — prompt vs. context window",
+            "body": "Your prompt is only part of what the model reads. Alongside it sits any *context* you attach — pasted documents, prior turns in the conversation, tool results — and all of it competes for the same **context window**, the fixed token budget the model can attend to at once.\n\nTwo practical consequences:\n\n- A long pasted document can crowd out room for a long answer.\n- Everything in the window is billed, so a tight prompt with only the context the task needs is usually both cheaper and sharper.\n\nYou do not need this to write a good prompt today — it just explains *why* concise, well-scoped prompts tend to work better as tasks get bigger."
+          }
         },
         {
           "kind": "quiz",

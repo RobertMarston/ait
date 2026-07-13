@@ -14,3 +14,5 @@ export type { PromptDrillScreenProps } from "./PromptDrillScreen";
 
 export { Markdown } from "./markdown";
 export { SourcesPanel } from "./SourcesPanel";
+export { Disclosure } from "./Disclosure";
+export type { DisclosureProps } from "./Disclosure";

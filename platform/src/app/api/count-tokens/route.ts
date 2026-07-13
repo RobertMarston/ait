@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { countTokens } from "@/lib/ai";
+import { countTokens, isMockAi } from "@/lib/ai";
 
 /**
  * POST /api/count-tokens
  *
  * Returns the token count for a piece of text via the AI seam
- * (`src/lib/ai` `countTokens`). Server-side only. Identical shape in MOCK_AI
- * (≈4 chars/token) and real mode (Anthropic count-tokens API).
+ * (`src/lib/ai` `countTokens`). Server-side only. The response also carries a
+ * `mock` flag so the token visualizer can hide its "Claude actually counts"
+ * secondary line in mock mode — no vendor name on a simulated number
+ * (learner-ui.md §5.1c). In MOCK_AI it's ≈4 chars/token; in real mode it's the
+ * Anthropic count-tokens API.
  */
 
 const bodySchema = z.object({
@@ -32,7 +35,7 @@ export async function POST(request: Request) {
 
   try {
     const count = await countTokens(parsed.data.text);
-    return NextResponse.json({ count }, { status: 200 });
+    return NextResponse.json({ count, mock: isMockAi() }, { status: 200 });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Token count failed.";
     return NextResponse.json({ error: message }, { status: 500 });

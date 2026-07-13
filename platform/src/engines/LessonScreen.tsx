@@ -3,6 +3,7 @@
 import { Button, Card, CardLabel } from "@/components/ui";
 import { ChevronRightIcon } from "@/components/ui/Icons";
 import type { Screen } from "@/lib/content/schema";
+import { Disclosure } from "./Disclosure";
 import { Markdown } from "./markdown";
 import { SourcesPanel } from "./SourcesPanel";
 
@@ -33,6 +34,23 @@ export function LessonScreen({ screen, onContinue, isLast }: LessonScreenProps) 
       </div>
 
       <Markdown body={screen.body} />
+
+      {/*
+        Opt-in depth (content-model.md §2.1) — collapsed by default, no XP for
+        opening. The core concept above stands without it; this is for the
+        curious. Fast-rotting facts (prices, model specs) live here, not the body.
+      */}
+      {screen.goDeeper && (
+        <Disclosure
+          label="Go deeper"
+          title={screen.goDeeper.title ?? "Go deeper"}
+        >
+          <div className="flex flex-col gap-4">
+            <Markdown body={screen.goDeeper.body} />
+            <SourcesPanel sources={screen.goDeeper.sources} />
+          </div>
+        </Disclosure>
+      )}
 
       <SourcesPanel
         sources={screen.sources}

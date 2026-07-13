@@ -18,8 +18,14 @@ import {
 import type { JudgeResult } from "@/lib/ai";
 import type { Screen } from "@/lib/content/schema";
 import type { DrillAwardResult } from "@/lib/progress";
+import { Disclosure } from "./Disclosure";
 
 type DrillData = Extract<Screen, { kind: "prompt-drill" }>;
+
+interface RespondResult {
+  text: string;
+  simulated: boolean;
+}
 
 export interface PromptDrillScreenProps {
   screen: DrillData;
@@ -35,6 +41,8 @@ export interface PromptDrillScreenProps {
 interface Scored {
   result: JudgeResult;
   award: DrillAwardResult;
+  /** The exact prompt that was scored — what the MODEL RESPONSE panel answers. */
+  prompt: string;
 }
 
 function deltaText(delta: number | undefined): string {
@@ -61,6 +69,11 @@ export function PromptDrillScreen({
   const [error, setError] = useState<string | null>(null);
   const [scored, setScored] = useState<Scored | null>(null);
   const [showExample, setShowExample] = useState(false);
+  // MODEL RESPONSE panel (§4) — load-on-demand so it costs nothing unless asked.
+  const [respOpen, setRespOpen] = useState(false);
+  const [response, setResponse] = useState<RespondResult | null>(null);
+  const [respLoading, setRespLoading] = useState(false);
+  const [respError, setRespError] = useState<string | null>(null);
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const seq = useRef(0);
 
@@ -93,6 +106,10 @@ export function PromptDrillScreen({
     }
     setError(null);
     setScoring(true);
+    // A fresh attempt invalidates any previously revealed model response.
+    setRespOpen(false);
+    setResponse(null);
+    setRespError(null);
     try {
       const res = await fetch("/api/judge", {
         method: "POST",
@@ -106,12 +123,41 @@ export function PromptDrillScreen({
       if (!res.ok) throw new Error("Judge request failed.");
       const result = (await res.json()) as JudgeResult;
       const award = onScored(result.score, result.dimensionScores);
-      setScored({ result, award });
+      setScored({ result, award, prompt });
       setShowExample((prev) => prev || award.attempts >= 1);
     } catch {
       setError("Scoring failed — try running the prompt again.");
     } finally {
       setScoring(false);
+    }
+  };
+
+  // Fetch what the model actually answers to the scored prompt (§4). Called only
+  // when the learner opens the panel, so no model cost is incurred otherwise.
+  const revealResponse = async () => {
+    if (!scored || response || respLoading) return;
+    setRespLoading(true);
+    setRespError(null);
+    try {
+      const res = await fetch("/api/respond", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prompt: scored.prompt,
+          screenContext: {
+            scenario: screen.scenario,
+            instructions: screen.instructions,
+            screenId: screen.id,
+          },
+        }),
+      });
+      if (!res.ok) throw new Error("Response request failed.");
+      const data = (await res.json()) as RespondResult;
+      setResponse(data);
+    } catch {
+      setRespError("Couldn't load the response — try again.");
+    } finally {
+      setRespLoading(false);
     }
   };
 
@@ -281,6 +327,56 @@ export function PromptDrillScreen({
             </Button>
           </div>
         </div>
+      )}
+
+      {/* MODEL RESPONSE panel (§4) — collapsed by default, load-on-demand. See
+          what the model actually answers to your prompt, in both mock and real
+          modes. Never blocks or degrades the judge flow above. */}
+      {scored && (
+        <Disclosure
+          label="Model response"
+          title={
+            respOpen
+              ? "What the model answered"
+              : "Reveal what the model answers to your prompt"
+          }
+          open={respOpen}
+          onOpenChange={(next) => {
+            setRespOpen(next);
+            if (next) void revealResponse();
+          }}
+        >
+          {respLoading && (
+            <p aria-live="polite" className="text-sm text-ink-muted">
+              Running your prompt through the model…
+            </p>
+          )}
+          {respError && (
+            <p className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+              <DiamondIcon size={16} className="shrink-0 text-highlight-ink" />
+              {respError}
+              <button
+                type="button"
+                onClick={() => void revealResponse()}
+                className="font-medium text-accent"
+              >
+                Try again
+              </button>
+            </p>
+          )}
+          {response && (
+            <div className="flex flex-col gap-2" aria-live="polite">
+              {response.simulated && (
+                <span className="w-fit rounded-sm bg-surface px-2 py-0.5 font-mono text-2xs uppercase tracking-[0.06em] text-ink-subtle">
+                  Simulated
+                </span>
+              )}
+              <p className="max-w-prose whitespace-pre-wrap text-sm text-ink-muted">
+                {response.text}
+              </p>
+            </div>
+          )}
+        </Disclosure>
       )}
 
       {/* Example reveal — unlocks after a scored attempt (try before you copy). */}

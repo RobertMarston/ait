@@ -80,11 +80,30 @@ const screenBase = {
   asOf: z.string().min(1).optional(),
 };
 
+/**
+ * Opt-in depth for the curious (content-model.md §2.1). A titled,
+ * collapsed-by-default expandable that a lesson screen may additionally carry.
+ * The screen must teach its one concept completely without it; opening it earns
+ * **no XP**. New factual claims inside `body` follow the same citation lifecycle
+ * as the screen body, so `goDeeper` may carry its own resolved `sources` list.
+ */
+export const goDeeperSchema = z.object({
+  /** Short, curiosity-hooking title. Optional; the UI supplies a default. */
+  title: z.string().min(1).optional(),
+  /** Markdown, ≤150 words. Required — a `goDeeper` with no body is meaningless. */
+  body: z.string().min(1),
+  /** Resolved Sources for claims that live only in the deeper dive. */
+  sources: z.array(sourceSchema).optional(),
+});
+export type GoDeeper = z.infer<typeof goDeeperSchema>;
+
 /** A read-only teaching screen rendered from markdown. */
 export const lessonScreenSchema = z.object({
   ...screenBase,
   kind: z.literal("lesson"),
   body: z.string().min(1),
+  /** Optional opt-in depth section (content-model.md §2.1). No XP for opening. */
+  goDeeper: goDeeperSchema.optional(),
 });
 
 /** A multiple-choice knowledge check. */

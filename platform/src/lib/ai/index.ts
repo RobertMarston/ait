@@ -4,8 +4,9 @@ import Anthropic from "@anthropic-ai/sdk";
 /**
  * AI service seam.
  *
- * Server-side only. Three capabilities back the learning loop:
+ * Server-side only. Four capabilities back the learning loop:
  *   - `chat`         : converse with Claude (tutor / hints).
+ *   - `respond`      : answer a learner's drill prompt (the MODEL RESPONSE panel).
  *   - `judge`        : score a learner's prompt against a rubric.
  *   - `countTokens`  : count tokens for the token-visualizer engine.
  *
@@ -48,7 +49,13 @@ export interface JudgeResult {
   feedback: string;
 }
 
-function isMockAi(): boolean {
+/**
+ * Whether the AI seam is running on deterministic mocks (no API key, no network).
+ * Exported so route handlers can tell the client — e.g. the token visualizer
+ * hides its "Claude actually counts" line in mock mode so no vendor name is ever
+ * attached to a simulated number (learner-ui.md §5.1c).
+ */
+export function isMockAi(): boolean {
   return process.env.MOCK_AI === "true";
 }
 
@@ -112,6 +119,91 @@ export async function chat(
     .filter((block) => block.type === "text")
     .map((block) => (block as Anthropic.TextBlock).text)
     .join("");
+}
+
+/* -------------------------------------------------------------------------- */
+/* respond                                                                    */
+/* -------------------------------------------------------------------------- */
+
+/** Optional context so a response is grounded in the drill's brief. */
+export interface RespondContext {
+  /** The drill scenario the learner is prompting for. */
+  scenario?: string;
+  /** What the learner was asked to produce. */
+  instructions?: string;
+  /** Screen id, accepted for provenance. */
+  screenId?: string;
+}
+
+export interface RespondResult {
+  /** The model's answer to the learner's prompt. */
+  text: string;
+  /** True when the text is canned mock output, not a real model response. */
+  simulated: boolean;
+}
+
+/**
+ * Answer a learner's drill prompt as a model would — powers the drill's
+ * on-demand MODEL RESPONSE panel (learner-ui.md §4). Load-on-demand upstream, so
+ * this only runs when the learner asks to see it.
+ *
+ * In mock mode returns a plausible, deterministic canned answer derived from the
+ * scenario and prompt, flagged `simulated: true` so the UI can badge it. In real
+ * mode it delegates to `chat()`.
+ */
+export async function respond(
+  prompt: string,
+  context: RespondContext = {},
+): Promise<RespondResult> {
+  if (isMockAi()) {
+    return { text: mockResponse(prompt, context), simulated: true };
+  }
+
+  const system =
+    "You are a capable assistant fulfilling a user's request as part of a " +
+    "prompt-engineering practice exercise. Answer the user's prompt directly " +
+    "and concisely, exactly as they asked. Do not critique or grade the prompt." +
+    (context.scenario ? `\n\nScenario context: ${context.scenario}` : "");
+
+  const text = await chat([{ role: "user", content: prompt }], {
+    system,
+    maxTokens: 700,
+  });
+  return { text, simulated: false };
+}
+
+/**
+ * Deterministic mock answer. Reflects the learner's prompt and the scenario so
+ * the panel feels alive without a network call. Kept obviously plausible but the
+ * `(simulated response)` prefix + the `simulated` flag keep it honest.
+ */
+function mockResponse(prompt: string, context: RespondContext): string {
+  const trimmed = prompt.trim();
+  const bulletable = /\b(checklist|steps?|list|recap|summary|bullets?)\b/i.test(
+    trimmed + " " + (context.instructions ?? ""),
+  );
+  const topic = context.scenario
+    ? context.scenario.replace(/\s+/g, " ").trim().slice(0, 140)
+    : "your request";
+
+  const body = bulletable
+    ? [
+        "1. Lead item — the single most important point, stated first.",
+        "2. Supporting detail, kept short and imperative.",
+        "3. A second concrete step or fact.",
+        "4. Any caveat, safety note, or follow-up to flag.",
+      ].join("\n")
+    : "Here is a concise, well-structured answer to your prompt. It leads with " +
+      "the key point, stays on the requested topic, and matches the audience and " +
+      "format your prompt specified.";
+
+  return (
+    `(simulated response)\n\n` +
+    `Responding to: ${topic}\n\n` +
+    `${body}\n\n` +
+    `— This is illustrative output for practice; connect a real model to see an ` +
+    `actual answer to your exact prompt.`
+  );
 }
 
 /* -------------------------------------------------------------------------- */

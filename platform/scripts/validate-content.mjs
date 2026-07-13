@@ -16,8 +16,13 @@ import { loadPack } from "../src/lib/content/schema.ts";
 const here = dirname(fileURLToPath(import.meta.url));
 const contentDir = join(here, "..", "src", "content");
 
+// Non-pack config files that live in src/content but are NOT content packs, so
+// they must not be run through loadPack(). Each has its own schema + reader
+// (e.g. pricing-config.json → src/lib/content/pricing.ts).
+const NON_PACK_FILES = new Set(["pricing-config.json"]);
+
 const files = readdirSync(contentDir)
-  .filter((f) => f.endsWith(".json"))
+  .filter((f) => f.endsWith(".json") && !NON_PACK_FILES.has(f))
   .sort();
 
 let failures = 0;
