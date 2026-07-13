@@ -78,6 +78,26 @@ All sources accessed 2026-07-11 or 2026-07-12. Credibility legend: **[OFFICIAL]*
 - https://arxiv.org/abs/2310.13548 — **[PAPER]** Sharma et al. (Anthropic), "Towards Understanding Sycophancy in Language Models" (ICLR 2024): sycophancy is a general behavior of state-of-the-art assistants, linked to human-preference training. Directly fetched.
 - https://ai.meta.com/blog/llama-4-multimodal-intelligence/ — **[BLOG/OFFICIAL]** Re-verified by lead auditor 2026-07-12: Llama 4 weights downloadable on llama.com/Hugging Face; Scout fits a single H100 (self-hosting). Directly fetched.
 
+## Added during Round 4 curriculum audit (2026-07-12)
+
+### Module 201 (prompting)
+- https://arxiv.org/abs/2005.14165 — **[PAPER]** Brown et al. 2020, "Language Models are Few-Shot Learners" — in-context learning without gradient updates. Directly fetched.
+- https://arxiv.org/abs/2104.08786 — **[PAPER]** Lu et al., "Fantastically Ordered Prompts" (ACL 2022) — few-shot example-order sensitivity. Directly fetched.
+- https://ai.google.dev/gemini-api/docs/structured-output — **[OFFICIAL]** Gemini structured output: responses constrained to a caller-supplied JSON Schema. Directly fetched.
+- (Live re-verification) https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices — **[OFFICIAL]** Re-fetched 2026-07-12: "Ground responses in quotes" long-document technique and "Add context to improve performance" (motivation) sections confirmed verbatim.
+
+### AEC elective (Area 7)
+- https://platform.claude.com/docs/en/build-with-claude/vision — **[OFFICIAL]** Claude vision docs incl. Limitations (hallucination on low-quality/small images; approximate spatial reasoning and counting). Directly fetched.
+- https://ncees.org/licensure/ — **[OFFICIAL body]** NCEES: only licensed engineers may prepare/sign/seal engineering drawings; public-protection mandate. Directly fetched.
+- https://www.fhwa.dot.gov/bridge/nbis.cfm — **[OFFICIAL/gov]** FHWA National Bridge Inspection Standards (23 CFR 650 Subpart C; highway bridges on public roads). Directly fetched.
+- https://www.csiresources.org/standards/overview — **[OFFICIAL body]** CSI standards overview: MasterFormat; SectionFormat/PageFormat. Directly fetched. (Detailed SectionFormat doc is member-gated.)
+- https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2001%2033%2000.pdf — **[OFFICIAL/gov spec]** UFGS 01 33 00 Submittal Procedures; public official spec exhibiting the Part 1/2/3 section structure. (PDF; not machine-parsed in full.)
+- https://learn.aiacontracts.com/articles/6378493-the-fundamentals-of-change-orders-in-construction/ — **[OFFICIAL body]** AIA Contract Documents: A201-2017 change-order definition; G701. Directly fetched.
+- https://aiacontracts.com/documents/g701-2017 — **[OFFICIAL body]** AIA G701-2017 Change Order form page.
+- https://www.procore.com/library/rfi-construction — **[Industry vendor reference]** RFI definition/process. Directly fetched. Not a standards body — SME may substitute CSI/CMAA member materials.
+- https://www.procore.com/library/construction-submittals — **[Industry vendor reference]** Submittals definition/review process.
+- https://www.procore.com/en-gb/library/construction-transmittals — **[Industry vendor reference]** Transmittal definition/audit-trail function. Directly fetched.
+
 ## Governance & data safety (Area 6)
 
 ### Provider data policies

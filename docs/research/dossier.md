@@ -67,6 +67,18 @@
 - **SOURCE TYPE:** Primary court document + reputable news
 - **VOLATILITY:** STABLE (historical).
 
+### 1.6b Documented image-understanding limitations
+- **CLAIM:** Anthropic's official vision documentation lists explicit limitations: "Claude might hallucinate or make mistakes when interpreting low-quality, rotated, or very small images"; spatial reasoning "outputs are approximate"; "Claude can give approximate counts of objects in an image but might not always be precisely accurate, especially with large numbers of small objects"; and "Do not use Claude for tasks requiring perfect precision or sensitive image analysis without human oversight."
+- **SOURCE:** https://platform.claude.com/docs/en/build-with-claude/vision (Limitations section) — accessed 2026-07-12 (directly fetched)
+- **SOURCE TYPE:** Official Anthropic documentation
+- **VOLATILITY:** STABLE (the caution); the specific capability level is FAST-CHANGING — re-check the Limitations section quarterly.
+
+### 1.8 In-context learning and example-order sensitivity
+- **CLAIM:** Few-shot prompting works via in-context learning: "GPT-3 is applied without any gradient updates or fine-tuning, with tasks and few-shot demonstrations specified purely via text interaction with the model" (Brown et al. 2020). Separately, few-shot performance is sensitive to example ORDER: "the order in which the samples are provided can make the difference between near state-of-the-art and random guess performance" (Lu et al., "Fantastically Ordered Prompts," ACL 2022).
+- **SOURCES:** https://arxiv.org/abs/2005.14165 ; https://arxiv.org/abs/2104.08786 — accessed 2026-07-12 (directly fetched)
+- **SOURCE TYPE:** Peer-reviewed papers
+- **VOLATILITY:** STABLE (mechanism). NOTE: no verified source supports "examples work best when close to the task" as a positional claim — do not teach it; order sensitivity is the sourced alternative.
+
 ### 1.7 Models optimize for plausible-sounding output, not verified truth
 - **CLAIM:** Anthropic's interpretability work found Claude can produce plausible-sounding arguments and, when given a hint about an answer, "sometimes works backwards, finding intermediate steps" — a lay-level illustration that an LLM has no internal ground-truth database; it predicts plausible continuations.
 - **SOURCE:** https://www.anthropic.com/research/tracing-thoughts-language-model — accessed 2026-07-12
@@ -439,6 +451,54 @@
 - **SOURCES:** https://gdpr-info.eu/art-9-gdpr/ (directly fetched; underlying law: Regulation (EU) 2016/679) ; https://oag.ca.gov/privacy/ccpa (directly fetched, California AG official) ; https://www.hhs.gov/hipaa/for-professionals/privacy/index.html (**FLAGGED:** hhs.gov returned 403 to automated fetch; canonical URL, content widely established — verify in a browser) — accessed 2026-07-12
 - **SOURCE TYPE:** Official/gov legal references
 - **VOLATILITY:** STABLE.
+
+---
+
+## Area 7 — AEC domain anchors (added for the AEC elective, 2026-07-12)
+
+> Provider docs don't exist for construction-process definitions, and the authoritative bodies (CSI, CMAA, AIA) gate full standards behind membership. Anchors below combine official/government sources where available with widely-used industry references (rank-noted). The elective is separately SME-review-gated for realism.
+
+### 7.1 RFI (Request for Information)
+- **CLAIM:** An RFI is a formal process/document "used in construction to request clarification about documents, drawings, specifications or other project conditions," issued by contractors/subcontractors to the design team; it is "a contractual obligation" and becomes part of the project record.
+- **SOURCE:** https://www.procore.com/library/rfi-construction — accessed 2026-07-12 (directly fetched)
+- **SOURCE TYPE:** Industry vendor reference library (widely used; NOT an official standards body — SME/client may substitute CSI/CMAA member materials)
+- **VOLATILITY:** STABLE.
+
+### 7.2 Submittals
+- **CLAIM:** Submittals (product data, shop drawings, samples) are sent by the contractor for design-team review/approval to confirm compliance with contract requirements *before* fabrication/installation. Official government anchor: UFGS Section 01 33 00 "Submittal Procedures" codifies the process for US federal work.
+- **SOURCES:** https://www.procore.com/library/construction-submittals ; https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2001%2033%2000.pdf (official UFGS spec, WBDG/NIBS) — accessed 2026-07-12
+- **SOURCE TYPE:** Industry vendor reference + official government specification
+- **VOLATILITY:** STABLE.
+
+### 7.3 Transmittals
+- **CLAIM:** Transmittals are "formal documents that track the distribution of key project information. They record what was sent, to whom, when, how and why," creating "a clear audit trail" for accountability and dispute resolution.
+- **SOURCE:** https://www.procore.com/en-gb/library/construction-transmittals — accessed 2026-07-12 (directly fetched)
+- **SOURCE TYPE:** Industry vendor reference library (rank note as 7.1)
+- **VOLATILITY:** STABLE.
+
+### 7.4 CSI MasterFormat and the three-part section structure
+- **CLAIM:** MasterFormat is CSI's standardized classification system organizing construction specifications into work results; SectionFormat/PageFormat "gives guidance on organizing and formatting text for specification pages." The three-part section structure (Part 1 General / Part 2 Products / Part 3 Execution) is evidenced in public official specifications that follow it (e.g. UFGS sections).
+- **SOURCES:** https://www.csiresources.org/standards/overview (directly fetched) ; https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2001%2033%2000.pdf (public official spec exhibiting the Part 1/2/3 structure) — accessed 2026-07-12
+- **SOURCE TYPE:** Official standards-body page + official government specification
+- **VOLATILITY:** STABLE. NOTE: CSI's detailed SectionFormat document is member-gated; the Part 1/2/3 detail rests on the public-spec example — SME can confirm from member materials.
+
+### 7.5 Change orders
+- **CLAIM:** Per AIA A201-2017 (via AIA Contract Documents): a change order is "A written instrument prepared by the Architect and signed by the Owner, Contractor, and Architect stating their agreement upon all of the following: 1) the change in the Work; 2) the amount of the adjustment, if any, in the Contract Sum; and 3) the extent of the adjustment, if any, in the Contract Time" (implemented on form G701-2017).
+- **SOURCES:** https://learn.aiacontracts.com/articles/6378493-the-fundamentals-of-change-orders-in-construction/ (directly fetched) ; https://aiacontracts.com/documents/g701-2017 — accessed 2026-07-12
+- **SOURCE TYPE:** Official AIA Contract Documents materials
+- **VOLATILITY:** STABLE.
+
+### 7.6 PE seal and professional responsibility
+- **CLAIM:** Per NCEES: "Only a licensed engineer can prepare, sign, seal, and submit engineering drawings"; licensure exists so practitioners "practice in a manner that protects the health, safety, and welfare of the public," with state boards enforcing standards.
+- **SOURCE:** https://ncees.org/licensure/ — accessed 2026-07-12 (directly fetched)
+- **SOURCE TYPE:** Official licensing-body page
+- **VOLATILITY:** STABLE. NOTE: sealing/liability specifics vary by state — jurisdiction confirmation is on the SME track.
+
+### 7.7 Bridge inspection standards (NBIS)
+- **CLAIM:** The National Bridge Inspection Standards (23 CFR 650, Subpart C; FHWA) are the "standards established over the safety inspections of highway bridges on public roads throughout the United States," including inspector qualification requirements.
+- **SOURCE:** https://www.fhwa.dot.gov/bridge/nbis.cfm — accessed 2026-07-12 (directly fetched)
+- **SOURCE TYPE:** Official government (FHWA)
+- **VOLATILITY:** STABLE. **SCOPE NOTE:** NBIS governs *highway* bridges on public roads; a private pedestrian footbridge may fall outside NBIS scope — supports a "national standards exist; this checklist is a non-authoritative aide" framing, not a claim that NBIS governs every footbridge.
 
 ---
 

@@ -103,9 +103,10 @@ correct answer that also says, in one line, why the tempting wrong answer is wro
 A hands-on writing exercise scored by an LLM judge against a rubric. Contains:
 - `scenario` — the situation the learner is prompting for.
 - `instructions` — what to produce.
-- `rubric` — **3–4 weighted dimensions**, weights summing to 100. Draw from
-  Clarity, Context, Constraints, Specificity, Role, Format, Safety. Each dimension
-  gets a one-line description of what "strong" looks like.
+- `rubric` — **3–4 weighted dimensions** (a capstone drill may use 5), weights summing
+  to 100. Draw from Clarity, Context, Constraints, Specificity, Role, Format, Safety —
+  plus a lesson-specific dimension where the skill demands it (e.g. Task, Examples,
+  Diagnosis). Each dimension gets a one-line description of what "strong" looks like.
 - `exampleStrongPrompt` — one worked example of a high-scoring answer.
 
 ```

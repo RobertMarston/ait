@@ -375,3 +375,116 @@
 
 ### Round 3 escalation items
 - **None new.** All nine claims resolved to official or peer-reviewed sources; the two corrections are mechanical. Carry-overs: E4 (browser-verify 403'd URLs) remains the ship-blocker; E6 (Fable 5 table footnote) still awaits the Architect's call. E7's edit freeze worked — no mid-audit drift this round; recommend keeping the convention.
+
+---
+
+# Round 4 — module-201 rewrite + AEC elective (2026-07-12)
+
+**Scope:** (1) module-201.md full rewrite, 33 screens, 10 new `[CITE]` markers; (2) elective-aec.md, 16 screens, 13 markers + 1 author-self-flagged uncited claim. Both write-frozen during this pass. New primary sources fetched this round are in dossier §1.6b, §1.8, and the new **Area 7 (AEC domain anchors)**; sources.md has a Round 4 section.
+
+## Document 1 — module-201.md
+
+**Reuse spot-checks (per coordinator instruction, not full re-verification):** 201-3-1/201-3-6 (3–5 examples + Google overfitting caution) — consistent with the Round 1 §5.4 audit, and the authoring note on 201-3-5 explicitly resolves escalation **E3** (the 1–2-vs-3–5 divergence is now a deliberate, labeled nuance: 3–5 taught as the guidance, single-example drill framed as format-locking). 201-5-3 sycophancy [1] — matches R3-9. Reuse verdict: consistent; E3 can be closed.
+
+### R4-1 — 201-1-1 Go deeper (system prompt as home for the role)
+- **Verdict: SUPPORTED.** Dossier §5.2, all three providers: Anthropic — set the role via the `system` parameter ("Give Claude a role," best-practices page); OpenAI — role/tone guidance in the `developer` (formerly system) message (prompt-engineering guide); Google — system instructions/persona as a prompt component (prompting-strategies). Resolve to the three guide URLs. The claim's "applied across the conversation" matches the standing-instruction semantics of system prompts.
+
+### R4-2 — 201-1-3 (role prompting improves performance/tone — Anthropic)
+- **Verdict: SUPPORTED.** Anthropic best-practices "Give Claude a role" (via `system` parameter): role prompting to focus behavior and tune tone; "even a single sentence makes a difference" (Round 1 audit M/5.2). Resolve to https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.
+
+### R4-3 — 201-2-1 Go deeper (retrieval/memory insert text into the context window)
+- **Verdict: SUPPORTED.** Anthropic context-windows page: everything in the request counts toward the window — "the system prompt, every message... including tool results, images, and documents"; retrieval/memory features work by supplying such content at request time (see also the memory-tool docs referenced there). Corroborated by OpenAI's guide Strategy 2 ("Provide reference text"). Resolve to https://platform.claude.com/docs/en/build-with-claude/context-windows + the OpenAI guide. The "you can outperform the machinery" advice is pedagogy — fine.
+
+### R4-4 — 201-2-2 Go deeper (quote-first technique) — **Architect priority (b)**
+- **Verdict: SUPPORTED — live page re-fetched 2026-07-12; wording matches near-verbatim.** Current official text: "**Ground responses in quotes:** For long document tasks, ask Claude to quote relevant parts of the documents first before carrying out its task. This helps Claude cut through the noise of the rest of the document's contents." The curriculum's two claimed benefits (grounding + verifiability) are a faithful extension; the grounding benefit is Anthropic's own rationale. **One resolution note:** the marker says "Anthropic's long-context guidance" — the technique now lives as a section of the consolidated best-practices page, not a separate long-context page. Resolve to https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (section "Ground responses in quotes").
+
+### R4-5 — 201-2-3 Go deeper (XML tags + delimiters across providers)
+- **Verdict: SUPPORTED.** Dossier §5.8: Anthropic "Structure prompts with XML tags"; OpenAI "Use delimiters to clearly indicate distinct parts" (triple quotes, headings, XML); Google Gemini 3 delimiter guidance. Resolve to the three guide URLs.
+
+### R4-6 — 201-2-6 (state the purpose/motivation) — **Architect priority (a)**
+- **Verdict: SUPPORTED — standalone citation justified; do NOT fold into clear-instructions.** Live page re-fetched 2026-07-12: Anthropic has a dedicated section "**Add context to improve performance**": "Providing context or motivation behind your instructions, such as explaining to Claude why such behavior is important, can help Claude better understand your goals and deliver more targeted responses," with the ellipses/text-to-speech worked example and "Claude is smart enough to generalize from the explanation." Google corroborates ("Add contextual information"). Wording nudge (optional): Anthropic says "more targeted responses"; the curriculum's "more relevant results" is a fair paraphrase — matching "targeted" would be verbatim-safe. Resolve to the best-practices URL (section "Add context to improve performance") + Google guide.
+
+### R4-7 — 201-3-3 (consistent formatting, varied examples, edge cases)
+- **Verdict: SUPPORTED.** Dossier §5.4: Anthropic — examples should be Relevant, **Diverse** (cover edge cases, avoid unintended patterns), Structured; Google — keep formatting consistent across examples, beware overfitting. Resolve to the Anthropic best-practices + Google guide URLs.
+
+### R4-8 — 201-3-3 Go deeper (in-context learning) — **Architect priority (c)**
+- **Verdict: NEEDS REVISION (one clause).** The ICL core is fully anchored: Brown et al. 2020 (fetched) — "GPT-3 is applied **without any gradient updates or fine-tuning**, with tasks and few-shot demonstrations specified purely via text interaction with the model" — precisely the no-retraining, gone-when-the-conversation-ends behavior the screen teaches (dossier §1.8). **The unsupported clause:** "it's strongest when the examples sit close to the task." No verified source supports proximity-to-task as the operative variable; Brown et al. doesn't address it. **Recommendation: cut it** — or, if a third behavior is wanted, substitute the *sourced* phenomenon: "and it can be surprisingly sensitive to the *order* of the examples" — Lu et al. (ACL 2022, fetched): "the order in which the samples are provided can make the difference between near state-of-the-art and random guess performance" (https://arxiv.org/abs/2104.08786). Resolve the marker to https://arxiv.org/abs/2005.14165 (+ Lu et al. if the substitute is used).
+
+### R4-9 — 201-4-2 (positive phrasing)
+- **Verdict: SUPPORTED.** Dossier §5.5: Anthropic — "tell Claude what to do instead of what not to do" ("Control the format of responses"). Resolve to the best-practices URL.
+
+### R4-10 — 201-4-3 Go deeper (structured-output modes)
+- **Verdict: SUPPORTED.** Two providers verified directly: Anthropic Structured Outputs (https://platform.claude.com/docs/en/build-with-claude/structured-outputs, referenced from the audited best-practices page) and Google (fetched 2026-07-12): "You can configure Gemini models to generate responses that adhere to a provided JSON Schema" (https://ai.google.dev/gemini-api/docs/structured-output). "Major providers offer" is thereby supported (OpenAI also documents structured outputs; not separately fetched — two verified providers suffice for the plural). factsVersion stamp on this screen is appropriate (feature surfaces change). Resolve to the Anthropic + Google URLs.
+
+### Module-201 corrections list
+1. **201-3-3 Go deeper:** cut "and it's strongest when the examples sit close to the task," or replace with the sourced order-sensitivity clause (Lu et al., https://arxiv.org/abs/2104.08786). Only substantive fix in the document.
+2. **201-2-6:** optional verbatim alignment — "more targeted responses" per Anthropic's wording.
+3. **201-2-2 Go deeper marker resolution:** cite the best-practices page (section "Ground responses in quotes"), not a separate "long-context page."
+4. Marker resolutions for R4-1/2/3/5/6/7/9/10 as listed above (no wording changes).
+
+**Module-201 verdict count: 9 of 10 SUPPORTED, 1 NEEDS REVISION (R4-8, single clause), 0 UNSUPPORTED/CONTESTED.**
+
+## Document 2 — elective-aec.md
+
+**Lane note:** verdicts below cover factual/citable claims only; workflow realism is the SME track. **Governance-consistency check (claimed reuse): PASSES** — aec-3-2/3-3/3-4 and the pack-head note reproduce the audited governance-mini framing accurately (consumer-may-retain/train, enterprise excludes by default, retention-survives-deletion, redact-then-ask), with no contradictions of dossier Area 6.
+
+### R4-11 — aec-1-1 (RFI definition)
+- **Verdict: SUPPORTED** (industry reference). Procore library (fetched): an RFI is "a business process used in construction to request clarification about documents, drawings, specifications or other project conditions," issued by contractors/subs to the design team, "a contractual obligation," part of the project record — matches the screen. **Source-rank note:** the marker suggested CMAA/CSI; their definitional materials are member-gated, so the resolution uses a widely-used vendor reference (dossier §7.1) — flagged for the SME/client to substitute member materials if preferred. Resolve to https://www.procore.com/library/rfi-construction.
+
+### R4-12 — aec-1-1 (submittal review process)
+- **Verdict: SUPPORTED.** Contractor-proposed product data/shop drawings/samples reviewed and approved by the design team *before* fabrication/installation — Procore submittals guide + the official **UFGS 01 33 00 "Submittal Procedures"** government spec as the stronger anchor (dossier §7.2). Resolve to both URLs.
+
+### R4-13 — aec-1-3 (transmittal)
+- **Verdict: SUPPORTED** (industry reference). Procore (fetched): transmittals are "formal documents that track the distribution of key project information. They record what was sent, to whom, when, how and why," creating "a clear audit trail" — matches the screen's "tracked hand-off, not a casual email." Same source-rank note as R4-11. Resolve to https://www.procore.com/en-gb/library/construction-transmittals (dossier §7.3).
+
+### R4-14 — aec-1-5 (hallucination laundered into a project record)
+- **Verdict: SUPPORTED.** Dossier §1.5 (https://arxiv.org/abs/2509.04664). The "laundering" framing is pedagogy on top of the sourced mechanism — apt, keep.
+
+### R4-15 — aec-2-1 (MasterFormat + three-part section structure)
+- **Verdict: SUPPORTED, with a source-attach requirement.** CSI's official standards page (fetched) confirms MasterFormat as the classification standard and SectionFormat/PageFormat as "guidance on organizing and formatting text for specification pages" — but the public page does not spell out Part 1/2/3. The three-part structure is evidenced in public *official* specifications that follow it (UFGS sections, e.g. 01 33 00 on wbdg.org). **Resolve to BOTH:** https://www.csiresources.org/standards/overview + the UFGS example (dossier §7.4), and note CSI's detailed SectionFormat doc is member-gated (SME can confirm from member materials). The screen's hedge "each section *tends to* follow" is exactly right — keep.
+
+### R4-16 — aec-2-3 (drawings: image-understanding limits)
+- **Verdict: SUPPORTED — strongly, by the provider's own documentation.** Anthropic vision docs, Limitations section (fetched, dossier §1.6b): hallucination on low-quality/small images; "spatial reasoning... outputs are approximate"; counting "might not always be precisely accurate, especially with large numbers of small objects"; "Do not use Claude for tasks requiring perfect precision... without human oversight." This maps onto exactly the failure modes the screen names (dimensions, symbols, counts). Resolve to https://platform.claude.com/docs/en/build-with-claude/vision.
+
+### R4-17 — aec-2-4 (rebar-count quiz: limits + hallucination)
+- **Verdict: SUPPORTED.** Same vision-limitations source — the official counting limitation is almost purpose-built for this scenario — plus §1.5 for confident wrongness. The "double-check itself often just produces a second confident answer" line is consistent with §1.5a's sycophancy finding (optional extra citation). Resolve to the vision URL + arXiv 2509.04664.
+
+### R4-18 — aec-2-5 (change-order definition)
+- **Verdict: SUPPORTED — official AIA definition, near-verbatim.** A201-2017 via AIA Contract Documents (fetched): "A written instrument... agreement upon... 1) the change in the Work; 2) the amount of the adjustment... in the Contract Sum; and 3) the extent of the adjustment... in the Contract Time" (form G701-2017). The screen's "scope, price, or time" tracks the three elements exactly. Resolve to https://learn.aiacontracts.com/articles/6378493-the-fundamentals-of-change-orders-in-construction/ + https://aiacontracts.com/documents/g701-2017 (dossier §7.5).
+
+### R4-19 — aec-3-1 (PE seal / professional responsibility)
+- **Verdict: SUPPORTED.** NCEES (fetched): "Only a licensed engineer can prepare, sign, seal, and submit engineering drawings"; licensure's public-protection mandate (dossier §7.6). The screen's "legal declaration of professional responsibility — personally accountable" is a fair synthesis; state-by-state specifics are already on the SME track (author's own flag #4 — correctly placed). Resolve to https://ncees.org/licensure/.
+
+### R4-20 — aec-3-2 (consumer-tier retention/training defaults)
+- **Verdict: SUPPORTED + CONSISTENT** with governance-mini (dossier §6.1/6.4/6.6): hedged wording ("may retain... unless configured otherwise") preserved — correct, keep the hedge (Anthropic consumer default is press-CONTESTED). Resolve to the tier sources used in the governance audit (G1/G3).
+
+### R4-21 — aec-3-2 (human-reviewed chats kept up to 3 years, surviving deletion)
+- **Verdict: SUPPORTED — matches the audited claim exactly.** Google Gemini Apps privacy hub (dossier §6.6, page updated 2026-06-29): human-reviewed conversations retained up to 3 years and not deleted when the user deletes activity. The curriculum's "some consumer services" scoping is precisely right — it's a Google-documented practice, not industry-wide. Resolve to https://support.google.com/gemini/answer/13594961.
+
+### R4-22 — aec-3-3 (enterprise no-training default)
+- **Verdict: SUPPORTED + CONSISTENT** (dossier §6.2/6.4/6.7/6.8). One wording nudge: "exclude training by default **and contract retention**" is compressed — suggest "and set retention limits by contract" for clarity. Resolve per governance audit G4 sources.
+
+### R4-23 — aec-3-3 (confident wrong number)
+- **Verdict: SUPPORTED.** §1.5. The go/no-go's core distinction (data-safety settled ≠ correctness/responsibility settled) is the pack's best screen — no changes.
+
+### R4-24 — aec-2-6 self-flagged item (uncited: "formal bridge inspection is governed by national standards")
+- **Decision: YES — add a source to the screen's Sources list**, per the drill-scenario convention (no inline cite, but the Sources list should carry it since the statement is factual and load-bearing for the drill's safety framing. **Anchor:** FHWA National Bridge Inspection Standards, 23 CFR 650 Subpart C — "safety inspections of highway bridges on public roads throughout the United States" (https://www.fhwa.dot.gov/bridge/nbis.cfm, fetched; dossier §7.7). **Precision tweak recommended:** NBIS governs *highway* bridges on public roads; a private pedestrian footbridge may sit outside NBIS scope. Suggested wording: "formal bridge inspection is governed by national standards (in the US, the FHWA's NBIS for public highway bridges) and performed by qualified inspectors." This makes the sentence strictly true AND reinforces the drill's own "generic aide, not the governing standard" framing. The scope question is a good add to the SME list (it's adjacent to the author's flag #1).
+
+### AEC corrections list
+1. **aec-2-6:** add the FHWA NBIS source to the screen's Sources list and apply the precision tweak ("in the US, the FHWA's NBIS for public highway bridges").
+2. **aec-2-1:** attach both sources (CSI overview + UFGS example) to the MasterFormat/three-part marker; keep the "tends to" hedge.
+3. **aec-3-3:** minor wording — "set retention limits by contract."
+4. **Source-rank disclosures:** RFI (R4-11) and transmittal (R4-13) resolve to a widely-used industry vendor library rather than CSI/CMAA member materials — note this in the per-screen Sources lists ("industry reference") so the client's SME can substitute member-official citations if desired.
+5. Marker resolutions R4-11…R4-23 as listed (no other wording changes).
+
+## Round 4 summary table
+
+| Document | SUPPORTED | NEEDS REVISION | UNSUPPORTED / CONTESTED | Notes |
+|---|---|---|---|---|
+| module-201.md (10 markers) | 9 | 1 (R4-8 — one unsourced clause; cut or substitute Lu et al.) | 0 | Both Architect priorities (a) and (b) verified against the LIVE page verbatim; reuse spot-checks consistent; E3 resolved by the 201-3-5 authoring note |
+| elective-aec.md (13 markers + 1 flagged) | 13 | 0 markers (1 flagged addition: NBIS source + precision tweak on aec-2-6) | 0 | Governance-consistency check passes; 3 markers resolve to rank-noted industry references |
+
+## Round 4 escalation items
+- **E8 (minor, sourcing-rank):** three AEC definitional claims (RFI, transmittal, and the submittal definition's vendor half) rest on a widely-used industry vendor library because CSI/CMAA/AIA definitional materials are member-gated. This sits below the dossier's "official outranks vendor" bar but is the best public sourcing available in this domain; the UFGS/AIA/NCEES/FHWA anchors cover the higher-stakes claims with official sources. Recommend: accept for the SME-review-pending draft, and ask the client's SME to supply member-official citations at review. PM sign-off requested on that posture.
+- **Closed this round: E3** (few-shot count divergence — resolved by design in 201-3-1/3-5/3-6).
+- **Carry-overs:** E4 (browser-verify 403'd URLs — no new additions this round) remains the ship-blocker; E6 (Fable 5 footnote) still open.

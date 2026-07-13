@@ -98,10 +98,16 @@ argument · reduced-motion fallback.
   numeral, bars, deltas, and text carry all meaning statically.
 
 ### M4 — Ambient site life (team-build panel idle) ★ MVP
+> **Revised per stakeholder review 2026-07-12:** the whole-structure crane slew
+> read as the crane *tilting/broken* in review. The crane structure (mast + jib)
+> is now fully static; a gentle chain/hook sway replaces the slew as layer 1.
 - **What moves (three layers, all within the panel only):**
-  1. *Crane watch:* the crane arm slews ±4° over a 90s period with long dwells
-     (ease-in-out, holds ~20s at each end) — reads as "operator repositioning,"
-     not spinning.
+  1. *Chain sway (replaces crane slew):* the hoist chain + hook swing as a
+     small pendulum from their attachment point on the jib — ±2–3° over an ~8s
+     period with ease-in-out turnarounds (reads as hanging weight settling,
+     not ticking), plus an optional ≤1–2px vertical hook drift. The rotation
+     origin is exactly the jib attachment point so the motion can never read
+     as the structure tilting. The crane structure itself never moves.
   2. *Blueprint grid drift:* the faint background grid (8% opacity lines on the
      panel ground) pans diagonally 12px over 60s, looping seamlessly — the
      living-drawing feel.
