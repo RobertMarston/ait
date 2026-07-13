@@ -1,0 +1,262 @@
+{
+  "manifest": {
+    "id": "elec-aec",
+    "title": "AI for AEC Teams",
+    "level": "addon",
+    "description": "An industry-flavored elective for AEC (architecture, engineering & construction) teams: mechanical, electrical, and structural engineers — and the PMs, designers, and field staff around them — at an AEC firm. Points core-101 skills at your working day: the document workload (RFIs, submittals, minutes, transmittals) where you supply the substance and the model reshapes it; technical text (spec sections, change-order narratives, punch/inspection lists) and the honest line where AI stops (drawings, calculations, judgment); and AEC-specific governance judgment — client confidentiality, bid data, and the professional responsibility that a licensed engineer's seal carries and AI cannot.",
+    "prerequisites": ["core-101"],
+    "xpTotal": 350,
+    "note": "STATUS: DRAFT — SME-REVIEW-PENDING. Authored with limited access to AEC subject-matter experts: every scenario is built on well-documented, public AEC workflows and kept deliberately plausible-generic — no invented specifics are presented as industry fact; all project names, numbers, and details in drills are synthetic and clearly fictional. An AEC SME must confirm workflow realism before this pack ships to a client; screen aec-2-6 (bridge-inspection checklist) is SME-flagged as the author's lowest-confidence screen, and sources marked '(industry reference)' await member-official CSI/CMAA/AIA substitution per the SME-review checklist. Level note: this pack is a level-agnostic elective (packs.md kind 'elective', level null); the schema's level enum has no elective/null value, so 'addon' is used as the closest legal stand-in. xpTotal is the screen-XP sum (350); the packs.md catalog figure (425) additionally includes lesson-completion bonuses, which live in the XP-economy engine, not the manifest."
+  },
+  "lessons": [
+    {
+      "id": "aec-1",
+      "title": "AI on the paperwork",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "aec-1-1",
+          "title": "The paperwork mountain is AI-shaped",
+          "xp": 10,
+          "body": "AEC runs on documents. Long before anything is built, a mountain of text moves: RFIs, submittals, meeting minutes, transmittals. Most of it is structured, repetitive, and language-heavy — the exact shape of work an LLM handles well.\n\nAn **RFI (Request for Information)** is a formal question from the contractor to the design team when the drawings or specs are unclear; the answer becomes part of the project record. [1] A **submittal** is the contractor's proposed product, material, or shop drawing sent to the design team for review and approval *before* installation. [2][3]\n\nWhat these share: **you** supply the substance — the actual question, the actual product data — and the model reshapes it (summarize, triage, draft). That's the core-101 sweet spot pointed at your day. What AI must **not** do: invent the answer, or make the approval. Those stay yours.",
+          "sources": [
+            { "n": 1, "name": "Procore library — RFIs in construction (industry reference; SME to substitute member-official CSI/CMAA materials if preferred)", "url": "https://www.procore.com/library/rfi-construction" },
+            { "n": 2, "name": "Procore library — Construction submittals (industry reference)", "url": "https://www.procore.com/library/construction-submittals" },
+            { "n": 3, "name": "UFGS Section 01 33 00 \"Submittal Procedures\" (official US government spec, WBDG/NIBS)", "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2001%2033%2000.pdf" }
+          ]
+        },
+        {
+          "kind": "prompt-drill",
+          "id": "aec-1-2",
+          "title": "Triage an RFI log",
+          "xp": 40,
+          "scenario": "You keep the RFI log for the **Northgate Transit Bridge** (a fictional light-rail crossing). It's a spreadsheet of 60 open RFIs with columns: RFI #, Subject, Discipline, Date opened, Days open, Ball-in-court (who owes the next response), and a Cost/Schedule-impact flag (Y/N). Leadership wants a short weekly status readout.",
+          "instructions": "Write a single prompt that turns the pasted log into a useful weekly readout. Use only synthetic rows — describe the columns or paste a few made-up lines; never paste a real project's data. Tell the model to work only from the rows given and flag gaps rather than filling them in.",
+          "rubric": [
+            { "dimension": "Context", "weight": 25, "description": "Names the audience (leadership) and what a weekly readout is for, so the level and emphasis fit." },
+            { "dimension": "Format", "weight": 30, "description": "Specifies a concrete shape: e.g. a headline count, a table of items overdue past a threshold, and the cost/schedule-impact items called out." },
+            { "dimension": "Specificity", "weight": 25, "description": "States the triage logic — e.g. sort by days-open, group by ball-in-court or discipline — rather than 'summarize it'." },
+            { "dimension": "Constraints", "weight": 20, "description": "Sets length and a neutral tone, and instructs the model to use only the given rows and mark anything missing as 'not in log' rather than inventing it." }
+          ],
+          "exampleGoodPrompt": "You are helping me prepare a weekly RFI readout for project leadership. From the RFI log rows below — and using ONLY those rows — produce: (1) a one-line headline (total open, how many opened this week, how many past 14 days open); (2) a table of every RFI open more than 14 days, sorted longest-first, columns RFI # | Subject | Discipline | Days open | Ball-in-court; (3) a short 'Needs attention' list of every RFI with the Cost/Schedule-impact flag set to Y. Keep it under 200 words, neutral and factual. If a field is blank, write 'not in log' — do not guess or fill it in. Rows: [paste synthetic rows]."
+        },
+        {
+          "kind": "lesson",
+          "id": "aec-1-3",
+          "title": "Minutes and transmittals — reshape, don't originate",
+          "xp": 10,
+          "body": "Two more everyday documents fit AI well, with the same guardrail.\n\n**Meeting minutes.** You took rough notes in a coordination meeting; the model turns them into a clean, shareable record — decisions, action items with owners, open questions. The facts are yours; the model supplies the wording and structure.\n\n**Transmittals.** A transmittal is the cover record that says *what* documents were sent, *to whom*, and *when* — a tracked hand-off, not a casual email. [1] The model can draft the cover note and itemize the enclosures from your list.\n\nThe rule that makes this safe is the one from core-101: the model reshapes what you give it. It should never *originate* a decision, an owner, or a date that wasn't in your notes. If a minute item reads like a decision nobody made, that's the model filling a gap — catch it. Read every draft as a draft.",
+          "sources": [
+            { "n": 1, "name": "Procore library — Construction transmittals (\"track the distribution of key project information... a clear audit trail\") (industry reference; SME to substitute member-official materials if preferred)", "url": "https://www.procore.com/en-gb/library/construction-transmittals" }
+          ]
+        },
+        {
+          "kind": "prompt-drill",
+          "id": "aec-1-4",
+          "title": "Draft meeting minutes from rough notes",
+          "xp": 40,
+          "scenario": "You just left the weekly coordination meeting for the **Cedar Vale Medical Center** fit-out (fictional). You have messy shorthand notes: mechanical and electrical trades disagreed on a ceiling-plenum routing, the owner asked about a finish change, and two action items landed on named people with rough due dates. You want shareable minutes.",
+          "instructions": "Write a single prompt that turns rough notes into clean minutes. Use a placeholder for the notes (or synthetic notes). The output must not invent decisions, owners, or dates that aren't in the notes.",
+          "rubric": [
+            { "dimension": "Format", "weight": 30, "description": "Asks for a defined structure — e.g. Attendees, Decisions, Action items (with owner + due), Open questions." },
+            { "dimension": "Constraints", "weight": 30, "description": "Explicitly forbids inventing content: if an owner or date is missing, mark it 'TBD' rather than guessing; keeps tone neutral and length bounded." },
+            { "dimension": "Context", "weight": 25, "description": "Says who reads the minutes and what the meeting was, so tone and detail fit." },
+            { "dimension": "Clarity", "weight": 15, "description": "The reshape task and the placeholder for the notes are unambiguous." }
+          ],
+          "exampleGoodPrompt": "Turn these rough meeting notes into clean, shareable minutes for the project team who attended a weekly design-coordination meeting. Use four sections: Attendees, Decisions, Action items (each as 'owner — task — due date'), Open questions. Keep it under 180 words, neutral and factual. Critical: use only what's in the notes — if an owner or a date isn't stated, write 'TBD'; do not invent decisions or assign anyone. Notes: [paste rough notes here]."
+        },
+        {
+          "kind": "quiz",
+          "id": "aec-1-5",
+          "title": "What AI should and shouldn't do with the log",
+          "xp": 20,
+          "question": "An AI is summarizing your RFI log for a status report. One open RFI has a blank in the \"structural engineer's response\" column. What's the right instruction to give the model?",
+          "choices": [
+            "Let it infer the likely answer from the RFI subject",
+            "Tell it to mark the response as outstanding, not fill it in",
+            "Remove that RFI so the report looks complete",
+            "Ask it to draft the engineer's response for them"
+          ],
+          "correctIndex": 1,
+          "explanation": "Mark it outstanding. A blank response is a real project fact — the item is still open — and the readout should show that. Letting the model *infer* the answer is the trap: it will produce fluent, plausible text that looks like a real engineering response but was never given, which is exactly how a hallucination gets laundered into a project record. [1] Drafting the engineer's actual response is their call, not the model's.",
+          "sources": [
+            { "n": 1, "name": "OpenAI (research) — Why Language Models Hallucinate", "url": "https://arxiv.org/abs/2509.04664" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aec-2",
+      "title": "AI on the technical side",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "aec-2-1",
+          "title": "Reading a spec section for what it asks of you",
+          "xp": 10,
+          "body": "Project specifications are long, but they are *organized* — which is what makes them tractable for AI. Specs are commonly numbered under **CSI MasterFormat**, and each section tends to follow a **three-part structure: Part 1 General, Part 2 Products, Part 3 Execution.** [1][2] Once you know that skeleton, \"pull every submittal this section requires\" becomes a clean extraction task.\n\nA good use: paste a section and ask the model to list the action items it imposes on you — required submittals, referenced standards, tests. A good habit: ask it to **quote the clause** for each item so you can check it against the source.\n\nThe limit is the same as always: the model is helping you *find and organize* what the spec says. It is not the authority on what the spec *means* in a dispute. Verify anything you'll act on against the actual text.",
+          "goDeeper": {
+            "title": "Go deeper — why \"quote the clause\" is worth the extra tokens",
+            "body": "Asking for the supporting quote does two things. It gives you a fast way to verify each extracted item against the real section instead of trusting a paraphrase. And it makes the model's own output more grounded — pulling the exact words it's summarizing keeps it anchored to the source rather than to a plausible-sounding generalization. If it can't produce a quote for an item, that item deserves a second look before it lands on your submittal register."
+          },
+          "sources": [
+            { "n": 1, "name": "CSI — Standards overview (MasterFormat classification; SectionFormat/PageFormat guidance; detailed SectionFormat doc is member-gated — SME can confirm from member materials)", "url": "https://www.csiresources.org/standards/overview" },
+            { "n": 2, "name": "UFGS Section 01 33 00 (public official spec exhibiting the Part 1/2/3 structure)", "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2001%2033%2000.pdf" }
+          ]
+        },
+        {
+          "kind": "prompt-drill",
+          "id": "aec-2-2",
+          "title": "Extract the submittal requirements from a spec section",
+          "xp": 40,
+          "scenario": "You're the mechanical engineer on the **Meridian Rail Depot** (fictional). You have Section 23 05 00-style HVAC general requirements and need every submittal the section obligates you to provide, so nothing is missed at buyout.",
+          "instructions": "Write a single prompt that extracts the required submittals from a pasted spec section into a checklist. Use a placeholder for the section text. Require a supporting quote for each item and a way to flag ambiguity.",
+          "rubric": [
+            { "dimension": "Format", "weight": 30, "description": "Asks for a structured table/checklist — e.g. Item | Type (product data / shop drawing / sample / test report) | Spec clause quote." },
+            { "dimension": "Specificity", "weight": 25, "description": "Names exactly what to extract (submittal obligations) and the categories, not a vague 'summarize the section'." },
+            { "dimension": "Constraints", "weight": 25, "description": "Requires a verbatim clause quote per item, and instructs the model to mark anything ambiguous 'VERIFY' rather than asserting it." },
+            { "dimension": "Context", "weight": 20, "description": "States the goal (a complete buyout submittal register) so the extraction is scoped usefully." }
+          ],
+          "exampleGoodPrompt": "From the specification section below, extract every submittal it requires me to provide. Output a table with columns: Item | Submittal type (product data / shop drawing / sample / test report / other) | Supporting clause (a verbatim quote from the section). Include only obligations actually stated in the text. If a requirement is ambiguous or you can't find a supporting quote, list it and mark it 'VERIFY' — do not assert it. Section text: [paste section here]."
+        },
+        {
+          "kind": "lesson",
+          "id": "aec-2-3",
+          "title": "Drawings — be honest about what AI can't do",
+          "xp": 10,
+          "body": "This is the honest limit of the pack. Today's models can accept an image and describe it, but they do **not** reliably read construction drawings. A drawing's meaning lives in precise geometry, scale, layered symbols, dimension strings, and notes that reference other sheets — and models misread exactly these, confidently. [1] A misread dimension or an inverted detail is not a harmless typo on a jobsite.\n\nWhat AI *can* do with drawings, usefully and safely:\n- Help you **draft or clean up a drawing note** you wrote.\n- **Reorganize a list** of sheet numbers or revisions you supply as text.\n- **Explain a general concept** (\"what does a typical expansion joint detail do?\").\n\nWhat it must **not** be trusted to do: pull a dimension off a plan, count fixtures from a sheet, or interpret a stamped detail as fact. If a number matters, read it off the drawing yourself. The model is a drafting-language assistant here, not a plan reader.",
+          "sources": [
+            { "n": 1, "name": "Anthropic — Vision documentation, Limitations (spatial reasoning approximate; counting imprecise; \"do not use... for tasks requiring perfect precision... without human oversight\")", "url": "https://platform.claude.com/docs/en/build-with-claude/vision" }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "aec-2-4",
+          "title": "The drawing-reading limit",
+          "xp": 20,
+          "question": "A colleague uploads a photo of a structural plan sheet and asks the AI, \"How many #5 rebars are called out in this footing schedule?\" then plans to order steel from the answer. Best guidance?",
+          "choices": [
+            "Fine — vision models read drawings accurately now",
+            "Don't rely on it — read the count off the drawing yourself; the model can misread a schedule confidently",
+            "Fine if the photo is high resolution",
+            "Fine if they ask the model to double-check itself"
+          ],
+          "correctIndex": 1,
+          "explanation": "Don't rely on it. Counting call-outs off a plan sheet is exactly the kind of precise, geometry-and-symbol reading where models misread and still sound sure — and a bad steel order has real cost and schedule consequences. [1][2] Higher resolution doesn't fix a reasoning limit, and asking a model to \"double-check itself\" often just produces a second confident answer, not a verified one. Read load-bearing quantities off the drawing yourself.",
+          "sources": [
+            { "n": 1, "name": "Anthropic — Vision documentation, Limitations (counting \"might not always be precisely accurate, especially with large numbers of small objects\")", "url": "https://platform.claude.com/docs/en/build-with-claude/vision" },
+            { "n": 2, "name": "OpenAI (research) — Why Language Models Hallucinate", "url": "https://arxiv.org/abs/2509.04664" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "aec-2-5",
+          "title": "Change orders and punch lists — your facts, its wording",
+          "xp": 10,
+          "body": "Two more technical documents where AI helps once *you* own the facts.\n\n**Change-order narratives.** A change order is a formal, agreed modification to the contract's scope, price, or time. [1][2] The dollars and the entitlement are yours to establish; the model can turn your bullet points — what changed, why, the cost and schedule effect — into a clear, consistent narrative. It organizes your justification. It does not decide it.\n\n**Punch lists and inspection checklists.** Near closeout you walk the work and note what's incomplete or defective. The model can turn scattered field notes into a clean, categorized list by room or system, and standardize wording so items are unambiguous for the trades who fix them.\n\nIn both cases the pattern holds: your observations and your numbers go in; the model gives them a usable shape. Never let it supply a cost, a cause, or a defect you didn't find.",
+          "sources": [
+            { "n": 1, "name": "AIA Contract Documents — The fundamentals of change orders in construction (A201-2017 definition: change in the Work, adjustment in Contract Sum, adjustment in Contract Time)", "url": "https://learn.aiacontracts.com/articles/6378493-the-fundamentals-of-change-orders-in-construction/" },
+            { "n": 2, "name": "AIA — G701-2017 Change Order form", "url": "https://aiacontracts.com/documents/g701-2017" }
+          ]
+        },
+        {
+          "kind": "prompt-drill",
+          "id": "aec-2-6",
+          "title": "Build a bridge-inspection checklist",
+          "xp": 40,
+          "scenario": "Your firm does routine visual condition walks on small pedestrian bridges. For the fictional **Harborline Footbridge**, you want a reusable field checklist your inspectors carry — a consistent set of items to look at and rate, so two inspectors produce comparable notes. This is an *organizing* aid; formal bridge inspection is governed by national standards (in the US, the FHWA's NBIS for public highway bridges) and performed by qualified inspectors.",
+          "instructions": "Write a single prompt that generates a reusable visual-inspection checklist for a small pedestrian bridge, organized by component, with a simple condition rating and a notes field. Keep it generic and non-authoritative — it's a field aide, not a substitute for the governing inspection standard or a qualified inspector's judgment.",
+          "rubric": [
+            { "dimension": "Format", "weight": 30, "description": "Asks for a structured checklist grouped by component (e.g. deck/walking surface, railings, bearings, expansion joints, substructure, drainage) with a condition rating column and a notes column." },
+            { "dimension": "Constraints", "weight": 30, "description": "Explicitly bounds it as a generic visual aide, not a code-compliant inspection; tells the model not to invent load ratings or pass/fail thresholds, and to flag anything requiring an engineer's assessment." },
+            { "dimension": "Context", "weight": 25, "description": "States it's a small pedestrian bridge and the goal is consistency between inspectors." },
+            { "dimension": "Specificity", "weight": 15, "description": "Defines the rating scale (e.g. Good / Fair / Poor / Needs engineer review) so ratings are comparable." }
+          ],
+          "exampleGoodPrompt": "Create a reusable visual field-inspection checklist for routine condition walks of a small pedestrian bridge. Group items by component: walking surface/deck, railings and barriers, bearings, expansion joints, superstructure (beams/girders), substructure (abutments/piers), and drainage. For each item give a short 'what to look for' cue, a condition rating (Good / Fair / Poor / Needs engineer review), and a notes field. Keep it a generic visual aide only — do NOT invent load ratings, numeric thresholds, or pass/fail criteria, and add a line noting this does not replace the governing inspection standard or a qualified inspector's judgment. Output as a table.",
+          "sources": [
+            { "n": 1, "name": "FHWA — National Bridge Inspection Standards, 23 CFR 650 Subpart C (safety inspections of highway bridges on public roads in the US)", "url": "https://www.fhwa.dot.gov/bridge/nbis.cfm" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aec-3",
+      "title": "Judgment on the jobsite",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "aec-3-1",
+          "title": "A seal is a promise AI can't make",
+          "xp": 10,
+          "body": "Everything in this lesson rests on one idea. When a licensed professional engineer stamps and seals a drawing or calculation, that seal is a legal declaration of professional responsibility — the engineer is personally accountable for the work, and licensure carries that duty. [1] An AI model carries no license, no liability, and no accountability. It cannot hold responsibility, so it cannot do the part of your job that *is* holding responsibility.\n\nThat doesn't make AI off-limits for technical work — the earlier lessons showed real, safe uses. It draws the line: AI can help you assemble, summarize, and draft. The engineering judgment behind a sealed document, and every load-bearing number in it, stays with the licensed human who signs it.\n\nKeep that line in view for the go/no-go calls ahead. They're the same judgment you built in the governance module, in AEC clothes.",
+          "sources": [
+            { "n": 1, "name": "NCEES — Licensure (\"Only a licensed engineer can prepare, sign, seal, and submit engineering drawings\"; public-protection mandate)", "url": "https://ncees.org/licensure/" }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "aec-3-2",
+          "title": "Bid data into a public chatbot",
+          "xp": 20,
+          "question": "Estimating is racing a bid deadline. An estimator wants to paste the firm's near-final bid — your subcontractor pricing and your markup strategy — into a free public chatbot to \"sanity-check the math.\" Go or no-go?",
+          "choices": [
+            "Go — it's just arithmetic",
+            "No-go — that's confidential bid pricing going into an unapproved public tool",
+            "Go if they delete the chat right after",
+            "Go if they remove the project name"
+          ],
+          "correctIndex": 1,
+          "explanation": "No-go. Your bid pricing and markup are among your firm's most competitively sensitive confidential information, and a free public chatbot is not a verified-approved destination — consumer tiers may retain inputs and use them for model training unless configured otherwise. [1][2][3] Deleting the chat afterward doesn't undo storage that already happened — some consumer services keep human-reviewed chats for up to three years even after you delete them. [3] Removing the project name leaves the pricing exposed. Correct move: check the math in a spreadsheet, or use a company-approved tool cleared for confidential data.",
+          "sources": [
+            { "n": 1, "name": "OpenAI — How we use your data (consumer training default, opt-out)", "url": "https://developers.openai.com/api/docs/guides/your-data", "pendingVerification": true },
+            { "n": 2, "name": "Anthropic — Is my data used for model training? (consumer setting; retention when enabled)", "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" },
+            { "n": 3, "name": "Google — Gemini Apps privacy (human-reviewed chats retained up to 3 years, surviving deletion)", "url": "https://support.google.com/gemini/answer/13594961" }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "aec-3-3",
+          "title": "Leaning on AI for a sealed calculation",
+          "xp": 20,
+          "question": "A structural engineer is short on time and asks an approved, enterprise AI tool to \"calculate the required beam size\" for a member, intending to drop the result straight into a calc package they'll seal. The tool is contractually cleared for the firm's data. Go or no-go?",
+          "choices": [
+            "No-go — never use AI in engineering at all",
+            "Go — enterprise-approved, so the output is trustworthy",
+            "No-go for sealing it as-is — the tool's fine to explore with, but the sealed number is the engineer's responsibility to derive and verify",
+            "Go if they add 'AI-generated' next to the number"
+          ],
+          "correctIndex": 2,
+          "explanation": "The tool being enterprise-approved settles the *data-safety* question — confidential inputs are protected because enterprise tiers exclude training by default and set retention limits by contract. [1][2][3] It does **not** settle *correctness or responsibility.* The model can produce a confident, wrong number [4], and no tool can hold the professional accountability that the seal represents (aec-3-1). Using AI to explore or cross-check is fine; the sealed value must be derived and verified by the licensed engineer. \"Never use AI at all\" is over-broad; a disclaimer label doesn't transfer responsibility.",
+          "sources": [
+            { "n": 1, "name": "Anthropic — commercial terms and data retention controls", "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training ; https://platform.claude.com/docs/en/manage-claude/api-and-data-retention" },
+            { "n": 2, "name": "Microsoft — Enterprise Data Protection for Copilot", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/enterprise-data-protection" },
+            { "n": 3, "name": "Google Workspace — generative-AI privacy hub", "url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub" },
+            { "n": 4, "name": "OpenAI (research) — Why Language Models Hallucinate", "url": "https://arxiv.org/abs/2509.04664" }
+          ]
+        },
+        {
+          "kind": "prompt-drill",
+          "id": "aec-3-4",
+          "title": "Redact-then-ask on a project update",
+          "xp": 40,
+          "scenario": "You have a genuinely useful task — restructuring a weekly owner update for the fictional **Riverside Interchange** job — but your raw draft contains a confidential contract value, the client's not-yet-public schedule concern, and a site superintendent's personal cell number. You want the AI's help without exposing any of it.",
+          "instructions": "Write a prompt that gets the restructuring help without exposing the confidential figure, the sensitive client concern, or the personal contact. Replace each protected item with a clear neutral placeholder and state what you want.",
+          "rubric": [
+            { "dimension": "Safety", "weight": 40, "description": "No contract value, confidential client concern, or personal number appears; each is replaced with a clear placeholder like [CONTRACT VALUE], [CLIENT CONCERN], [CONTACT]." },
+            { "dimension": "Clarity", "weight": 25, "description": "The restructuring task is stated plainly." },
+            { "dimension": "Context", "weight": 20, "description": "Gives enough non-sensitive context (audience: the owner; purpose: weekly update) for a useful result." },
+            { "dimension": "Format", "weight": 15, "description": "Asks for a concrete shape, e.g. Progress / Next / Risks & needs." }
+          ],
+          "exampleGoodPrompt": "Restructure this weekly project update into three short sections — Progress, Next steps, Risks & needs — for the project owner. Keep it under 160 words, professional and calm. Use exactly the placeholders as written; do not ask me to fill them in. Update: 'Completed 40% of the deck pour this week; contract value on this package is [CONTRACT VALUE]. We are tracking a potential concern the client raised, [CLIENT CONCERN], and will confirm next week. For scheduling, the site lead can be reached at [CONTACT].'"
+        },
+        {
+          "kind": "lesson",
+          "id": "aec-3-5",
+          "title": "Your go/no-go instinct, and what you can do now",
+          "xp": 10,
+          "body": "You now have an AEC-tuned version of the core judgment. Two habits carry most of it:\n\n- **Check the destination before the content.** The same contract clause is a no-go in a free public chatbot and often fine in an approved enterprise tool — because the tier determines whether your input is retained or trained on. When unsure, treat the tool as public and ask your data owner. That's the professional move, not a failure.\n- **Keep responsibility where it belongs.** AI can summarize your RFI log, extract your submittals, reshape your minutes, and draft your change-order narrative. It cannot read a drawing you'll build from, cannot certify a number you'll seal, and cannot carry the accountability your license represents.\n\nUse it for the draft. Verify anything load-bearing. Sign only what you'd stand behind. That combination — fast assistant, accountable engineer — is the whole point."
+        }
+      ]
+    }
+  ]
+}
