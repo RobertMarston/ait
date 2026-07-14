@@ -43,6 +43,13 @@ interface PackView extends PackSummary {
  * nodes state their unlock step in plain, non-punitive language; every progress
  * bar is seeded so it never reads empty (endowed progress).
  */
+// ⚠️ DEMO MODE — REVERT BEFORE PRODUCTION (stakeholder request, 2026-07-14).
+// When NEXT_PUBLIC_DEMO_UNLOCK=true (set in .env.local), every pack is unlocked
+// regardless of prerequisites so the whole catalog can be browsed in demos.
+// Production behavior: remove the flag from .env.local (or set it false) and
+// packs lock by prerequisite progression again. Tracked in .env.example.
+const DEMO_UNLOCK_ALL = process.env.NEXT_PUBLIC_DEMO_UNLOCK === "true";
+
 export function PathHome({ packs }: { packs: PackSummary[] }) {
   const { state } = useProgress();
   const isCompleted = (id: string) => state.screens[id]?.completed ?? false;
@@ -57,7 +64,8 @@ export function PathHome({ packs }: { packs: PackSummary[] }) {
   const views: PackView[] = packs.map((p) => {
     const completed = p.screenIds.filter(isCompleted).length;
     const total = p.screenIds.length;
-    const unlocked = p.prerequisites.every((pr) => doneMap[pr]);
+    const unlocked =
+      DEMO_UNLOCK_ALL || p.prerequisites.every((pr) => doneMap[pr]);
     const resumeScreenId =
       p.screenIds.find((id) => !isCompleted(id)) ??
       p.screenIds[p.screenIds.length - 1];
