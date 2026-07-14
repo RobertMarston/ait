@@ -98,6 +98,17 @@ All sources accessed 2026-07-11 or 2026-07-12. Credibility legend: **[OFFICIAL]*
 - https://www.procore.com/library/construction-submittals — **[Industry vendor reference]** Submittals definition/review process.
 - https://www.procore.com/en-gb/library/construction-transmittals — **[Industry vendor reference]** Transmittal definition/audit-trail function. Directly fetched.
 
+## Added for copilot.md (2026-07-12/14)
+- https://learn.microsoft.com/en-us/copilot/faq — **[OFFICIAL]** M365 Copilot Chat FAQ: three-product naming, EDP no-training + logging, free-tier features, agent metering (ms.date 2026-02-04, updated 2026-05-01). Directly fetched 2026-07-12.
+- https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot — **[OFFICIAL]** Consumer Copilot privacy FAQ: trains on consumer conversations by default, opt-out, exclusions (Entra ID, under-18, six countries), de-identification. Directly fetched 2026-07-14.
+- https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls — **[OFFICIAL]** Consumer training opt-out controls.
+- https://www.microsoft.com/en-us/microsoft-365/copilot/enterprise — **[OFFICIAL]** Enterprise price: $30/user/mo annual ($31.50 monthly-billed); license contents. Directly fetched 2026-07-14.
+- https://www.microsoft.com/en-us/microsoft-365/copilot/business — **[OFFICIAL]** Business add-on: $21, promo $18 through 2026-09-30; bundles. Directly fetched 2026-07-12.
+- https://www.microsoft.com/en-us/microsoft-365/copilot/pricing — **[OFFICIAL]** Segment pricing overview incl. promo terms. Directly fetched 2026-07-14.
+- https://www.microsoft.com/en-us/microsoft-365/p/microsoft-365-Premium/cfq7ttc11z3q — **[OFFICIAL]** Microsoft 365 Premium $19.99/mo (consumer; replaces Copilot Pro).
+- https://www.microsoft.com/en-us/microsoft-365/blog/2025/10/01/meet-microsoft-365-premium-your-ai-and-productivity-powerhouse/ — **[OFFICIAL blog]** M365 Premium launch. NOTE: the Copilot Pro 2026-08-01 non-renewal date is secondary-corroborated — pending manual verification (E4 list).
+- https://github.com/features/copilot/plans — **[OFFICIAL]** GitHub Copilot tiers: Free / Pro $10 / Pro+ $39 / Max $100 + Business/Enterprise (sales-quoted). Directly fetched 2026-07-14.
+
 ## Governance & data safety (Area 6)
 
 ### Provider data policies

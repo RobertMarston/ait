@@ -44,13 +44,18 @@ core level and are billed as an upsell.
 | -------------------- | -------- | ----- | ------------------------ | -------------------------------------------- |
 | `core-101`           | core     | 101   | —                        | AI Foundations (the MVP).                    |
 | `core-201`           | core     | 201   | `core-101`               | Prompting Craft.                             |
-| `core-301`           | core     | 301   | `core-201`               | Governance & judgment (full 301; the mini-module ships inside 201/301 as a bridge). |
+| `core-301`           | core     | 301   | `core-101` (201 recommended) | Governance & Judgment — written to full depth (`module-301.md`, 30 screens, XP 510/735). |
 | `core-401`           | core     | 401   | `core-301`               | Advanced/agentic workflows (planned).        |
 | `elec-aec`           | elective | —     | `core-101`               | Industry examples for architecture/eng/construction. |
 | `elec-fun`           | elective | —     | `core-101`               | Cars, bridges, trains — playful practice set. |
 | `elec-genprog`       | elective | —     | `core-201`               | General programming with AI assistants.      |
 | `addon-copilot`      | addon    | 101+  | `core-101`               | Microsoft Copilot deep-dive for M365 shops (see `addon-copilot-outline.md`). |
 
-Governance note: the **governance mini-module** (`governance-mini.md`) is a slice of the
-eventual `core-301`. It ships early — bundled into the 201 experience or as a short
-standalone — so clients get judgment training before the full 301 exists.
+Governance note: the **governance mini-module** (`governance-mini.md`) was the early
+slice of `core-301`, shipped ahead so clients got judgment training before the full 301
+existed. **When `core-301` converts to live, the mini retires from the catalog** — all
+11 of its audited screens fold into `module-301.md` with wording and sources intact
+(reuse ledger in that file's coverage check). Clients mid-way through the mini at
+cutover complete it; new enrollments get 301. The prerequisite for `core-301` is
+`core-101` (201 recommended), so the judgment content stays reachable early in the
+ladder.

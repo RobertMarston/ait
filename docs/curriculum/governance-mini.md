@@ -1,5 +1,11 @@
 # Governance Mini-Module
 
+> **STATUS: SUPERSEDED BY `module-301.md`.** All 11 screens below folded into Module
+> 301 (Governance & Judgment) with audited wording and sources intact — see the reuse
+> ledger in module-301's coverage check. This file remains the source-of-record for the
+> round-1-audited originals; the mini retires from the catalog when `core-301` goes
+> live (see `packs.md`). Do not edit content here — edit in module-301.
+
 A slice of the eventual 301. Goal: give professionals the judgment to decide what may
 and may not go into an AI tool, and to treat AI output with appropriate skepticism.
 Ships early (inside 201 or standalone) so learners get judgment before the full 301.
