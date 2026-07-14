@@ -488,3 +488,101 @@
 - **E8 (minor, sourcing-rank):** three AEC definitional claims (RFI, transmittal, and the submittal definition's vendor half) rest on a widely-used industry vendor library because CSI/CMAA/AIA definitional materials are member-gated. This sits below the dossier's "official outranks vendor" bar but is the best public sourcing available in this domain; the UFGS/AIA/NCEES/FHWA anchors cover the higher-stakes claims with official sources. Recommend: accept for the SME-review-pending draft, and ask the client's SME to supply member-official citations at review. PM sign-off requested on that posture.
 - **Closed this round: E3** (few-shot count divergence — resolved by design in 201-3-1/3-5/3-6).
 - **Carry-overs:** E4 (browser-verify 403'd URLs — no new additions this round) remains the ship-blocker; E6 (Fable 5 footnote) still open.
+
+---
+
+# Round 5 — module-301 + addon-copilot (2026-07-14)
+
+**Scope:** (1) module-301.md, 30 screens, 8 new `[CITE]` markers, governance-mini folded in; (2) addon-copilot.md, 16 screens, 25 markers, audited against the fresh `copilot.md` fact sheet. Both write-frozen. New sources this round: dossier §6.15 (USPTO trade secrets); copilot.md §5a (citations, file referencing, PowerPoint-from-file, entitlement precision).
+
+## Document 1 — module-301.md
+
+**Reuse-ledger spot-check (not full re-verification):** G-3→301-1-4 and G-9→301-3-3 compared — audited wording and sources intact; 301-3-3 carries the Round 1 Avianca enrichment correctly; 301-2-6's "three categories"→"four categories" edit is a deliberate, internally-consistent change for the new Lesson 2 taxonomy (flag to the Architect only as a diff-note, not an error). Ledger PASSES.
+
+### R5-1 — 301-1-3 (zero-data-retention options) — **Architect uncertainty (1)**
+- **Verdict: SUPPORTED — and the "some providers" wording can stand, because TWO providers' ZDR is verified from official docs,** not just Anthropic's: Anthropic — Zero Data Retention available per-organization for the API (https://platform.claude.com/docs/en/manage-claude/api-and-data-retention, dossier §6.2, directly fetched); OpenAI — "Zero Data Retention available on request for eligible endpoints" (https://developers.openai.com/api/docs/guides/your-data, §6.3, directly fetched). Resolve the marker to both URLs. Precision note worth one clause: both providers carve out exceptions (Anthropic: trust-and-safety flags may be retained; some models/features ZDR-ineligible; OpenAI: eligibility by endpoint) — suggested tightened tail: "…where prompts aren't stored at rest (with narrow safety-screening exceptions)."
+
+### R5-2 — 301-2-2 (trade-secret definition) — **Architect uncertainty (2)**
+- **Verdict: SUPPORTED — anchored, new official source fetched.** USPTO (https://www.uspto.gov/ip-policy/trade-secret-policy, dossier §6.15): a trade secret has "actual or potential independent economic value by virtue of not being generally known" and is "subject to reasonable efforts to maintain such information secret" — all elements required, protection ceases if any is lost; DTSA 2016 named on the page. The curriculum's wording maps element-for-element. **Go deeper framing call:** anchor + one light softening. The screen already hedges ("argued case by case"); recommend softening "isn't just a leak risk — it's the kind of behavior opposing counsel points at" → "can become evidence in exactly that argument — the kind opposing counsel looks for." Teach as risk logic, not settled doctrine (per §6.15 teaching note). With that tweak, the framing is sound and sourced.
+
+### R5-3 — 301-2-2 (Samsung 2023)
+- **Verdict: SUPPORTED.** Dossier §6.12 (TechCrunch + Forbes, two independent outlets). The screen's wording — restriction after "employees pasted confidential source code" — stays inside the confirmed facts and correctly avoids the CONTESTED "three incidents" detail. Resolve to both news URLs.
+
+### R5-4 — 301-3-5 Go deeper (NIST: human oversight/accountability)
+- **Verdict: SUPPORTED.** §6.9 — the AI RMF's GOVERN function covers accountability structures, defined roles/responsibility, and risk culture; MANAGE covers response proportionate to impact. The claim's summary ("human oversight, accountability, and defined roles as core elements of governing AI risk") is a fair rendering of Govern. Resolve to https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ + https://www.nist.gov/itl/ai-risk-management-framework. The "Govern function at the scale of one team" framing is apt pedagogy.
+
+### R5-5 — 301-4-1 (2023 corporate-restrictions wave)
+- **Verdict: SUPPORTED.** §6.13/§6.12: JPMorgan and the bank wave (Forbes 2023-02-24), Apple (Forbes 2023-05-19, orig. WSJ), Samsung (TechCrunch/Forbes). Resolve to those three URLs. Keep the dossier's caveat available for facilitators: many 2023 bans later relaxed as enterprise tiers matured.
+
+### R5-6 — 301-4-1 Go deeper (Cyberhaven statistics) — **Architect uncertainty (3)**
+- **Verdict: SUPPORTED, with the two directed corrections applied.** (a) **Pin the figure:** "grown to over a third" → "grown to over a third (34.8%, up from 27.4% a year earlier)" per the dossier's §6.13 anchor (https://www.cyberhaven.com/press-releases/cyberhaven-report-majority-of-corporate-ai-tools-present-critical-data-security-risks; 2023 figures: https://www.cyberhaven.com/blog/4-2-of-workers-have-pasted-company-data-into-chatgpt). (b) **E8-style rank disclosure:** the body already attributes to Cyberhaven — add to the Sources list: "(industry research by Cyberhaven, a data-security vendor — widely cited; not independent journalism)." The 2025 figure is FAST-CHANGING (annual refresh; the vendor publishes updates).
+
+### R5-7 — 301-4-3 (NIST four functions)
+- **Verdict: SUPPORTED.** §6.9 — Govern/Map/Measure/Manage, near-verbatim. Resolve to the airc.nist.gov Core page + NIST hub (+ optionally NIST AI 100-1 PDF).
+
+### R5-8 — 301-4-3 (ISO/IEC 42001)
+- **Verdict: SUPPORTED.** §6.10 — first international AI management-system standard, AIMS requirements. Resolve to https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-42001 with the standing note that iso.org itself 403s automated fetch (E4 list).
+
+### Module-301 corrections list
+1. **301-4-1 Go deeper:** pin "over a third" to "(34.8%, up from 27.4%)" and add the vendor-research rank disclosure to the Sources list.
+2. **301-2-2 Go deeper:** apply the light softening ("can become evidence in exactly that argument"); add USPTO source to the screen's Sources list.
+3. **301-1-3:** resolve to BOTH ZDR URLs (Anthropic + OpenAI); optionally add the "(with narrow safety-screening exceptions)" clause.
+4. Marker resolutions R5-3/4/5/7/8 as listed (no wording changes).
+
+**Module-301 verdict count: 8 of 8 SUPPORTED (3 with directed corrections), 0 NEEDS REVISION, 0 UNSUPPORTED/CONTESTED.**
+
+## Document 2 — addon-copilot.md (25 markers, audited against copilot.md)
+
+**Bulk resolutions (SUPPORTED, sources per copilot.md §§1–5a; only exceptions and priority items broken out below):**
+- cop-1-1: which-Copilot family (§1); M365 Copilot licensing + Graph grounding (§3a); consumer Copilot as distinct product (§1/§2a); Go deeper product family — GitHub/Security/Copilot Studio, separately licensed (§3b + which-copilot page). **Copilot Pro check (coordinator item 4): PASSES — nothing in the pack references Pro as current.** Optional enrichment: one sentence in the same Go deeper noting the consumer paid tier is now Microsoft 365 Premium ($19.99/mo), replacing the discontinued Copilot Pro (non-renewal date pending manual verification) — recommended, since learners with old Pro subscriptions will ask.
+- cop-1-2: multi-vendor subprocessors (§3a); models regularly updated (§3a); Go deeper per-surface roster incl. Researcher/Excel/Cowork (§3a, R3-6) and the EU Data Boundary exclusion (§3a). All SUPPORTED — this screen is exemplary use of the factsVersion mechanism.
+- cop-1-3: no-training (§2b); logged/retained under EDP (§2b); Bing separate-controller boundary (§2b); consumer outside EDP (§2a). All SUPPORTED.
+- cop-1-4 / cop-1-5: EDP-via-Entra and no-training-vs-logging distinction (§2b) — SUPPORTED; cop-1-5's "vanish after each session is superseded" explicitly implements the Round 2 C4 correction. 
+- cop-2-1: Graph grounding + "at least view permissions" model (§3a; near-verbatim from the privacy page) — SUPPORTED; the permission-hygiene caveat matches R4-C3's teaching note.
+- cop-2-2 Go deeper + cop-2-6: Excel OneDrive/SharePoint + AutoSave + table format (§4.4a/R3, format-data support page) — SUPPORTED. **PowerPoint draft-from-Word (least-certain #5): verified current** — official support doc "Create a new presentation with Copilot in PowerPoint" ("Create presentation from file"; <24 MB Word docs; human review required) — copilot.md §5a; content via search corroboration, browser-verify per E4.
+- cop-2-3 second marker (grounded answers link their sources): SUPPORTED with a strong official anchor — the M365 privacy page states stored interactions include "citations to any information used to ground Copilot's response," and the Copilot Chat FAQ says responses provide "linked citations" (§5a).
+- cop-3-1 body: Copilot Chat included capabilities (§2b features list) — SUPPORTED. cop-3-1 Go deeper licensing-requirement marker: "paid per-user add-on on a qualifying Microsoft 365 subscription" — SUPPORTED verbatim from the enterprise page (§3a).
+
+### R5-9 — cop-1-1 (Copilot Chat entitlement scope) — **coordinator item 2 / author least-certain #2**
+- **Verdict: NEEDS REVISION (one qualifier).** "Included with Microsoft 365 subscriptions at no extra per-seat cost" is close but under-scoped: Microsoft's pricing page scopes inclusion to "**eligible Microsoft 365 business and enterprise customers**," and some features carry **Standard vs Priority access** usage limits (file upload, image generation). **Corrected wording:** "included with eligible Microsoft 365 business and enterprise subscriptions at no extra per-seat cost (some features have usage limits)." Sources: copilot.md §5a (learn FAQ + pricing page + standard-vs-priority support page).
+
+### R5-10 — cop-2-3 first marker (referencing files/meetings) — **author least-certain #1**
+- **Verdict: SUPPORTED, with an E4 tag.** The feature is documented on official Microsoft pages — reference files/emails/meetings in prompts (up to 20 items, "/" syntax, OneDrive/SharePoint files under the user's permissions; paid license required) — but the specific support pages resisted clean automated fetch; resolution carries *(pending manual verification)*. Sources: copilot.md §5a (Insider blog + support URLs). The screen's hedged wording ("referencing features let you attach or point to a specific file or meeting") is exactly the right altitude — keep it; do not name the "/" mechanism in learner text (it's the most changeable detail).
+
+### R5-11 — cop-3-1 Go deeper ([SEAT PRICE]) — **coordinator item 1: a single price is wrong by design**
+- **Verdict: NEEDS REVISION (by design — placeholder awaiting this resolution).** The verified state is **segmented pricing**; direct the Architect to replace the placeholder with a mini-table, verbatim from copilot.md §3a:
+  | Segment | Price (annual commitment) | Source, access date |
+  |---|---|---|
+  | Enterprise | **$30.00/user/mo** ($31.50 monthly-billed) | microsoft.com/…/copilot/enterprise, 2026-07-14 |
+  | Business (SMB add-on) | **$21.00/user/mo — promo $18.00 through 2026-09-30** ($25.20 monthly-billed) | microsoft.com/…/copilot/business + /pricing, 2026-07-12/14 |
+  | (Bundles exist) | Business Premium w/ Copilot $32.00; Business Standard w/ Copilot $23.50 | same pricing page |
+  Plus the block's existing re-verify-before-delivery rule (keep) and the diary date 2026-09-30. **Worked-example direction:** the cop-3-1 body's arithmetic should name ONE tier explicitly — recommend the enterprise seat: "$30/month seat (enterprise list price, verified 2026-07-14)" → against ~$240/month of time saved, break-even ≈ **23 minutes of genuinely licensed-feature time savings per month** at $80/h ($30 ÷ $80 = 0.375 h). At the SMB $21 price, break-even ≈ 16 minutes. The cop-3-5 drill's `[SEAT PRICE]` placeholder should reference the same labeled tier.
+
+### R5-12 — cop-1-3 / cop-1-4 (consumer delta) — **coordinator item 3: the strengthening**
+- **Verdict: current markers SUPPORTED; STRENGTHENING RECOMMENDED.** The pack deliberately asserts only "outside workplace protections," respecting the dossier's old gap. That gap is now closed with an official source (copilot.md §2a): **consumer Copilot uses conversations for AI training by default**, with opt-out controls, and — the teachable jewel — **signing in with an Entra ID work account automatically excludes you from training, license or no license.** Recommended upgrades: (a) cop-1-3 third bullet → "Consumer Copilot (personal account): Microsoft uses consumer conversations for AI training by default (an opt-out exists); work-account sign-in is automatically excluded. Treat it as public until verified." (b) cop-1-4's explanation gains one sentence: "The same product trains on the personal account's conversations by default — the Entra sign-in is what flips it off." Sources: https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot + privacy-controls page. This is the single sharpest free-vs-work fact in the pack — teaching it makes cop-1-4's quiz land twice as hard.
+
+### R5-13 — cop-3-4 (paste vs in-place grounding) — **coordinator item 5**
+- **Verdict: SUPPORTED as pedagogy, consistent with documented mechanics — with one tightening.** The underlying facts hold: both destinations carry EDP (no-training, logged), so the tier logic alone doesn't distinguish B from C — the screen correctly says so. What makes C a "bigger exposure decision" is documentable: in-place grounding reads the contract under its **existing SharePoint permissions** (permission-trimmed at source), while pasting/uploading creates a **copy outside the access-controlled location** (uploaded files are stored to the user's OneDrive; chat content persists under chat retention) — the original document's ACL no longer governs the copy. Suggested tightened clause: "pasting creates a copy outside the contract's access-controlled home — the licensed tier reads it in place, under the document's own permissions." Sources: M365 privacy page (permission model) + learn FAQ (uploads stored in the user's OneDrive). The "your firm's policy governs" deferral stays — correct, and matches the author's least-certain #4 note (client-policy confirmation is a delivery-time step, not an audit item).
+
+### R5-14 — Copilot Studio metered-agents honesty note — **coordinator item 6**
+- **Decision: YES — one line, in cop-1-1's Go deeper** (it already introduces Copilot Studio, so the note lands where the reader meets the name): "One honest wrinkle: some agents inside the *free* Copilot Chat bill separately through metered Copilot Studio consumption — they're off by default, but 'included' has a metered edge." Source: https://learn.microsoft.com/en-us/copilot/faq (agents "billed based on metered consumption," off by default; admins must set up a Copilot Studio subscription). L3 needs no change — cop-3-1's free-tier framing ("general questions, web-grounded drafting") stays accurate.
+
+### Addon-copilot corrections list
+1. **cop-3-1 Go deeper:** replace [SEAT PRICE] with the segmented mini-table (R5-11); label the worked example's tier (enterprise $30; break-even ≈ 23 min/month at $80/h) and align cop-3-5's placeholder.
+2. **cop-1-1:** entitlement qualifier — "eligible Microsoft 365 business and enterprise subscriptions… (some features have usage limits)" (R5-9).
+3. **cop-1-3 + cop-1-4:** strengthen with the consumer-trains-by-default fact and the Entra-sign-in flip (R5-12) — recommended, not blocking.
+4. **cop-1-1 Go deeper:** add the Copilot Studio metered-edge line (R5-14); optionally add the M365-Premium-replaces-Copilot-Pro sentence.
+5. **cop-3-4:** tighten the option-C reasoning to name the mechanism — copy leaves the access-controlled location (R5-13).
+6. **cop-2-3:** referencing-feature marker resolves with *(pending manual verification)* (R5-10); citations marker resolves to the privacy page + FAQ.
+7. Remaining marker resolutions per the bulk list above (no wording changes).
+
+## Round 5 summary table
+
+| Document | SUPPORTED | NEEDS REVISION | UNSUPPORTED / CONTESTED | Notes |
+|---|---|---|---|---|
+| module-301.md (8 markers) | 8 (3 with directed corrections) | 0 | 0 | Both ZDR providers verified official — "some providers" stands; trade secrets anchored to USPTO; Cyberhaven pinned + rank-disclosed; reuse ledger passes |
+| addon-copilot.md (25 markers) | 23 | 2 (R5-9 entitlement qualifier; R5-11 seat-price placeholder → segmented table, by design) | 0 | Consumer-training strengthening recommended (R5-12); metered-agents note added (R5-14); Copilot Pro check clean; pricing-rule discipline held perfectly — no stale price anywhere |
+
+## Round 5 escalation items
+- **E9 (recommendation requiring Architect/PM buy-in):** the R5-12 consumer-training strengthening changes the pack's governance posture from "unknown, treat as public" to "known: trains by default, Entra flips it off." Strictly better teaching and now fully sourced — but it makes a vendor-behavior claim learners may repeat to IT departments, so the pack team should consciously adopt it (with the monthly refresh guard) rather than have it slipped in by audit.
+- **Carry-overs:** E4 grows by three browser-verify items (PowerPoint-from-file support page; Word referencing Insider blog/support pages; plus the standing OpenAI/HIPAA/chatgpt.com set). E6 (Fable 5 footnote) still open. E8 (AEC vendor-reference posture) still awaiting PM sign-off. E7 freeze held for both documents this round.

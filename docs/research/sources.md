@@ -98,6 +98,12 @@ All sources accessed 2026-07-11 or 2026-07-12. Credibility legend: **[OFFICIAL]*
 - https://www.procore.com/library/construction-submittals — **[Industry vendor reference]** Submittals definition/review process.
 - https://www.procore.com/en-gb/library/construction-transmittals — **[Industry vendor reference]** Transmittal definition/audit-trail function. Directly fetched.
 
+## Added during Round 5 curriculum audit (2026-07-14)
+- https://www.uspto.gov/ip-policy/trade-secret-policy — **[OFFICIAL/gov]** USPTO trade-secret definition (three elements incl. reasonable secrecy efforts; EEA 1996, DTSA 2016). Directly fetched.
+- https://support.microsoft.com/en-us/powerpoint/copilot/create-a-new-presentation-with-copilot-in-powerpoint — **[OFFICIAL]** PowerPoint "create presentation from file" (Word doc <24 MB; human review). Content via search corroboration — browser-verify (E4).
+- https://techcommunity.microsoft.com/blog/microsoft365insiderblog/expanding-reference-capabilities-with-microsoft-365-copilot-in-word/4406054 — **[OFFICIAL blog]** File/email/meeting referencing in Copilot in Word (up to 20 items). Page body resisted automated fetch — browser-verify (E4).
+- https://support.microsoft.com/topic/standard-versus-priority-access-in-microsoft-365-copilot-chat-12c8d9f8-db32-4f99-8ebe-d8d85879137f — **[OFFICIAL]** Standard vs Priority access limits in Copilot Chat (entitlement precision).
+
 ## Added for copilot.md (2026-07-12/14)
 - https://learn.microsoft.com/en-us/copilot/faq — **[OFFICIAL]** M365 Copilot Chat FAQ: three-product naming, EDP no-training + logging, free-tier features, agent metering (ms.date 2026-02-04, updated 2026-05-01). Directly fetched 2026-07-12.
 - https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot — **[OFFICIAL]** Consumer Copilot privacy FAQ: trains on consumer conversations by default, opt-out, exclusions (Entra ID, under-18, six countries), de-identification. Directly fetched 2026-07-14.

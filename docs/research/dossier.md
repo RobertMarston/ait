@@ -452,6 +452,12 @@
 - **SOURCE TYPE:** Official/gov legal references
 - **VOLATILITY:** STABLE.
 
+### 6.15 Trade secrets — definition and secrecy requirement
+- **CLAIM:** Per the USPTO, a trade secret is information that "has either actual or potential independent economic value by virtue of not being generally known," derives value from others being unable to ascertain it through proper means, and is "subject to reasonable efforts to maintain such information secret" — all three elements must be present, and protection ceases if any is lost. Federal framework: Economic Espionage Act of 1996; Defend Trade Secrets Act of 2016.
+- **SOURCE:** https://www.uspto.gov/ip-policy/trade-secret-policy — accessed 2026-07-14 (directly fetched)
+- **SOURCE TYPE:** Official government (USPTO)
+- **VOLATILITY:** STABLE. Teaching note: this grounds the "routine pasting of proprietary material into undefined-retention tools can undermine the 'reasonable measures' element" reasoning — teach as risk logic, not settled case law (where the line sits is case-by-case).
+
 ---
 
 ## Area 7 — AEC domain anchors (added for the AEC elective, 2026-07-12)

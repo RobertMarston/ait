@@ -34,12 +34,15 @@ With fixed completion bonuses (5 lesson-completion ×25 + module-completion 100)
 scare-mongering. Every "no" comes with the reasoning and a workable "here's how to do it
 safely instead." Engineers keep rules they understand and route around rules they don't.
 
-Format note: conventions per `content-model.md`. Citation lifecycle: **new** factual
-claims carry `[CITE: ...]` markers (that literal string is the convention example)
-awaiting this module's reconciliation audit; claims audited in rounds 1–4 carry their
-resolved sources directly, marked as reuse. Per E7, this file goes under edit freeze
-once submitted for audit. Sources tagged *(pending manual verification)* remain on the
-pre-publication browser-check list (E4).
+Format note: conventions per `content-model.md`. Citation status: **all markers
+resolved** — the round-5 audit closed 8/8 supported (3 with directed corrections
+applied: ZDR sourced to two providers, trade secrets anchored to USPTO with softened
+risk framing, Cyberhaven figures pinned with vendor-research rank disclosure).
+Drafting-phase `[CITE: ...]` markers (that literal string is the convention example)
+are resolved to numbered per-screen Sources; claims audited in rounds 1–4 carry their
+previously-resolved sources, marked as reuse. The module is content-final and
+conversion-ready. Sources tagged *(pending manual verification)* remain on the
+pre-publication browser-check list (E4). Per E7, audit passes run under an edit freeze.
 
 ---
 
@@ -114,8 +117,7 @@ exactly the kind of fact the two questions exist to surface.
 
 At the other end of the spectrum, some providers offer **zero-data-retention
 arrangements** for qualifying enterprise/API customers, where prompts aren't stored at
-all. [CITE: some providers offer zero-data-retention options for qualifying API or
-enterprise customers, under which prompts and outputs are not retained]
+rest (with narrow safety-screening exceptions). [2][3]
 
 Same model family, radically different memory. Tier and terms decide — which is why
 question one comes first.
@@ -124,6 +126,8 @@ question one comes first.
 
 **Sources:**
 - [1] Google — Gemini Apps privacy (human-reviewed chats retained up to 3 years, surviving deletion): https://support.google.com/gemini/answer/13594961
+- [2] Anthropic — API and data retention (Zero Data Retention available per-organization; trust-and-safety carve-outs): https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+- [3] OpenAI — How we use your data (Zero Data Retention on request for eligible endpoints): https://developers.openai.com/api/docs/guides/your-data
 
 ### 301-1-4 — `quiz`: Contract into a public chatbot *(reused from governance-mini G-3, audited)*
 
@@ -228,15 +232,10 @@ code, unreleased designs, customer lists.
 
 What makes this category legally distinctive: trade-secret protection exists only while
 the information is actually kept secret — the law protects information that derives
-value from secrecy *and* that its owner takes reasonable measures to protect.
-[CITE: trade-secret protection (e.g., under the US Defend Trade Secrets Act and state
-UTSA statutes) applies to information subject to reasonable secrecy measures and
-deriving value from not being generally known]
+value from secrecy *and* that its owner takes reasonable measures to protect. [1]
 
 This isn't hypothetical. In 2023, Samsung restricted internal use of generative AI
-after employees pasted confidential source code into ChatGPT. [CITE: Samsung
-restricted employee use of generative AI tools in 2023 after staff pasted confidential
-source code into ChatGPT]
+after an employee leaked confidential source code by uploading it to ChatGPT. [2][3]
 
 Same two questions, same discipline — the difference is that here, the party you'd have
 to explain the leak to is your own firm.
@@ -244,15 +243,21 @@ to explain the leak to is your own firm.
 **Go deeper — "reasonable measures" and the paste button** *(optional, collapsed)*
 > Why lawyers get twitchy about this category: because protection *depends on* secrecy
 > efforts, an employee routinely pasting proprietary material into tools with
-> undefined retention isn't just a leak risk — it's the kind of behavior opposing
-> counsel points at to argue the "reasonable measures" bar wasn't met. Where exactly
-> that line sits is argued case by case, and your firm's counsel would strongly prefer
-> not to test it. The practical translation for you is simple and non-legal: the
+> undefined retention can become evidence in exactly that argument — the kind opposing
+> counsel looks for when contending the "reasonable measures" bar wasn't met. That's
+> risk logic, not settled doctrine: where the line sits is argued case by case, and
+> your firm's counsel would strongly prefer not to test it. The practical translation
+> for you is simple and non-legal: the
 > firm's competitive material gets the same destination discipline as a client's
 > contract. If it's the stuff a competitor would love to have, it goes only where the
 > firm has verified it's protected.
 
 *(xp: 10)*
+
+**Sources:**
+- [1] USPTO — Trade secret policy (independent economic value from secrecy + reasonable efforts to maintain secrecy; DTSA 2016): https://www.uspto.gov/ip-policy/trade-secret-policy
+- [2] TechCrunch — Samsung bans generative AI tools after April 2023 internal data leak: https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/
+- [3] Forbes — Samsung bans ChatGPT after sensitive code leak: https://www.forbes.com/sites/siladityaray/2023/05/02/samsung-bans-chatgpt-and-other-chatbots-for-employees-after-sensitive-code-leak/
 
 ### 301-2-3 — `lesson`: Redact-then-ask: the discipline that unlocks tasks
 
@@ -470,14 +475,17 @@ document types get a named reviewer before they move, every time.
 > Your sign-off gate has a formal name. The NIST AI Risk Management Framework — the
 > reference most corporate AI policies lean on — treats human oversight and
 > accountability as core to governing AI risk: defined roles, responsibility that stays
-> with people, and review appropriate to the impact of the use. [CITE: the NIST AI Risk
-> Management Framework treats human oversight, accountability, and defined roles as
-> core elements of governing AI risk] When Lesson 4 shows you your company's policy,
+> with people, and review appropriate to the impact of the use. [1][2]
+> When Lesson 4 shows you your company's policy,
 > you'll recognize this lesson inside it: a sign-off gate on high-impact outputs is the
 > Govern function, implemented at the scale of one team. You're not complying with a
 > bureaucracy — you're running the same control the framework authors would.
 
 *(xp: 10)*
+
+**Sources:**
+- [1] NIST — AI RMF Core (GOVERN function: accountability structures, roles, risk culture): https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+- [2] NIST — AI Risk Management Framework hub: https://www.nist.gov/itl/ai-risk-management-framework
 
 ### 301-3-6 — `prompt-drill`: Make the memo confess
 
@@ -520,23 +528,27 @@ says, and nobody responsible even knows it left.
 
 Companies learned this the hard way: a wave of employers — banks including JPMorgan and
 Goldman Sachs, Apple, Samsung — restricted employee use of consumer chatbots in 2023
-after exactly these leaks. [CITE: multiple major companies (JPMorgan, Goldman Sachs and
-other banks, Apple, Samsung) restricted employee use of consumer AI chatbots in 2023]
+after exactly these leaks. [1][2][3]
 
 **Go deeper — the numbers behind the memos** *(optional, collapsed)*
 > The restriction wave wasn't paranoia. Monitoring research from Cyberhaven, watching
 > ~1.6 million employees' tool use in 2023, found roughly 11% of what employees pasted
 > into ChatGPT was confidential company data; its 2025 follow-up reported the sensitive
-> share of corporate data entering AI tools had grown to over a third. [CITE:
-> Cyberhaven monitoring research found ~11% of employee pastes into ChatGPT were
-> confidential company data (2023), with its 2025 follow-up reporting over a third of
-> corporate data entering AI tools was sensitive] Read those numbers charitably and
+> share of corporate data entering AI tools had grown to over a third (34.8%, up from
+> 27.4% a year earlier). [4][5] Read those numbers charitably and
 > they're still striking: most of that wasn't malice, it was Tuesday afternoon under
 > deadline. Which is the real lesson — shadow AI is what happens *by default* when the
 > approved path is slower than the unapproved one. Fix the friction, not just the
 > people.
 
 *(xp: 10)*
+
+**Sources:**
+- [1] Forbes — ChatGPT use restricted at more banks including Goldman, Citigroup (2023-02-24): https://www.forbes.com/sites/brianbushard/2023/02/24/workers-chatgpt-use-restricted-at-more-banks-including-goldman-citigroup/
+- [2] Forbes — Apple cracks down on staff ChatGPT use (2023-05-19): https://www.forbes.com/sites/siladityaray/2023/05/19/apple-joins-a-growing-list-of-companies-cracking-down-on-use-of-chatgpt-by-staffers-heres-why/
+- [3] TechCrunch — Samsung bans generative AI tools after internal data leak (2023-05-02): https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/
+- [4] Cyberhaven — 2023 monitoring research (share of pastes containing company data): https://www.cyberhaven.com/blog/4-2-of-workers-have-pasted-company-data-into-chatgpt *(industry research by Cyberhaven, a data-security vendor — widely cited; not independent journalism)*
+- [5] Cyberhaven — 2025 report (34.8% of corporate data entering AI tools sensitive, up from 27.4%): https://www.cyberhaven.com/press-releases/cyberhaven-report-majority-of-corporate-ai-tools-present-critical-data-security-risks *(same vendor-research rank note; figure FAST-CHANGING — annual refresh)*
 
 ### 301-4-2 — `lesson`: What a policy is actually for
 
@@ -573,9 +585,7 @@ answers five questions:
 
 This structure isn't invented here: formal frameworks — NIST's AI Risk Management
 Framework and the ISO/IEC 42001 management-system standard — organize responsible AI
-practice the same way: govern, map risks, measure, manage. [CITE: NIST AI RMF 1.0
-organizes AI risk practice into Govern, Map, Measure, Manage functions] [CITE: ISO/IEC
-42001 specifies requirements for establishing and maintaining an AI management system]
+practice the same way: govern, map risks, measure, manage. [1][2][3]
 
 **Go deeper — when the policy is silent** *(optional, collapsed)*
 > No policy covers everything — new tools and new use cases outrun documents. When
@@ -583,14 +593,17 @@ organizes AI risk practice into Govern, Map, Measure, Manage functions] [CITE: I
 > public; and *ask before acting* if any of the four categories is involved. That
 > ask-first norm for higher-risk uses is standard practice in mature policies — the
 > University of Washington's AI guidelines, for instance, single out high-risk uses
-> like hiring for formal review before proceeding. [1] Then close the loop: tell
+> like hiring for formal review before proceeding. [4] Then close the loop: tell
 > whoever owns the policy about the gap you found. A policy that learns from its
 > silences is the difference between a living control and a laminated poster.
 
 *(xp: 10)*
 
 **Sources:**
-- [1] University of Washington — AI guidelines (high-risk uses require review/privacy impact assessment): https://it.uw.edu/guides/security-authentication/artificial-intelligence-guidelines/
+- [1] NIST — AI RMF Core (Govern / Map / Measure / Manage): https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+- [2] NIST — AI Risk Management Framework hub: https://www.nist.gov/itl/ai-risk-management-framework
+- [3] Microsoft compliance — ISO/IEC 42001 (AI management system standard; iso.org itself blocks automated fetch — on the E4 browser-verify list): https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-42001
+- [4] University of Washington — AI guidelines (high-risk uses require review/privacy impact assessment; cited by the Go deeper): https://it.uw.edu/guides/security-authentication/artificial-intelligence-guidelines/
 
 ### 301-4-4 — `quiz`: Colleague's health info *(reused from governance-mini G-10, audited)*
 
@@ -775,10 +788,12 @@ than draft.
   hallucination (arXiv 2509.04664), sycophancy (Sharma et al.), quote-first (Anthropic
   best-practices), Mata v. Avianca, Google 3-year retention, Anthropic consumer-terms
   change, UW high-risk guidance, enterprise-tier sources.
-- **New `[CITE]` markers: 8** — zero-data-retention options (1-3); trade-secret
-  definition (2-2); Samsung 2023 (2-2); NIST human-oversight (3-5 Go deeper); 2023
-  corporate-restrictions wave (4-1); Cyberhaven statistics (4-1 Go deeper); NIST AI RMF
-  four functions (4-3); ISO/IEC 42001 (4-3).
+- **Round-5 audit: 8/8 markers SUPPORTED, all resolved** — zero-data-retention (1-3,
+  two providers verified); trade-secret definition (2-2, USPTO-anchored, risk framing
+  softened per direction); Samsung 2023 (2-2); NIST human-oversight (3-5 Go deeper);
+  2023 corporate-restrictions wave (4-1); Cyberhaven statistics (4-1 Go deeper, pinned
+  34.8%/27.4% with vendor-research rank disclosure); NIST AI RMF four functions (4-3);
+  ISO/IEC 42001 (4-3).
 - **Deliberately deferred to 401:** prompt-injection and adversarial-input defenses;
   governance of *agentic* AI (tools that act, not draft); AI-generated code review
   gates; vendor/procurement due-diligence; incident response beyond "report it";
