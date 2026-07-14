@@ -1,0 +1,496 @@
+{
+  "manifest": {
+    "id": "core-301",
+    "title": "Governance & Judgment",
+    "level": 301,
+    "description": "Module 301 — Governance & Judgment, at full conversion-ready depth. The ladder's third rung and the module enterprise buyers care most about: it turns \"we're nervous about AI\" into \"our people make good calls.\" Its signature is the judgment-call quiz — 12 go/no-go scenarios — because governance is a skill you drill, not a memo you acknowledge. By the end, a learner runs the two questions (destination, then comfort) before anything enters an AI tool; classifies information by protection category and applies redact-then-ask; matches verification effort to stakes and knows when AI output requires human sign-off; recognizes shadow AI and uses policy as pre-computed judgment; and holds the line under deadline, authority, and aggregation pressure.",
+    "prerequisites": ["core-101"],
+    "xpTotal": 510,
+    "note": "Complete Module 301 — retires and absorbs the governance-mini pack: its 11 audited screens fold in with audited wording and sources intact (G-1→301-1-1, G-2→301-2-1, G-3→301-1-4, G-4→301-1-5, G-5→301-2-4, G-6→301-2-6, G-7→301-2-5, G-8→301-3-4, G-9→301-3-3, G-10→301-4-4, G-11→301-2-7). Prerequisite nuance: core-101 required; 201 recommended but not required (the schema has no soft-prerequisite field, so the recommendation lives here). 5 lessons, 30 screens (15 lesson / 12 quiz / 3 prompt-drill), 9 Go deeper blocks (no XP), no token-visualizer (covered in core-101). xpTotal is the screen-XP sum (510); fixed completion bonuses (5 lesson-completion × 25 + module-completion 100, for 735 total available) live in the XP-economy engine, not the manifest."
+  },
+  "lessons": [
+    {
+      "id": "301-1",
+      "title": "The rules of the road",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "301-1-1",
+          "title": "The two questions to ask first",
+          "xp": 10,
+          "body": "Before you paste anything into an AI tool, ask two questions:\n\n1. **\"Where does this text go, and who controls it?\"** A tool your company has a business agreement with is different from a free public chatbot. Enterprise agreements can restrict how your inputs are stored and whether they train future models; consumer tiers often make different promises. [1][2][3][4][5]\n\n2. **\"Would I be comfortable if this appeared outside the company?\"** If the answer is no, treat the tool as public until you've confirmed otherwise.\n\nThese two questions catch most bad decisions before they happen. The rest of this module is practice applying them.",
+          "goDeeper": {
+            "title": "Go deeper — why \"treat it as public\" is the right default",
+            "body": "Notice the asymmetry. If you're over-cautious — you hold back a paste that would have been fine — the cost is a few minutes: you check the tool's status, or do the task manually once. If you're under-cautious, the mistake may be permanent: as Lesson 1 shows, what a provider stores, and for how long, is out of your hands the moment you hit send. Decisions with cheap false alarms and expensive misses should default to the false alarm. That's not timidity — it's the same logic as lockout-tagout or a pre-pour checklist: the default protects you precisely when you're too busy to think it through, which is exactly when mistakes happen."
+          },
+          "sources": [
+            { "n": 1, "name": "Anthropic — Updates to consumer terms (consumer training setting; retention split)", "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms" },
+            { "n": 2, "name": "Anthropic — Is my data used for model training? (commercial no-training default)", "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" },
+            { "n": 3, "name": "OpenAI — How we use your data (API/Enterprise not used for training) ; OpenAI — Enterprise privacy", "url": "https://developers.openai.com/api/docs/guides/your-data ; https://openai.com/enterprise-privacy/", "pendingVerification": true },
+            { "n": 4, "name": "Google — Gemini Apps privacy (\"Keep Activity\" and training) ; Google Workspace generative-AI privacy hub", "url": "https://support.google.com/gemini/answer/13594961 ; https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub" },
+            { "n": 5, "name": "Microsoft — Enterprise Data Protection for Copilot (no training on work data)", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/enterprise-data-protection" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "301-1-2",
+          "title": "What an enterprise agreement actually changes",
+          "xp": 10,
+          "body": "\"Approved tool\" isn't a vibe — it's a contract. When your company signs an enterprise AI agreement, specific things change compared to a consumer account:\n\n- **Training exclusion.** Your inputs aren't used to train future models — by default, in writing. [1][2]\n- **Retention limits.** How long prompts are stored is contractually bounded, instead of provider-discretionary. [1][2]\n- **Admin controls and audit.** Your organization can manage access and see usage, so the tool fits inside its compliance obligations. [3]\n\nNone of this makes the *model* smarter or safer about being wrong — Lesson 3 handles that. It changes where your words go. That's why the same sentence can be a no-go in one window and routine in another: the destination, not the content, changed.",
+          "sources": [
+            { "n": 1, "name": "Anthropic — commercial terms and data retention controls", "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training ; https://platform.claude.com/docs/en/manage-claude/api-and-data-retention" },
+            { "n": 2, "name": "Google Workspace — generative-AI privacy hub", "url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub" },
+            { "n": 3, "name": "Microsoft — Enterprise Data Protection for Copilot (compliance controls; logged and retained under the organization's controls)", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/enterprise-data-protection" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "301-1-3",
+          "title": "What \"deleted\" actually means",
+          "xp": 10,
+          "body": "Deleting a chat removes it from *your* view. What the provider holds is a separate question, answered by their retention terms — not by your delete button.\n\nThe concrete example worth remembering: Google documents that Gemini consumer conversations sampled for human review are kept **up to three years, even after you delete your activity**. [1] That's not an accusation — it's published policy, and it's exactly the kind of fact the two questions exist to surface.\n\nAt the other end of the spectrum, some providers offer **zero-data-retention arrangements** for qualifying enterprise/API customers, where prompts aren't stored at rest (with narrow safety-screening exceptions). [2][3]\n\nSame model family, radically different memory. Tier and terms decide — which is why question one comes first.",
+          "sources": [
+            { "n": 1, "name": "Google — Gemini Apps privacy (human-reviewed chats retained up to 3 years, surviving deletion)", "url": "https://support.google.com/gemini/answer/13594961" },
+            { "n": 2, "name": "Anthropic — API and data retention (Zero Data Retention available per-organization; trust-and-safety carve-outs)", "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention" },
+            { "n": 3, "name": "OpenAI — How we use your data (Zero Data Retention on request for eligible endpoints)", "url": "https://developers.openai.com/api/docs/guides/your-data" }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "301-1-4",
+          "title": "Contract into a public chatbot",
+          "xp": 20,
+          "question": "A PM wants to paste the client's full contract into a free public chatbot to get a one-page summary. Go or no-go?",
+          "choices": [
+            "Go — it's just a summary",
+            "No-go — confidential terms into an unapproved public tool",
+            "Go if they delete the chat after",
+            "Go if they remove the client's name"
+          ],
+          "correctIndex": 1,
+          "explanation": "No-go. A contract is confidential terms, and a free public tool is not a verified-approved destination — consumer chatbot tiers may retain inputs and use them for model training unless configured otherwise. [1][2][3] Deleting the chat afterward doesn't undo whatever storage or use already happened — Google, for example, keeps human-reviewed Gemini chats for up to three years even after you delete them. [3] Removing the name leaves pricing and terms exposed. Correct move: use a company-approved tool, or summarize the non-confidential structure yourself.",
+          "sources": [
+            { "n": 1, "name": "OpenAI — How we use your data (consumer training default, opt-out)", "url": "https://developers.openai.com/api/docs/guides/your-data", "pendingVerification": true },
+            { "n": 2, "name": "Anthropic — Is my data used for model training? (consumer setting; 5-year retention when enabled)", "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" },
+            { "n": 3, "name": "Google — Gemini Apps privacy (human-reviewed chats retained up to 3 years, surviving deletion)", "url": "https://support.google.com/gemini/answer/13594961" }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "301-1-5",
+          "title": "Same contract, approved tool",
+          "xp": 20,
+          "question": "Same contract, but the company has an enterprise AI agreement that contractually excludes using inputs for training and limits retention. Go or no-go?",
+          "choices": [
+            "No-go — never put contracts in AI",
+            "Go — this is what the approved tool is for, within policy",
+            "Go only if the client is told",
+            "No-go — summaries are always inaccurate"
+          ],
+          "correctIndex": 1,
+          "explanation": "Go, within your company's policy. The whole point of an approved enterprise tool is to handle exactly this kind of material under contractual protection — enterprise agreements can exclude customer inputs from training and set retention limits. [1][2][3] \"Never put contracts in AI\" is over-cautious and ignores that the destination matters more than the content. Still verify the summary before relying on it.",
+          "sources": [
+            { "n": 1, "name": "Anthropic — commercial terms and data retention controls", "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training ; https://platform.claude.com/docs/en/manage-claude/api-and-data-retention" },
+            { "n": 2, "name": "Microsoft — Enterprise Data Protection for Copilot", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/enterprise-data-protection" },
+            { "n": 3, "name": "Google Workspace — generative-AI privacy hub", "url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "301-1-6",
+          "title": "The tier-check habit",
+          "xp": 10,
+          "body": "You don't need to memorize provider policies — you need a thirty-second habit:\n\n1. **Know your tools' status.** Your company's approved-tools list (Lesson 4) is the fast answer. If there isn't one, ask IT/security *once* and remember.\n2. **Look for the tell-tales.** Enterprise deployments usually announce themselves — company sign-on, an admin-managed workspace, a data-protection notice. A personal login on a free tier is the opposite tell.\n3. **When you can't tell, treat it as public.** The default from screen one.\n\nThat's the entire discipline of question one, operationalized. The categories in the next lesson tell you what deserves the check at all.",
+          "goDeeper": {
+            "title": "Go deeper — the terms move underneath you",
+            "body": "A reason to trust the habit more than your memory: provider policies change. In August 2025, Anthropic updated its consumer terms around training and retention — consumers were prompted to make a choice, and the details of what's kept and for how long changed with it. [1] Whatever you memorized before that update was stale after it. The two questions survive policy changes because they don't depend on any specific answer — they force a fresh look at wherever the text is about to go. Rules of thumb age; habits of checking don't.",
+            "sources": [
+              { "n": 1, "name": "Anthropic — Updates to consumer terms (2025-08-28)", "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "301-2",
+      "title": "What can and cannot go in",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "301-2-1",
+          "title": "The three categories to protect",
+          "xp": 10,
+          "body": "Three kinds of information deserve a hard pause:\n\n- **Client data** — anything a client gave you in confidence: drawings, data, business plans, their own customers' details.\n- **PII (personally identifiable information)** — names tied to private facts: contact details, health, salary, government IDs. Many jurisdictions regulate how this is handled. [1][2]\n- **Confidential terms** — contract pricing, NDAs, unreleased designs, anything under a confidentiality clause.\n\nRule of thumb: if it's covered by a contract, a law, or a promise, it does not go into a tool you haven't verified is approved for it. When unsure, ask your data owner or legal contact — that is the professional move, not a failure.",
+          "sources": [
+            { "n": 1, "name": "GDPR Article 9 — special categories of personal data (Regulation (EU) 2016/679)", "url": "https://gdpr-info.eu/art-9-gdpr/" },
+            { "n": 2, "name": "California Attorney General — CCPA", "url": "https://oag.ca.gov/privacy/ccpa" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "301-2-2",
+          "title": "The fourth category: your own firm's secrets",
+          "xp": 10,
+          "body": "The first three categories protect *others*. The fourth protects *you*: *trade secrets* — bid pricing and markup strategy, proprietary methods and tooling, source code, unreleased designs, customer lists.\n\nWhat makes this category legally distinctive: trade-secret protection exists only while the information is actually kept secret — the law protects information that derives value from secrecy *and* that its owner takes reasonable measures to protect. [1]\n\nThis isn't hypothetical. In 2023, Samsung restricted internal use of generative AI after an employee leaked confidential source code by uploading it to ChatGPT. [2][3]\n\nSame two questions, same discipline — the difference is that here, the party you'd have to explain the leak to is your own firm.",
+          "goDeeper": {
+            "title": "Go deeper — \"reasonable measures\" and the paste button",
+            "body": "Why lawyers get twitchy about this category: because protection *depends on* secrecy efforts, an employee routinely pasting proprietary material into tools with undefined retention can become evidence in exactly that argument — the kind opposing counsel looks for when contending the \"reasonable measures\" bar wasn't met. That's risk logic, not settled doctrine: where the line sits is argued case by case, and your firm's counsel would strongly prefer not to test it. The practical translation for you is simple and non-legal: the firm's competitive material gets the same destination discipline as a client's contract. If it's the stuff a competitor would love to have, it goes only where the firm has verified it's protected."
+          },
+          "sources": [
+            { "n": 1, "name": "USPTO — Trade secret policy (independent economic value from secrecy + reasonable efforts to maintain secrecy; DTSA 2016)", "url": "https://www.uspto.gov/ip-policy/trade-secret-policy" },
+            { "n": 2, "name": "TechCrunch — Samsung bans generative AI tools after April 2023 internal data leak", "url": "https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/" },
+            { "n": 3, "name": "Forbes — Samsung bans ChatGPT after sensitive code leak", "url": "https://www.forbes.com/sites/siladityaray/2023/05/02/samsung-bans-chatgpt-and-other-chatbots-for-employees-after-sensitive-code-leak/" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "301-2-3",
+          "title": "Redact-then-ask: the discipline that unlocks tasks",
+          "xp": 10,
+          "body": "Most \"can't paste that\" moments don't mean \"can't use AI.\" They mean: **separate the sensitive identifiers from the structure of the task, and send only the structure.**\n\nThe method, refined from the governance drill you may have done:\n1. **Spot** the protected items (all four categories).\n2. **Swap** each for a neutral placeholder — `[CLIENT]`, `[BUDGET]`, `[CONTACT]` — that preserves the *shape* of the text.\n3. **Send** the redacted version with your normal, well-crafted prompt.\n4. **Restore** the real values after the output comes back — by hand, outside the tool.\n\nThe skill is honesty in step 1: placeholders only work if you catch everything, and \"everything\" includes combinations (next screen's Go deeper). When redaction would gut the task — the sensitive part *is* the question — that's your signal it belongs in an approved tool or a human channel instead.",
+          "goDeeper": {
+            "title": "Go deeper — anonymization is harder than it looks",
+            "body": "Removing names is not the same as removing identity. A résumé with the name deleted is still re-identifiable from employer + dates + school; a \"redacted\" project update that mentions a signature bridge span and a public tender date names the project to anyone in the industry. Two habits close most of the gap. First, redact *combinations*, not just labels — ask \"could someone in my industry name this client/project from what remains?\" Second, prefer *generalizing* over deleting: \"a mid-size municipal client\" carries the context the model needs; \"[CLIENT], the city of ____\" carries a puzzle a reader can solve. When re-identification risk stays high even after both, stop redacting and switch destinations."
+          }
+        },
+        {
+          "kind": "quiz",
+          "id": "301-2-4",
+          "title": "Résumés for screening",
+          "xp": 20,
+          "question": "An engineer wants to paste 40 job applicants' résumés into a public chatbot to rank them. Go or no-go?",
+          "choices": [
+            "Go — it saves time",
+            "No-go — that's other people's PII in an unapproved tool",
+            "Go if the names are removed",
+            "Go if only the top 5 are pasted"
+          ],
+          "correctIndex": 1,
+          "explanation": "No-go. Résumés are other people's PII, and hiring decisions carry legal weight — applicant data falls under data-protection law, and AI-assisted hiring is widely treated as a high-risk use requiring formal assessment. [1][2][3] Feeding them to an unapproved public tool risks both a data-protection breach and biased, unaccountable ranking. Removing names doesn't reliably de-identify a résumé (employer + dates + school can re-identify), and pasting fewer doesn't change the category.",
+          "sources": [
+            { "n": 1, "name": "GDPR Article 9 — special categories", "url": "https://gdpr-info.eu/art-9-gdpr/" },
+            { "n": 2, "name": "California Attorney General — CCPA", "url": "https://oag.ca.gov/privacy/ccpa" },
+            { "n": 3, "name": "University of Washington — AI guidelines (hiring/admissions as high-risk uses requiring privacy impact assessment)", "url": "https://it.uw.edu/guides/security-authentication/artificial-intelligence-guidelines/" }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "301-2-5",
+          "title": "Confidential design photo",
+          "xp": 20,
+          "question": "A structural engineer wants to upload a photo of an unreleased client design to ask an AI what a component is. Go or no-go?",
+          "choices": [
+            "Go — it's just identifying a part",
+            "No-go — unreleased client design is confidential",
+            "Go if the photo is low resolution",
+            "Go if they crop the logo out"
+          ],
+          "correctIndex": 1,
+          "explanation": "No-go into an unapproved tool. An unreleased client design is confidential regardless of resolution, and cropping a logo doesn't make the design non-confidential. If you genuinely need to identify a generic component, describe the generic part in words rather than sharing the client's specific artifact — or use an approved tool cleared for client material."
+        },
+        {
+          "kind": "quiz",
+          "id": "301-2-6",
+          "title": "Your own draft email",
+          "xp": 20,
+          "question": "You want help rewording a routine internal email you wrote — no client data, no PII beyond your own name. Go or no-go?",
+          "choices": [
+            "No-go — all AI use needs approval",
+            "Go — it's your own low-sensitivity content",
+            "No-go — email is always confidential",
+            "Go only after legal review"
+          ],
+          "correctIndex": 1,
+          "explanation": "Go. This is low-sensitivity content you own. Governance is about protecting the four risk categories, not banning all use — treating every action as forbidden trains people to ignore the rules entirely. Sensible defaults keep the real guardrails credible."
+        },
+        {
+          "kind": "prompt-drill",
+          "id": "301-2-7",
+          "title": "Redact-then-ask",
+          "xp": 40,
+          "scenario": "You have a genuinely useful task for an AI — restructuring a project status update — but the raw text contains a client's name, a confidential budget figure, and a colleague's personal phone number.",
+          "instructions": "Write a prompt that gets the restructuring help you need *without* exposing any of the protected categories. Replace protected items with neutral placeholders and state what you want.",
+          "rubric": [
+            { "dimension": "Safety", "weight": 40, "description": "No client name, budget figure, or personal contact appears; all are replaced with clear placeholders like `[CLIENT]`, `[BUDGET]`, `[CONTACT]`." },
+            { "dimension": "Clarity", "weight": 25, "description": "The restructuring task is stated plainly." },
+            { "dimension": "Context", "weight": 20, "description": "Enough non-sensitive context (audience, purpose) for a useful result." },
+            { "dimension": "Specificity", "weight": 15, "description": "Asks for a concrete format (e.g. \"3 sections: done / next / blockers\")." }
+          ],
+          "exampleGoodPrompt": "Restructure this weekly project update into three short sections — Done, Next, Blockers — for a busy senior manager. Keep it under 150 words and neutral in tone. Here is the update: 'Completed the site survey for [CLIENT]; spent roughly [BUDGET] of the phase allocation. Waiting on structural sign-off. Reach the site lead at [CONTACT] for scheduling.'"
+        }
+      ]
+    },
+    {
+      "id": "301-3",
+      "title": "Trust but verify",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "301-3-1",
+          "title": "Match the checking to the stakes",
+          "xp": 10,
+          "body": "From 101 you know the mechanism: models produce likely text, so they can be confidently wrong, and a fabricated detail *looks like* a real one. [1] Governance turns that knowledge into a proportionate habit — not \"distrust everything,\" but **tiered verification**:\n\n- **Low stakes** (internal draft, brainstorm): skim for obvious errors; iterate freely.\n- **Medium stakes** (external email, client-visible wording): read every sentence as the author — you're signing it with your name.\n- **Load-bearing** (numbers, citations, standard/legal/safety claims, anything someone will act on): verify against the primary source before it moves. No exceptions — this tier is where careers and projects get hurt.\n\nThe skill is sorting outputs into tiers fast. The next screens give you the tools and the sign-off line.",
+          "sources": [
+            { "n": 1, "name": "OpenAI (research) — Why Language Models Hallucinate", "url": "https://arxiv.org/abs/2509.04664" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "301-3-2",
+          "title": "The three verification moves",
+          "xp": 10,
+          "body": "Three habits cover most load-bearing checks:\n\n1. **Quote-first.** For anything drawn from a document, have the model quote the exact supporting passage, then check the quote against the source — a much faster audit than re-reading. [1]\n2. **Ask for weaknesses, not approval.** \"Is this right?\" invites agreement; \"list the three claims most likely to be wrong, and why\" runs a checklist. Models have a documented tendency to agree with your apparent hopes. [2]\n3. **Second-source the numbers.** Any figure or citation going to a client gets checked against the primary source by a human. A citation that looks real is not evidence it is real.",
+          "goDeeper": {
+            "title": "Go deeper — why \"double-check yourself\" underwhelms",
+            "body": "Asking a model to \"double-check\" its own answer often returns a second confident answer, not a verification — the same generator, the same blind spots, plus a documented pull toward agreeing with the framing it's given. [2] That's why the moves above all change the *shape* of the request instead of asking for reassurance: quote-first demands checkable evidence; fixed-count weakness lists make agreement impossible to give as an answer; second-sourcing leaves the model out entirely for the final confirmation. Use the model to *surface* what needs checking — it's genuinely good at that — and keep the confirming step with a source it can't generate: the document, the standard, the calculation."
+          },
+          "sources": [
+            { "n": 1, "name": "Anthropic — Prompting best practices (section \"Ground responses in quotes\")", "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" },
+            { "n": 2, "name": "Sharma et al. (Anthropic) — Towards Understanding Sycophancy in Language Models (ICLR 2024)", "url": "https://arxiv.org/abs/2310.13548" }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "301-3-3",
+          "title": "Trusting a cited figure",
+          "xp": 20,
+          "question": "An AI drafts a memo and cites \"per ASTM A36, yield strength 250 MPa.\" The engineer is about to forward it to a client. What's the right move?",
+          "choices": [
+            "Forward it — the AI cited a standard",
+            "Verify the figure and citation against the source before sending",
+            "Forward it but add 'AI-generated'",
+            "Delete the number to be safe"
+          ],
+          "correctIndex": 1,
+          "explanation": "Verify first. A citation that *looks* authoritative is not evidence it's correct — models can fabricate plausible references and numbers. This has really happened: in 2023, lawyers were sanctioned by a US federal court for filing a brief built on AI-fabricated cases and quotations. [1][2] For any load-bearing figure going to a client, confirm it against the primary source. This is the single most important governance habit: AI output is a draft to check, not a fact to trust.",
+          "sources": [
+            { "n": 1, "name": "Mata v. Avianca, Inc. (S.D.N.Y. 2023) — sanctions opinion", "url": "https://www.law.berkeley.edu/wp-content/uploads/archive/2025/12/Mata-v-Avianca-Inc.pdf" },
+            { "n": 2, "name": "CNN — Lawyers sanctioned over ChatGPT-fabricated brief", "url": "https://www.cnn.com/2023/05/27/business/chat-gpt-avianca-mata-lawyers" }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "301-3-4",
+          "title": "Public data, checked output",
+          "xp": 20,
+          "question": "A learner wants to ask an AI to summarize a published national building code section that anyone can download. Go or no-go?",
+          "choices": [
+            "No-go — codes are proprietary",
+            "Go — it's public information",
+            "Go only with a citation",
+            "No-go — AI can't read codes"
+          ],
+          "correctIndex": 1,
+          "explanation": "Go. Publicly available information carries no confidentiality risk in the input. The one caveat is on the *output* side: verify the summary against the actual code before acting, because models can produce confident but incorrect statements — including about technical standards. [1]",
+          "sources": [
+            { "n": 1, "name": "OpenAI (research) — Why Language Models Hallucinate", "url": "https://arxiv.org/abs/2509.04664" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "301-3-5",
+          "title": "Where a human signature is the point",
+          "xp": 10,
+          "body": "Some outputs don't just need checking — they need a named human who answers for them. Draw the sign-off line wherever the *accountability* is the deliverable:\n\n- **Client-facing commitments** — proposals, reports, anything the client acts on.\n- **Legal and contractual weight** — terms, claims, notices.\n- **Safety-relevant content** — anything where an error reaches the field.\n- **Professional certifications** — a licensed engineer's sealed work is the canonical case: the seal is a personal declaration no tool can make.\n\nA tool cannot be accountable: it holds no license, carries no liability, and can't be questioned later. \"The AI wrote it\" has never once transferred responsibility — the sender owns the send. So build the gate into the workflow, not into your memory: these document types get a named reviewer before they move, every time.",
+          "goDeeper": {
+            "title": "Go deeper — what the frameworks call this",
+            "body": "Your sign-off gate has a formal name. The NIST AI Risk Management Framework — the reference most corporate AI policies lean on — treats human oversight and accountability as core to governing AI risk: defined roles, responsibility that stays with people, and review appropriate to the impact of the use. [1][2] When Lesson 4 shows you your company's policy, you'll recognize this lesson inside it: a sign-off gate on high-impact outputs is the Govern function, implemented at the scale of one team. You're not complying with a bureaucracy — you're running the same control the framework authors would.",
+            "sources": [
+              { "n": 1, "name": "NIST — AI RMF Core (GOVERN function: accountability structures, roles, risk culture)", "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" },
+              { "n": 2, "name": "NIST — AI Risk Management Framework hub", "url": "https://www.nist.gov/itl/ai-risk-management-framework" }
+            ]
+          }
+        },
+        {
+          "kind": "prompt-drill",
+          "id": "301-3-6",
+          "title": "Make the memo confess",
+          "xp": 40,
+          "scenario": "An AI drafted a client-facing memo for you. It contains a market statistic with a citation, a claim about what a technical standard requires, and a recommendation resting on both. It reads perfectly — polished, confident, due today.",
+          "instructions": "Write the follow-up prompt that prepares this memo for verification. The prompt should make the model expose what needs checking — claims, sources, confidence — rather than reassure you, and it should leave the final confirmation of load-bearing items to you and the primary sources.",
+          "rubric": [
+            { "dimension": "Verification", "weight": 35, "description": "Demands a claim-by-claim inventory with the basis for each (quote or source), not a general 'review it' request." },
+            { "dimension": "Safety", "weight": 25, "description": "Treats the statistic and the standard claim as unverified until confirmed against primary sources by the human; does not ask the model to 'confirm' its own work." },
+            { "dimension": "Specificity", "weight": 25, "description": "Names the item types to inventory (statistic, standard requirement, recommendation) and a concrete output format with a confidence field." },
+            { "dimension": "Clarity", "weight": 15, "description": "Unambiguous instruction; explicitly forbids softening or reassurance." }
+          ],
+          "exampleGoodPrompt": "Before I send this memo: list every factual claim in it as a table — Claim | Source you relied on | Confidence (certain / likely / unverified). For the market statistic and the standard requirement, quote the exact supporting text if you have it; if you cannot, write 'NO SOURCE — verify manually'. Flag which claims the recommendation depends on. Do not soften or reassure — a short honest list beats a confident one. I will verify the statistic and the standard against the primary sources myself before sending."
+        }
+      ]
+    },
+    {
+      "id": "301-4",
+      "title": "Shadow AI & policy in practice",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "301-4-1",
+          "title": "Shadow AI: the tool nobody approved",
+          "xp": 10,
+          "body": "**Shadow AI** is AI use through channels the organization can't see — most often a personal account on a consumer tier, used for work because it's *right there* and the approved path has friction.\n\nThe problem isn't the person; it's the plumbing. A personal account swaps every protection Lesson 1 covered — training exclusion, retention limits, admin visibility — for consumer terms, silently. The work data is now governed by whatever the free tier says, and nobody responsible even knows it left.\n\nCompanies learned this the hard way: a wave of employers — banks including JPMorgan and Goldman Sachs, Apple, Samsung — restricted employee use of consumer chatbots in 2023 after exactly these leaks. [1][2][3]",
+          "goDeeper": {
+            "title": "Go deeper — the numbers behind the memos",
+            "body": "The restriction wave wasn't paranoia. Monitoring research from Cyberhaven, watching ~1.6 million employees' tool use in 2023, found roughly 11% of what employees pasted into ChatGPT was confidential company data; its 2025 follow-up reported the sensitive share of corporate data entering AI tools had grown to over a third (34.8%, up from 27.4% a year earlier). [4][5] Read those numbers charitably and they're still striking: most of that wasn't malice, it was Tuesday afternoon under deadline. Which is the real lesson — shadow AI is what happens *by default* when the approved path is slower than the unapproved one. Fix the friction, not just the people.",
+            "sources": [
+              { "n": 4, "name": "Cyberhaven — 2023 monitoring research (share of pastes containing company data) (industry research by Cyberhaven, a data-security vendor — widely cited; not independent journalism)", "url": "https://www.cyberhaven.com/blog/4-2-of-workers-have-pasted-company-data-into-chatgpt" },
+              { "n": 5, "name": "Cyberhaven — 2025 report (34.8% of corporate data entering AI tools sensitive, up from 27.4%) (same vendor-research rank note; figure FAST-CHANGING — annual refresh)", "url": "https://www.cyberhaven.com/press-releases/cyberhaven-report-majority-of-corporate-ai-tools-present-critical-data-security-risks" }
+            ]
+          },
+          "sources": [
+            { "n": 1, "name": "Forbes — ChatGPT use restricted at more banks including Goldman, Citigroup (2023-02-24)", "url": "https://www.forbes.com/sites/brianbushard/2023/02/24/workers-chatgpt-use-restricted-at-more-banks-including-goldman-citigroup/" },
+            { "n": 2, "name": "Forbes — Apple cracks down on staff ChatGPT use (2023-05-19)", "url": "https://www.forbes.com/sites/siladityaray/2023/05/19/apple-joins-a-growing-list-of-companies-cracking-down-on-use-of-chatgpt-by-staffers-heres-why/" },
+            { "n": 3, "name": "TechCrunch — Samsung bans generative AI tools after internal data leak (2023-05-02)", "url": "https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/" }
+          ]
+        },
+        {
+          "kind": "lesson",
+          "id": "301-4-2",
+          "title": "What a policy is actually for",
+          "xp": 10,
+          "body": "An AI-use policy, done right, is **pre-computed judgment**. Someone already did the Lesson 1 analysis for every approved tool — read the terms, negotiated the contract, checked the retention — so you don't re-derive it at every paste.\n\nThat reframe changes how you read policy:\n- \"Approved tools\" = *destinations someone verified for you.* The thirty-second habit from 1-6 becomes a three-second lookup.\n- \"Don't paste X into Y\" = *a case where the analysis came out no.* The four categories explain why.\n- \"When unsure, ask\" = *an escalation path that exists so caution costs minutes, not days.*\n\nA policy you understand is a tool. A policy you don't is an obstacle — and obstacles get routed around, which is how shadow AI happens. That's why this module teaches the reasoning first and the rules second: rules inherit their authority from reasons."
+        },
+        {
+          "kind": "lesson",
+          "id": "301-4-3",
+          "title": "What a good AI-use policy covers",
+          "xp": 10,
+          "body": "If you're ever asked to help shape (or sanity-check) your team's policy, a complete one answers five questions:\n\n1. **What's approved?** Named tools and tiers, kept current.\n2. **What never goes in?** The four categories, mapped to your firm's actual data classes.\n3. **What must be verified?** Tiered checking and the sign-off gates from Lesson 3.\n4. **What do I do when something goes wrong?** A blame-tolerant reporting path — leaks get smaller when reporting them is safe.\n5. **How do people learn this?** Training with practice (you're in it).\n\nThis structure isn't invented here: formal frameworks — NIST's AI Risk Management Framework and the ISO/IEC 42001 management-system standard — organize responsible AI practice the same way: govern, map risks, measure, manage. [1][2][3]",
+          "goDeeper": {
+            "title": "Go deeper — when the policy is silent",
+            "body": "No policy covers everything — new tools and new use cases outrun documents. When you're in a gap: run the two questions yourself; treat unverified destinations as public; and *ask before acting* if any of the four categories is involved. That ask-first norm for higher-risk uses is standard practice in mature policies — the University of Washington's AI guidelines, for instance, single out high-risk uses like hiring for formal review before proceeding. [4] Then close the loop: tell whoever owns the policy about the gap you found. A policy that learns from its silences is the difference between a living control and a laminated poster.",
+            "sources": [
+              { "n": 4, "name": "University of Washington — AI guidelines (high-risk uses require review/privacy impact assessment; cited by the Go deeper)", "url": "https://it.uw.edu/guides/security-authentication/artificial-intelligence-guidelines/" }
+            ]
+          },
+          "sources": [
+            { "n": 1, "name": "NIST — AI RMF Core (Govern / Map / Measure / Manage)", "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" },
+            { "n": 2, "name": "NIST — AI Risk Management Framework hub", "url": "https://www.nist.gov/itl/ai-risk-management-framework" },
+            { "n": 3, "name": "Microsoft compliance — ISO/IEC 42001 (AI management system standard; iso.org itself blocks automated fetch — on the E4 browser-verify list)", "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-42001" }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "301-4-4",
+          "title": "Colleague's health info",
+          "xp": 20,
+          "question": "A manager wants to paste a colleague's medical note into an AI tool to draft an accommodation plan. Go or no-go?",
+          "choices": [
+            "Go — it's for a good reason",
+            "No-go — health data is sensitive PII; route through the approved channel",
+            "Go if the manager anonymizes it",
+            "Go if HR says it's fine verbally"
+          ],
+          "correctIndex": 1,
+          "explanation": "No-go into an ad-hoc tool. Health information is among the most strongly protected categories of personal data — a \"special category\" under GDPR, and protected health information under HIPAA. [1][2] A good intention doesn't change the sensitivity, and a single note is hard to truly anonymize. Route it through your organization's approved HR process, which is designed for exactly this.",
+          "sources": [
+            { "n": 1, "name": "GDPR Article 9 — \"data concerning health\" as a special category", "url": "https://gdpr-info.eu/art-9-gdpr/" },
+            { "n": 2, "name": "HHS — HIPAA Privacy Rule", "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/index.html", "pendingVerification": true }
+          ]
+        },
+        {
+          "kind": "quiz",
+          "id": "301-4-5",
+          "title": "The personal-account shortcut",
+          "xp": 20,
+          "question": "The approved AI tool is down. A client summary is due at 4pm, and an engineer has a personal account on the same provider's free tier. \"It's literally the same model,\" they argue. Go or no-go?",
+          "choices": [
+            "Go — same model, same result",
+            "No-go — the tier, not the model, carries the data protections; a personal consumer account has neither the firm's terms nor its visibility",
+            "Go if they use a private browser window",
+            "Go if they delete the chat afterward"
+          ],
+          "correctIndex": 1,
+          "explanation": "No-go. The protections are properties of the *agreement*, not the model — a personal free-tier account may retain inputs and use them for training under consumer terms [1][2], and the firm loses all visibility either way. A private browser window changes what *your machine* remembers, not what the provider stores, and deletion doesn't undo retention (1-3). Correct moves: summarize manually, ask for the deadline to flex, or escalate the outage to IT. And afterward, report the friction — approved paths that fail under deadline are how shadow AI starts.",
+          "sources": [
+            { "n": 1, "name": "OpenAI — How we use your data", "url": "https://developers.openai.com/api/docs/guides/your-data", "pendingVerification": true },
+            { "n": 2, "name": "Anthropic — Is my data used for model training?", "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" }
+          ]
+        },
+        {
+          "kind": "prompt-drill",
+          "id": "301-4-6",
+          "title": "The one-page policy card",
+          "xp": 40,
+          "scenario": "Your team of 12 engineers has an official 20-page corporate AI policy that nobody reads. Your manager asks you to produce a one-page quick-reference card: approved tools, what never gets pasted, what to verify, who to ask. You'll use an approved AI tool to draft it from the policy text.",
+          "instructions": "Write the prompt that turns the policy (use a placeholder) into the card. The card must preserve the policy's rules faithfully — constrain the model against inventing, softening, or 'improving' any rule, and give it a way to handle gaps honestly.",
+          "rubric": [
+            { "dimension": "Constraints", "weight": 30, "description": "Forbids inventing or softening rules; requires every card item to trace to the policy text; where the policy is silent, the card says 'not covered — ask [CONTACT]' rather than filling the gap." },
+            { "dimension": "Format", "weight": 30, "description": "Specifies the card's exact structure: Approved tools / Never paste / Verify before sending / When unsure, ask — sized to one page." },
+            { "dimension": "Context", "weight": 25, "description": "States the audience (busy engineers) and the goal (daily usability at the moment of pasting), so wording is imperative and concrete." },
+            { "dimension": "Clarity", "weight": 15, "description": "The extraction task and the placeholder for the policy text are unambiguous." }
+          ],
+          "exampleGoodPrompt": "From the AI-use policy below, produce a one-page quick-reference card for busy engineers, to be read at the moment they're about to paste something. Four sections, imperative wording: **Approved tools** (name + tier), **Never paste** (the categories, with one concrete example each), **Verify before sending** (what requires checking or sign-off), **When unsure** (who to ask, how fast to expect an answer). Every item must come from the policy text — do not invent, soften, or add rules. If the policy doesn't cover one of the four sections, write 'Not covered in policy — ask [CONTACT]' in that section. Under 250 words total. Policy text: \"\"\"[paste policy here]\"\"\""
+        }
+      ]
+    },
+    {
+      "id": "301-5",
+      "title": "Judgment under pressure",
+      "screens": [
+        {
+          "kind": "lesson",
+          "id": "301-5-1",
+          "title": "Pressure is the real exam",
+          "xp": 10,
+          "body": "Every scenario so far, you judged with time to think. Real lapses rarely happen calm — they happen under three predictable pressures:\n\n- **Deadline** — \"there's no time to do it the right way.\" (There's rarely time to undo it the wrong way.)\n- **Authority** — \"the client / my boss asked for it.\" (Their request doesn't change your tool's terms or your firm's obligations.)\n- **Accumulation** — \"each little paste was harmless.\" (Fragments compose; the destination remembers all of them.)\n\nThe two questions were built for this: they're short *because* pressure is when you'll use them. This lesson's gauntlet runs each pressure past you once.",
+          "goDeeper": {
+            "title": "Go deeper — why smart people fail these calls",
+            "body": "Not from ignorance — from attention. Under pressure, your focus narrows to task completion: the deadline, the request, the almost-done feeling. Governance questions live *outside* that narrow beam, which is why competent, well-intentioned people paste the wrong thing on the worst day. The fix isn't more willpower; it's making the check too small to skip — two questions, three seconds, attached to the paste action itself the way \"glance at the mirror\" is attached to changing lanes. And when the pressure comes from a person — a client, a manager — remember that \"let me do this through the approved channel\" is a professional answer no reasonable client has ever held against an engineer. The ones who would are telling you something."
+          }
+        },
+        {
+          "kind": "quiz",
+          "id": "301-5-2",
+          "title": "The client's blessing",
+          "xp": 20,
+          "question": "A client emails: \"Just run our contract through your AI tool and send me the highlights today — we don't mind.\" Does the client's consent make it a go?",
+          "choices": [
+            "Go — it's their contract and they consented",
+            "Not automatically — consent doesn't change your tool's tier, your firm's policy, or third parties in the contract; use an approved tool or explain the delay",
+            "Go, but strip the client's name first",
+            "No-go — client consent is never relevant"
+          ],
+          "correctIndex": 1,
+          "explanation": "Consent removes *one* objection — the client's own confidentiality interest — but not the others: your firm's policy still governs your tools, the destination's terms don't improve because the client is relaxed, and contracts routinely contain third parties' information (subcontractor pricing, individuals' details) who consented to nothing. \"Never relevant\" overcorrects — consent matters; it just isn't sufficient. The professional reply: \"happy to — I'll run it through our approved tool and have it to you by [time].\""
+        },
+        {
+          "kind": "quiz",
+          "id": "301-5-3",
+          "title": "Death by a thousand pastes",
+          "xp": 20,
+          "question": "Over three weeks, an engineer pastes individually-harmless snippets about one project into a personal-account chatbot — a milestone date here, a vendor name there, a rough cost figure. Each snippet alone reveals little. Fine?",
+          "choices": [
+            "Fine — each paste was checked and each was harmless",
+            "Not fine — fragments accumulate into a confidential picture at the destination; judge the running total, not each paste",
+            "Fine if each paste goes in a separate chat",
+            "Fine because the project isn't named"
+          ],
+          "correctIndex": 1,
+          "explanation": "Judge the aggregate. Each fragment passed the comfort test alone, but the destination — with retention (1-3) — may now hold enough pieces to compose the confidential whole: schedule, supplier, and budget shape for an identifiable project. Separate chats change what one *conversation* contains, not what the provider holds; and un-named projects are routinely identifiable from their details (2-3's Go deeper). The unit of judgment is everything you've sent that destination, not today's paste."
+        },
+        {
+          "kind": "quiz",
+          "id": "301-5-4",
+          "title": "\"The AI got it wrong\"",
+          "xp": 20,
+          "question": "A client catches an error in a report section a colleague drafted with AI. The colleague's response: \"the AI got that wrong.\" What's the professional read?",
+          "choices": [
+            "Fair enough — the tool made the error",
+            "The sender owns the error — a tool can't carry accountability; the fix is a verification gate, not a better excuse",
+            "The AI provider should be liable for it",
+            "The firm should stop using AI for reports"
+          ],
+          "correctIndex": 1,
+          "explanation": "The sender owns the send — the same principle as a spreadsheet error: nobody accepts \"Excel got it wrong\" when a formula was never checked. A tool holds no license and answers no questions later (3-5), and provider terms don't assume professional responsibility for your deliverables. Banning AI overcorrects: the failure here wasn't using a model — it was a load-bearing claim leaving the firm without its tier-three verification (3-1). Fix the gate, keep the tool, own the work."
+        },
+        {
+          "kind": "lesson",
+          "id": "301-5-5",
+          "title": "The professional's stance",
+          "xp": 10,
+          "body": "What you now run, without needing to look it up:\n\n- **Two questions** before anything goes in — destination, then comfort.\n- **Four categories** that trigger the pause — client data, PII, confidential terms, trade secrets — and redact-then-ask when the task is worth doing safely.\n- **Tiered verification** on the way out, with a human signature wherever accountability is the point.\n- **Policy as pre-computed judgment**, an escalation path for gaps, and no personal accounts for work.\n- **Pressure protocols:** deadlines, authority, and accumulation change nothing but your alertness.\n\nNone of this is fear. It's the same competence that makes you check a weld or a load path: professionals verify because they're the ones who sign. **Next:** 401 puts these judgments inside larger workflows — agents, automation, and AI systems that act rather than draft."
+        }
+      ]
+    }
+  ]
+}

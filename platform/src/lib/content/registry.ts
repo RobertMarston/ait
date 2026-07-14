@@ -3,8 +3,9 @@ import { loadPack, type ContentPack } from "@/lib/content/schema";
 import sample101Json from "@/content/sample-101.json";
 import core101Json from "@/content/core-101.json";
 import core201Json from "@/content/core-201.json";
-import governanceMiniJson from "@/content/governance-mini.json";
+import core301Json from "@/content/core-301.json";
 import electiveAecJson from "@/content/elective-aec.json";
+import addonCopilotJson from "@/content/addon-copilot.json";
 
 /**
  * Content-pack registry.
@@ -25,8 +26,9 @@ const rawPacks = {
   "sample-101": sample101Json,
   "core-101": core101Json,
   "core-201": core201Json,
-  "governance-mini": governanceMiniJson,
+  "core-301": core301Json,
   "elec-aec": electiveAecJson,
+  "addon-copilot": addonCopilotJson,
 } as const;
 
 /** Stable pack id union for callers that want type-safe lookups. */

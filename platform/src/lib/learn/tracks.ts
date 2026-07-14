@@ -8,14 +8,14 @@ import type { PackId } from "@/lib/content/registry";
 export const LEARNING_PATH: PackId[] = [
   "core-101",
   "core-201",
-  "governance-mini",
+  "core-301",
 ];
 
 /** Track label (mono annotation voice) per pack. */
 export const TRACK_NAME: Record<string, string> = {
   "core-101": "Foundations",
   "core-201": "Prompting",
-  "governance-mini": "Governance",
+  "core-301": "Governance",
 };
 
 /** Rough time-to-complete estimate for goal-gradient framing. */
