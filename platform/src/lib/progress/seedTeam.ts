@@ -46,6 +46,21 @@ export interface TeammateSeed {
   packXp: Record<string, number>;
   /** Best Prompt Quality Score to date (drill high-water mark), 0–100. */
   bestPqs: number;
+  /**
+   * Average FIRST-attempt drill score, 0–100 — always ≤ bestPqs. Pairs with
+   * bestPqs to seed the "Improvement" KPI (avg PQS gain, first try → best),
+   * mirroring the live `DrillRecord.firstScore` field.
+   */
+  firstPqs: number;
+  /** Finished every screen of the governance pack? */
+  govComplete: boolean;
+  /**
+   * Go/no-go record within the governance pack: how many of its quizzes this
+   * member has attempted, and how many were correct on the first try. `null` =
+   * hasn't touched the governance quizzes yet (unknown — excluded from the
+   * accuracy average, never counted as zero).
+   */
+  govQuiz: { firstTryCorrect: number; attempted: number } | null;
   /** Presence tally (non-punitive — days shown up, never a shamed zero). */
   presentDays: number;
   /** Whole days since last active. 0 = today, 1 = yesterday. */
@@ -69,6 +84,9 @@ export const TEAMMATES: readonly TeammateSeed[] = [
     track: "Prompting",
     packXp: { "core-101": 420, "core-201": 300 },
     bestPqs: 81,
+    firstPqs: 66,
+    govComplete: false,
+    govQuiz: null,
     presentDays: 6,
     lastActiveDaysAgo: 0,
     screensComplete: 44,
@@ -80,6 +98,9 @@ export const TEAMMATES: readonly TeammateSeed[] = [
     track: "Foundations",
     packXp: { "core-101": 450, "core-201": 60 },
     bestPqs: 69,
+    firstPqs: 61,
+    govComplete: false,
+    govQuiz: null,
     presentDays: 7,
     lastActiveDaysAgo: 2,
     screensComplete: 33,
@@ -91,6 +112,9 @@ export const TEAMMATES: readonly TeammateSeed[] = [
     track: "Prompting",
     packXp: { "core-101": 300, "core-201": 180 },
     bestPqs: 76,
+    firstPqs: 62,
+    govComplete: false,
+    govQuiz: null,
     presentDays: 4,
     lastActiveDaysAgo: 0,
     screensComplete: 30,
@@ -100,8 +124,13 @@ export const TEAMMATES: readonly TeammateSeed[] = [
     id: "tm-nwosu",
     name: "S. Nwosu",
     track: "Governance",
-    packXp: { "core-101": 200, "core-201": 90, "governance-mini": 120 },
+    // Nwosu has finished the whole governance pack (its full 220 base XP) —
+    // the cohort's first go/no-go-ready member.
+    packXp: { "core-101": 150, "core-201": 40, "governance-mini": 220 },
     bestPqs: 71,
+    firstPqs: 60,
+    govComplete: true,
+    govQuiz: { firstTryCorrect: 7, attempted: 8 },
     presentDays: 5,
     lastActiveDaysAgo: 1,
     screensComplete: 24,
@@ -113,6 +142,9 @@ export const TEAMMATES: readonly TeammateSeed[] = [
     track: "Foundations",
     packXp: { "core-101": 130, "core-201": 40 },
     bestPqs: 58,
+    firstPqs: 52,
+    govComplete: false,
+    govQuiz: null,
     presentDays: 1,
     lastActiveDaysAgo: 9,
     screensComplete: 11,
@@ -124,6 +156,10 @@ export const TEAMMATES: readonly TeammateSeed[] = [
     track: "Governance",
     packXp: { "core-101": 250, "core-201": 100, "governance-mini": 60 },
     bestPqs: 74,
+    firstPqs: 63,
+    govComplete: false,
+    // Partway through governance: 4 of its quizzes attempted so far.
+    govQuiz: { firstTryCorrect: 3, attempted: 4 },
     presentDays: 3,
     lastActiveDaysAgo: 0,
     screensComplete: 26,
@@ -156,9 +192,27 @@ export interface PathPackInfo {
   id: string;
   title: string;
   track: string;
+  /** Manifest level, stringified (e.g. "101", "301") — used to resolve roles. */
+  level: string;
   xpTotal: number;
   /** All screen ids in the pack — used to derive the live learner's per-pack XP. */
   screenIds: string[];
+  /** Quiz screen ids only — used for go/no-go first-try accuracy. */
+  quizIds: string[];
+}
+
+/** The manifest level that marks the governance pack on the path. */
+export const GOVERNANCE_LEVEL = "301";
+
+/**
+ * Resolve the governance pack dynamically by level rather than by id: today it
+ * is `governance-mini` (level 301); when the full core-301 replaces it on the
+ * path, this keeps resolving with no change here.
+ */
+export function resolveGovernancePack(
+  packs: PathPackInfo[],
+): PathPackInfo | null {
+  return packs.find((p) => p.level === GOVERNANCE_LEVEL) ?? null;
 }
 
 /** A fully-derived roster row (teammate or the live "You"), ready to render. */
@@ -173,6 +227,16 @@ export interface RosterRow {
   /** % across all path packs combined (0–100). */
   overallPct: number;
   bestPqs: number | null;
+  /**
+   * Average PQS gain, first drill attempt → best (learning, not activity).
+   * `null` = unknown (no scored drills, or first-attempt data not recorded) —
+   * excluded from the team average, never faked.
+   */
+  pqsGain: number | null;
+  /** Completed the governance pack? */
+  govComplete: boolean;
+  /** Governance go/no-go quizzes: correct-on-first-try / attempted. */
+  govQuiz: { firstTryCorrect: number; attempted: number } | null;
   presentDays: number;
   lastActiveDaysAgo: number;
   screensComplete: number;
@@ -234,6 +298,35 @@ function youRow(
     0,
   );
 
+  // Improvement: average (best − first) across drills whose first-attempt score
+  // was recorded. Records persisted before `firstScore` existed are unknown and
+  // simply excluded — never faked.
+  const gains = Object.values(state.drills)
+    .filter((d) => d.attempts > 0 && typeof d.firstScore === "number")
+    .map((d) => d.bestScore - (d.firstScore as number));
+  const pqsGain = gains.length
+    ? gains.reduce((a, b) => a + b, 0) / gains.length
+    : null;
+
+  // Governance readiness: pack completion + go/no-go first-try record, resolved
+  // dynamically (by level 301), from live per-quiz first-try data when present.
+  const gov = resolveGovernancePack(packs);
+  const govComplete =
+    gov != null &&
+    gov.screenIds.length > 0 &&
+    gov.screenIds.every((id) => state.screens[id]?.completed);
+  let govQuiz: RosterRow["govQuiz"] = null;
+  if (gov) {
+    const firstTry = state.quizFirstTry ?? {};
+    const attemptedIds = gov.quizIds.filter((id) => id in firstTry);
+    if (attemptedIds.length > 0) {
+      govQuiz = {
+        firstTryCorrect: attemptedIds.filter((id) => firstTry[id]).length,
+        attempted: attemptedIds.length,
+      };
+    }
+  }
+
   const denom = pathXpTotal(packs) || 1;
   return {
     id: "you",
@@ -245,6 +338,9 @@ function youRow(
     totalXp: state.earnedXp,
     overallPct: Math.min(100, (state.earnedXp / denom) * 100),
     bestPqs: bestPqs > 0 ? bestPqs : null,
+    pqsGain,
+    govComplete,
+    govQuiz,
     presentDays: state.streak.activeDays,
     lastActiveDaysAgo: 0, // present today (ProgressProvider marks presence on mount)
     screensComplete,
@@ -272,6 +368,9 @@ export function buildRoster(
         track: m.track,
         packXp: m.packXp,
         bestPqs: m.bestPqs,
+        pqsGain: m.bestPqs - m.firstPqs,
+        govComplete: m.govComplete,
+        govQuiz: m.govQuiz,
         presentDays: m.presentDays,
         lastActiveDaysAgo: m.lastActiveDaysAgo,
         screensComplete: m.screensComplete,
@@ -293,19 +392,26 @@ export interface CohortKpis {
   screensDone: number;
   screensThisWeek: number;
   avgPqs: number;
-  /** Week-over-week PQS trend (seeded — no historical window in the demo store). */
-  pqsDelta: number;
-  /** Median minutes-per-learner per week (seeded demo figure). */
-  medianMinutes: number;
+  /**
+   * Improvement: team-average PQS gain from FIRST drill attempt to best —
+   * learning, not activity. Averaged over members with known first/best pairs;
+   * `null` only if nobody has one (unknowns are excluded, never zeroed).
+   */
+  improvementDelta: number | null;
+  /** Members who have completed the governance pack. */
+  govCompleteCount: number;
+  /** % of the team that completed the governance pack (0–100). */
+  govCompletePct: number;
+  /**
+   * Team accuracy on the governance pack's go/no-go quizzes: pooled
+   * correct-on-first-try over attempted, across members with any attempts.
+   * `null` = no one has attempted them yet.
+   */
+  govAccuracyPct: number | null;
 }
 
 /** Active-within-N-days window for the "present" KPI. */
 export const ACTIVE_WINDOW_DAYS = 7;
-
-/** Seeded week-over-week average-PQS trend (D1 era computes this from history). */
-export const SEED_PQS_DELTA = 6;
-/** Seeded median engaged-minutes per learner per week. */
-export const SEED_MEDIAN_MINUTES = 9;
 
 export function cohortKpis(rows: RosterRow[]): CohortKpis {
   const memberCount = rows.length;
@@ -320,6 +426,25 @@ export function cohortKpis(rows: RosterRow[]): CohortKpis {
         scored.reduce((a, r) => a + (r.bestPqs as number), 0) / scored.length,
       )
     : 0;
+
+  // Improvement — average over members whose first→best gain is known.
+  const gains = rows
+    .map((r) => r.pqsGain)
+    .filter((g): g is number => g != null);
+  const improvementDelta = gains.length
+    ? Math.round(gains.reduce((a, b) => a + b, 0) / gains.length)
+    : null;
+
+  // Governance readiness — completion share + pooled go/no-go first-try accuracy.
+  const govCompleteCount = rows.filter((r) => r.govComplete).length;
+  const attempted = rows.reduce((a, r) => a + (r.govQuiz?.attempted ?? 0), 0);
+  const correct = rows.reduce(
+    (a, r) => a + (r.govQuiz?.firstTryCorrect ?? 0),
+    0,
+  );
+  const govAccuracyPct =
+    attempted > 0 ? Math.round((correct / attempted) * 100) : null;
+
   return {
     memberCount,
     activeCount,
@@ -327,8 +452,12 @@ export function cohortKpis(rows: RosterRow[]): CohortKpis {
     screensDone,
     screensThisWeek,
     avgPqs,
-    pqsDelta: SEED_PQS_DELTA,
-    medianMinutes: SEED_MEDIAN_MINUTES,
+    improvementDelta,
+    govCompleteCount,
+    govCompletePct: memberCount
+      ? Math.round((govCompleteCount / memberCount) * 100)
+      : 0,
+    govAccuracyPct,
   };
 }
 

@@ -28,8 +28,14 @@ export default async function ManagePage() {
       id: pack.manifest.id,
       title: pack.manifest.title,
       track: trackName(pack.manifest.id),
+      // Stringified so role resolution (e.g. governance = level 301) survives
+      // the manifest's mixed number/string level values.
+      level: String(pack.manifest.level),
       xpTotal: pack.manifest.xpTotal,
       screenIds: packScreenIds(pack),
+      quizIds: pack.lessons.flatMap((l) =>
+        l.screens.filter((s) => s.kind === "quiz").map((s) => s.id),
+      ),
     } satisfies PathPackInfo;
   });
 

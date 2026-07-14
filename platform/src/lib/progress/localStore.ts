@@ -182,13 +182,15 @@ class LocalProgressStore implements ProgressStore {
         xp: XP.QUIZ_FIRST_TRY_BONUS,
       });
     }
-    return this.completeSimple(input, bonuses);
+    return this.completeSimple(input, bonuses, input.firstTry);
   }
 
   /** Shared path for lesson/token/quiz completion (base XP + optional bonuses). */
   private completeSimple(
     input: ScreenCompletionContext,
     preBonuses: Bonus[],
+    /** For quizzes: whether the first check was correct, recorded once. */
+    quizFirstTry?: boolean,
   ): AwardResult {
     const already = this.state.screens[input.screenId]?.completed ?? false;
     if (already) {
@@ -207,6 +209,14 @@ class LocalProgressStore implements ProgressStore {
     const bonuses = [...preBonuses];
 
     next.screens[input.screenId] = { completed: true, xp: input.baseXp };
+    if (quizFirstTry !== undefined) {
+      // Recorded once at completion (the early-return above guarantees this
+      // runs at most once per quiz). Older persisted states may lack the map.
+      next.quizFirstTry = {
+        ...(next.quizFirstTry ?? {}),
+        [input.screenId]: quizFirstTry,
+      };
+    }
     this.bank(next, input.baseXp);
     for (const b of preBonuses) this.bank(next, b.xp);
 
@@ -234,6 +244,11 @@ class LocalProgressStore implements ProgressStore {
 
     const prevScore = rec.attempts > 0 ? rec.lastScore : null;
     const prevDimensions = rec.attempts > 0 ? rec.lastDimensions : null;
+
+    // First scored attempt: record the starting score once, so best - first
+    // measures learning on this drill. Never backfilled for records persisted
+    // before this field existed (missing = unknown, not faked).
+    if (rec.attempts === 0) rec.firstScore = input.score;
 
     rec.attempts += 1;
     rec.lastScore = input.score;

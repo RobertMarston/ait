@@ -198,8 +198,9 @@ export function TeamProgress({
           </Card>
         </section>
 
-        {/* Band 2 — cohort KPI row. Engagement over completion-policing:
-            presence and prompt-quality trend lead. */}
+        {/* Band 2 — cohort KPI row. Engagement + learning over completion-
+            policing: presence and skill growth lead; the improvement delta
+            (first drill try → best) measures learning, not activity. */}
         <section
           className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
           aria-label="Cohort metrics"
@@ -215,25 +216,30 @@ export function TeamProgress({
             detail={`this week ${kpis.screensThisWeek}`}
           />
           <Kpi
-            label="Avg prompt quality"
-            value={kpis.avgPqs}
+            label="Improvement"
+            value={
+              kpis.improvementDelta != null ? (
+                <span className="text-success">
+                  <span aria-hidden>▲</span> +{kpis.improvementDelta}
+                </span>
+              ) : (
+                "—"
+              )
+            }
             detail={
-              <>
-                <span className="font-medium text-success">
-                  <span aria-hidden>▲</span> +{kpis.pqsDelta}
-                </span>{" "}
-                vs last week
-              </>
+              kpis.improvementDelta != null
+                ? `avg PQS gain, first try → best · team avg ${kpis.avgPqs}`
+                : "no scored drills yet"
             }
           />
           <Kpi
-            label="Median time"
-            value={
-              <>
-                {kpis.medianMinutes} <span className="text-md">min</span>
-              </>
+            label="Governance readiness"
+            value={`${kpis.govCompleteCount} / ${kpis.memberCount}`}
+            detail={
+              kpis.govAccuracyPct != null
+                ? `pack complete · ${kpis.govAccuracyPct}% go/no-go first-try`
+                : "pack complete · go/no-go not yet attempted"
             }
-            detail="per learner / week"
           />
         </section>
 

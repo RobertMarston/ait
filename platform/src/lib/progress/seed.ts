@@ -31,6 +31,7 @@ export function seedState(): ProgressState {
     drills: {},
     lessonBonus: {},
     moduleBonus: {},
+    quizFirstTry: {},
     earnedXp: 0,
     teamXp: SEED_TEAM_XP,
     // Presence tally is seeded (and re-seeded on reset) so the streak reads

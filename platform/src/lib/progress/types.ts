@@ -14,6 +14,14 @@ export interface ScreenRecord {
 /** Per-drill state: best-so-far is what the learner carries forward. */
 export interface DrillRecord {
   attempts: number;
+  /**
+   * Overall score of the very FIRST scored attempt — recorded once and never
+   * updated, so `bestScore - firstScore` measures learning on this drill.
+   * Optional for backward compatibility: drill records persisted before this
+   * field existed have no first-attempt data; treat missing as unknown (never
+   * fake it from lastScore/bestScore).
+   */
+  firstScore?: number;
   bestScore: number;
   bestDimensions: Record<string, number>;
   lastScore: number;
@@ -46,6 +54,14 @@ export interface ProgressState {
   lessonBonus: Record<string, boolean>;
   /** Module-completion bonus banked, keyed by pack id. */
   moduleBonus: Record<string, boolean>;
+  /**
+   * Whether each quiz was answered correctly on the very first check, keyed by
+   * quiz screen id and recorded once at completion. Feeds the manager view's
+   * go/no-go accuracy read. Optional for backward compatibility: states
+   * persisted before this field existed simply have no first-try data (unknown,
+   * not zero).
+   */
+  quizFirstTry?: Record<string, boolean>;
   /** The learner's earned XP (personal total). */
   earnedXp: number;
   /** Team XP — the seeded baseline plus every XP this learner has earned. */
