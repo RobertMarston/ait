@@ -4,6 +4,7 @@ import sample101Json from "@/content/sample-101.json";
 import core101Json from "@/content/core-101.json";
 import core201Json from "@/content/core-201.json";
 import core301Json from "@/content/core-301.json";
+import core401Json from "@/content/core-401.json";
 import electiveAecJson from "@/content/elective-aec.json";
 import addonCopilotJson from "@/content/addon-copilot.json";
 
@@ -27,6 +28,7 @@ const rawPacks = {
   "core-101": core101Json,
   "core-201": core201Json,
   "core-301": core301Json,
+  "core-401": core401Json,
   "elec-aec": electiveAecJson,
   "addon-copilot": addonCopilotJson,
 } as const;

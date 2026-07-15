@@ -9,6 +9,7 @@ export const LEARNING_PATH: PackId[] = [
   "core-101",
   "core-201",
   "core-301",
+  "core-401",
 ];
 
 /** Track label (mono annotation voice) per pack. */
@@ -16,6 +17,7 @@ export const TRACK_NAME: Record<string, string> = {
   "core-101": "Foundations",
   "core-201": "Prompting",
   "core-301": "Governance",
+  "core-401": "Advanced",
 };
 
 /** Rough time-to-complete estimate for goal-gradient framing. */
