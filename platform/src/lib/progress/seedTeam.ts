@@ -82,87 +82,91 @@ export const TEAMMATES: readonly TeammateSeed[] = [
     id: "tm-okafor",
     name: "A. Okafor",
     track: "Prompting",
-    packXp: { "core-101": 420, "core-201": 300 },
+    packXp: { "core-101": 400, "core-201": 250 },
     bestPqs: 81,
     firstPqs: 66,
     govComplete: false,
     govQuiz: null,
     presentDays: 6,
     lastActiveDaysAgo: 0,
-    screensComplete: 44,
+    screensComplete: 41,
     screensThisWeek: 9,
   },
   {
     id: "tm-chen",
     name: "L. Chen",
     track: "Foundations",
-    packXp: { "core-101": 450, "core-201": 60 },
+    // Chen has finished Foundations outright (core-101's full 450) and is
+    // just starting Prompting.
+    packXp: { "core-101": 450, "core-201": 40 },
     bestPqs: 69,
     firstPqs: 61,
     govComplete: false,
     govQuiz: null,
     presentDays: 7,
     lastActiveDaysAgo: 2,
-    screensComplete: 33,
+    screensComplete: 32,
     screensThisWeek: 6,
   },
   {
     id: "tm-ferreira",
     name: "M. Ferreira",
     track: "Prompting",
-    packXp: { "core-101": 300, "core-201": 180 },
+    packXp: { "core-101": 250, "core-201": 150 },
     bestPqs: 76,
     firstPqs: 62,
     govComplete: false,
     govQuiz: null,
     presentDays: 4,
     lastActiveDaysAgo: 0,
-    screensComplete: 30,
+    screensComplete: 25,
     screensThisWeek: 7,
   },
   {
     id: "tm-nwosu",
     name: "S. Nwosu",
     track: "Governance",
-    // Nwosu has finished the whole governance pack (its full 220 base XP) —
-    // the cohort's first go/no-go-ready member.
-    packXp: { "core-101": 150, "core-201": 40, "governance-mini": 220 },
+    // Nwosu has finished the whole governance pack — core-301's full 510
+    // screen XP across its 30 screens — the cohort's first go/no-go-ready
+    // member (and its top contributor, fittingly for the governance lead).
+    packXp: { "core-101": 150, "core-201": 40, "core-301": 510 },
     bestPqs: 71,
     firstPqs: 60,
     govComplete: true,
-    govQuiz: { firstTryCorrect: 7, attempted: 8 },
+    // All 12 of core-301's go/no-go quizzes, 10 correct on the first try.
+    govQuiz: { firstTryCorrect: 10, attempted: 12 },
     presentDays: 5,
     lastActiveDaysAgo: 1,
-    screensComplete: 24,
-    screensThisWeek: 5,
+    screensComplete: 42,
+    screensThisWeek: 6,
   },
   {
     id: "tm-priya",
     name: "D. Priya",
     track: "Foundations",
-    packXp: { "core-101": 130, "core-201": 40 },
+    packXp: { "core-101": 90, "core-201": 20 },
     bestPqs: 58,
     firstPqs: 52,
     govComplete: false,
     govQuiz: null,
     presentDays: 1,
     lastActiveDaysAgo: 9,
-    screensComplete: 11,
+    screensComplete: 7,
     screensThisWeek: 0,
   },
   {
     id: "tm-halvorsen",
     name: "J. Halvorsen",
     track: "Governance",
-    packXp: { "core-101": 250, "core-201": 100, "governance-mini": 60 },
+    packXp: { "core-101": 200, "core-201": 60, "core-301": 90 },
     bestPqs: 74,
     firstPqs: 63,
     govComplete: false,
-    // Partway through governance: 4 of its quizzes attempted so far.
-    govQuiz: { firstTryCorrect: 3, attempted: 4 },
+    // Early in core-301: 5 of its 12 go/no-go quizzes attempted so far.
+    govQuiz: { firstTryCorrect: 4, attempted: 5 },
     presentDays: 3,
     lastActiveDaysAgo: 0,
-    screensComplete: 26,
+    screensComplete: 21,
     screensThisWeek: 8,
   },
 ] as const;
@@ -206,8 +210,8 @@ export const GOVERNANCE_LEVEL = "301";
 
 /**
  * Resolve the governance pack dynamically by level rather than by id: today it
- * is `governance-mini` (level 301); when the full core-301 replaces it on the
- * path, this keeps resolving with no change here.
+ * is `core-301` (which retired the earlier `governance-mini`); if the pack is
+ * ever swapped again at level 301, this keeps resolving with no change here.
  */
 export function resolveGovernancePack(
   packs: PathPackInfo[],
