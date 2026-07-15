@@ -98,6 +98,35 @@ All sources accessed 2026-07-11 or 2026-07-12. Credibility legend: **[OFFICIAL]*
 - https://www.procore.com/library/construction-submittals — **[Industry vendor reference]** Submittals definition/review process.
 - https://www.procore.com/en-gb/library/construction-transmittals — **[Industry vendor reference]** Transmittal definition/audit-trail function. Directly fetched.
 
+## Added during Round 6 curriculum audit (2026-07-14)
+- https://arxiv.org/abs/2201.11903 — **[PAPER]** Wei et al. 2022, canonical chain-of-thought paper. Directly fetched.
+- https://www.anthropic.com/research/reasoning-models-dont-say-think — **[BLOG/OFFICIAL research]** Anthropic CoT-faithfulness study (2025-04-03): stated reasoning frequently unfaithful (hints mentioned ~25%). Directly fetched.
+- https://www.anthropic.com/news/contextual-retrieval — **[BLOG/OFFICIAL]** Anthropic: standard RAG mechanics (chunking, embeddings, semantic retrieval). Directly fetched.
+- https://developers.openai.com/api/docs/guides/reasoning — **[OFFICIAL]** OpenAI reasoning: effort levels, mode:pro; reasoning tokens "billed as output tokens" though invisible. Directly fetched.
+- https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ — **[Practitioner]** Simon Willison's "lethal trifecta" (private data + untrusted content + external communication). Widely cited; attribute by name, not as standards-body consensus. Directly fetched.
+- https://arxiv.org/abs/2406.10279 — **[PAPER]** Spracklen et al. (USENIX Sec 2025): package-hallucination rates (5.2% commercial / 21.7% open-source; 205k unique names). Directly fetched.
+- https://www.theregister.com/2024/03/28/ai_bots_hallucinate_software_packages/ — **[NEWS]** Lanyado/Lasso `huggingface-cli` PoC registration, 15k+ downloads; no known malicious attack at publication.
+- https://arxiv.org/abs/2311.01964 — **[PAPER]** Zhou et al.: benchmark leakage "can dramatically boost the evaluation results." Directly fetched.
+- https://arena.ai/how-it-works — **[OFFICIAL product]** Arena (ex-LMArena; lmarena.ai 301-redirects) crowdsourced pairwise-preference methodology. Directly fetched.
+- https://gdpr-info.eu/art-33-gdpr/ — **[REF/official-law mirror]** GDPR Art. 33: 72-hour authority notification. Directly fetched.
+- https://www.ncsc.gov.uk/ — **[OFFICIAL/gov]** NCSC prompt-injection advisory (2025-12-08): "may never be totally mitigated." Primary URL to pin in browser (E4); corroborated by TechRadar, Malwarebytes, Computer Weekly, Infosecurity Magazine.
+- https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2 — **[OFFICIAL body]** AICPA SOC 2. Not machine-fetched — browser-verify (E4).
+- https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-27001 — **[OFFICIAL]** ISO/IEC 27001 compliance offering (vendor-assurance anchor).
+
+## Added for dossier-401.md (2026-07-14)
+- https://genai.owasp.org/llmrisk/llm01-prompt-injection/ — **[OFFICIAL framework]** OWASP LLM01:2025 Prompt Injection: definition, direct/indirect, mitigations, "no fool-proof prevention." Directly fetched.
+- https://arxiv.org/abs/2302.12173 — **[PAPER]** Greshake et al. 2023, canonical indirect prompt injection paper. Directly fetched.
+- https://www.anthropic.com/engineering/building-effective-agents — **[BLOG/OFFICIAL]** Anthropic: agents vs workflows; checkpoints, guardrails, compounding errors; start simple. Directly fetched.
+- https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking — **[OFFICIAL]** Adaptive thinking, effort levels, budget_tokens deprecation, thinking-token billing. Directly fetched.
+- https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/ — **[Professional body]** ABA coverage of Moffatt v. Air Canada (2024 BCCRT 149) — company liable for chatbot misinformation.
+- https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot — **[Law-firm analysis]** Moffatt v. Air Canada case analysis.
+- https://docs.github.com/en/copilot/responsible-use/chat-in-your-ide — **[OFFICIAL]** GitHub responsible-use: review/validate responsibility, may-be-invalid code warning. Directly fetched. (Older responsible-use URL 404'd — link rot; re-link quarterly.)
+- https://arxiv.org/abs/2211.03622 — **[PAPER]** Perry et al. (CCS 2023): AI-assisted participants wrote less secure code AND were more confident it was secure. Directly fetched.
+- https://developers.openai.com/api/docs/guides/structured-outputs — **[OFFICIAL]** OpenAI Structured Outputs: schema adherence, type-safety; distinct from JSON mode. Directly fetched.
+- https://platform.claude.com/docs/en/test-and-evaluate/develop-tests — **[OFFICIAL]** Anthropic eval methodology: SMART criteria, task distribution + edge cases, grading methods, different-model grader, held-out sets. Directly fetched.
+- https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — **[OFFICIAL/gov]** EU AI Act — RE-FETCHED 2026-07-14: Digital Omnibus high-risk timeline now official (2027-12-02 / 2028-08-02). Resolves dossier appendix gap 9.
+- https://csrc.nist.gov/pubs/sp/800/61/r3/final — **[OFFICIAL/gov]** NIST SP 800-61r3 (April 2025, final): incident-response recommendations aligned to CSF 2.0. Directly fetched.
+
 ## Added during Round 5 curriculum audit (2026-07-14)
 - https://www.uspto.gov/ip-policy/trade-secret-policy — **[OFFICIAL/gov]** USPTO trade-secret definition (three elements incl. reasonable secrecy efforts; EEA 1996, DTSA 2016). Directly fetched.
 - https://support.microsoft.com/en-us/powerpoint/copilot/create-a-new-presentation-with-copilot-in-powerpoint — **[OFFICIAL]** PowerPoint "create presentation from file" (Word doc <24 MB; human review). Content via search corroboration — browser-verify (E4).

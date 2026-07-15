@@ -45,7 +45,7 @@ core level and are billed as an upsell.
 | `core-101`           | core     | 101   | —                        | AI Foundations (the MVP).                    |
 | `core-201`           | core     | 201   | `core-101`               | Prompting Craft.                             |
 | `core-301`           | core     | 301   | `core-101` (201 recommended) | Governance & Judgment — written to full depth (`module-301.md`, 30 screens, XP 510/735). |
-| `core-401`           | core     | 401   | `core-301`               | Advanced/agentic workflows (planned).        |
+| `core-401`           | core     | 401   | `core-301`               | Advanced Practice & Judgment — written to full depth (`module-401.md`, 31 screens, XP 540/765; reconciliation audit pending). |
 | `elec-aec`           | elective | —     | `core-101`               | Industry examples for architecture/eng/construction. |
 | `elec-fun`           | elective | —     | `core-101`               | Cars, bridges, trains — playful practice set. |
 | `elec-genprog`       | elective | —     | `core-201`               | General programming with AI assistants.      |

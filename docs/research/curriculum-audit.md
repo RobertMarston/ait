@@ -586,3 +586,100 @@
 ## Round 5 escalation items
 - **E9 (recommendation requiring Architect/PM buy-in):** the R5-12 consumer-training strengthening changes the pack's governance posture from "unknown, treat as public" to "known: trains by default, Entra flips it off." Strictly better teaching and now fully sourced — but it makes a vendor-behavior claim learners may repeat to IT departments, so the pack team should consciously adopt it (with the monthly refresh guard) rather than have it slipped in by audit.
 - **Carry-overs:** E4 grows by three browser-verify items (PowerPoint-from-file support page; Word referencing Insider blog/support pages; plus the standing OpenAI/HIPAA/chatgpt.com set). E6 (Fable 5 footnote) still open. E8 (AEC vendor-reference posture) still awaiting PM sign-off. E7 freeze held for both documents this round.
+
+---
+
+# Round 6 — module-401 (2026-07-14)
+
+**Scope:** module-401.md, 31 screens, write-frozen. **21 new `[CITE]` markers**, mapped to dossier-401.md (which the author could not anchor to — mapping done this round; new anchors added as dossier-401 §R6-A…R6-K). Checks (a)–(d) from the coordinator covered at the end.
+
+## The author's three flagged uncertainties
+
+### R6-1 — 401-3-6 (the "trifecta") — **flag 1**
+- **Verdict: NEEDS REVISION (attribution + one leg).** My call: **attribute by name** — the framing has a specific, verifiable author: security researcher **Simon Willison**, "the lethal trifecta" (2025-06-16, fetched — dossier-401 §R6-F). Two corrections: (a) the screen's "security practitioners have converged on flagging exactly that combination" becomes "security researcher Simon Willison coined the 'lethal trifecta' for exactly this combination, and the framing is now widely used"; (b) **align the third leg** — Willison's canonical trifecta is private-data access + untrusted-content exposure + **the ability to externally communicate (exfiltrate)**, not generic "ability to act." Suggested combined wording: "untrusted input + access to things worth stealing + a channel to send them out." The screen's Rule 2 ("break the trifecta") survives unchanged and matches Willison's own advice. Source: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/. Do NOT present as standards-body consensus — though OWASP's LLM01 mitigations (least privilege, human approval, content segregation) point the same direction and can be cited alongside (dossier-401 §1.2).
+
+### R6-2 — 401-4-3 (slopsquatting) — **flag 2**
+- **Verdict: NEEDS REVISION (soften one verb, per the verified record).** The strongest available sourcing, now fetched (dossier-401 §R6-G): **peer-reviewed** — Spracklen et al., USENIX Security 2025: ≥5.2% (commercial) / 21.7% (open-source) of generated package references hallucinated; 205,474 unique hallucinated names; "a novel form of package confusion attack" (https://arxiv.org/abs/2406.10279). **Registration evidence** — a security researcher (Bar Lanyado, Lasso Security) registered the hallucinated `huggingface-cli` as a benign PoC; it drew 15,000+ downloads and was referenced by an Alibaba repo — but The Register (2024-03-28) records no known *actual malicious* use at publication. **Corrected wording:** "models can hallucinate package names and APIs that don't exist; researchers have demonstrated registering such names — one hallucinated package drew 15,000+ downloads — and security teams warn attackers can do the same, a supply-chain risk dubbed slopsquatting." The Go deeper's "verify each dependency exists in the official registry AND is the package I think it is" check is exactly right — keep.
+
+### R6-3 — 401-1-1 Go deeper prose ("reasoning tokens billed like output even when hidden") — **flag 3**
+- **Verdict: VERIFIED at both major providers, near-verbatim — no per-provider qualification needed, but attach sources.** OpenAI (fetched): "While reasoning tokens are not visible via the API, they still occupy space in the model's context window and **are billed as output tokens**." Anthropic (dossier-401 §3.2): full thinking billed as output even when display is summarized/omitted ("You are billed for the full thinking process, not the thinking content visible in the response"). "Usually" can stay or tighten to "at the major providers." Sources: https://developers.openai.com/api/docs/guides/reasoning ; https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking.
+
+## Remaining markers
+
+### R6-4 — 401-1-1 (reasoning modes exist; latency/cost trade)
+- **Verdict: SUPPORTED.** Anthropic adaptive-thinking docs (§3.1–3.2: thinking "adds latency and should only be used when it will meaningfully improve answer quality, typically for problems that require multi-step reasoning") + OpenAI reasoning guide ("lower effort favors speed and lower token usage… at higher effort the model thinks more completely"). Resolve to both URLs.
+
+### R6-5 — 401-1-1 Go deeper (provider snapshot)
+- **Verdict: NEEDS REVISION — the snapshot is stale on two of three clauses.** (a) "Anthropic exposes extended thinking with a configurable token budget" — **outdated:** `budget_tokens` is deprecated and 400-errors on current models; current state is **adaptive thinking + effort levels** (§3.1). (b) "OpenAI ships dedicated reasoning models" — imprecise: reasoning is **integrated into the GPT-5.x line** via `reasoning.effort` (none→xhigh) and `reasoning.mode: "pro"` (§R6-D), not separate models. (c) Google clause fine directionally; resolve to https://ai.google.dev/gemini-api/docs/thinking with an E4 tag (official URL; not machine-verified this pass). **Corrected snapshot:** "Anthropic's current models use adaptive thinking with an effort dial; OpenAI's GPT-5.x line has a reasoning-effort setting (plus a 'pro' mode); Gemini offers thinking configuration." The block's own "names and knobs rot fast" disclaimer is doing its job — this is exactly the rot it predicted, caught at audit.
+
+### R6-6 — 401-1-2 (chain-of-thought improves multi-step performance)
+- **Verdict: SUPPORTED.** Wei et al. 2022 fetched (dossier-401 §R6-A): "generating a chain of thought… significantly improves the ability of large language models to perform complex reasoning." Resolve to https://arxiv.org/abs/2201.11903. Consistent with dossier §5.6's audited caveats (current models often reason natively; general instructions can beat prescriptive step lists).
+
+### R6-7 — 401-1-2 (stated reasoning can be unfaithful)
+- **Verdict: SUPPORTED — with Anthropic's own research, fetched (§R6-B).** "Reasoning models don't always say what they think" (2025-04-03): models mentioned decisive hints ~25% of the time (Claude 3.7 Sonnet); "a substantial majority of answers, then, were unfaithful." Resolve to https://www.anthropic.com/research/reasoning-models-dont-say-think. Keep percentages out of learner text (model-generation-specific); the screen's "review material, not proof" framing matches the research's conclusion precisely.
+
+### R6-8 / R6-9 — 401-2-2 + Go deeper (RAG mechanics; embeddings)
+- **Verdict: SUPPORTED.** Anthropic's contextual-retrieval post (fetched, §R6-C) describes exactly the taught pipeline: chunking, "vector embeddings that encode meaning," semantic-similarity retrieval, relevant chunks "added to the prompt." Resolve both markers to https://www.anthropic.com/news/contextual-retrieval (+ the audited context-windows reuse already on-screen). The three failure modes are sound pedagogy consistent with the source's own motivation (traditional RAG's retrieval misses).
+
+### R6-10 — 401-2-3 (agentic systems; elevated oversight)
+- **Verdict: SUPPORTED.** Dossier-401 §2.1–2.2: Anthropic's official agents-vs-workflows definition, checkpoints/guardrails/sandboxing, compounding errors; OWASP "human approval for high-risk actions" (§1.2). Resolve to https://www.anthropic.com/engineering/building-effective-agents + the OWASP page.
+
+### R6-11 — 401-2-3 Go deeper (current agent surfaces)
+- **Verdict: SUPPORTED (composite of officials).** Computer/browser-use: Anthropic computer-use tool docs (referenced in the audited pricing fetch); coding agents: GitHub Copilot coding agent responsible-use docs (R5/dossier-401 §4.1 family); connector/workflow agents: M365 Copilot agents (copilot.md/learn FAQ). The "what can it do without me seeing it first" classifier is pedagogy — apt.
+
+### R6-12 — 401-3-1 (OWASP ranks injection #1)
+- **Verdict: SUPPORTED.** LLM01:2025 — literally the first-ranked risk (dossier-401 §1.1). Resolve to https://genai.owasp.org/llmrisk/llm01-prompt-injection/.
+
+### R6-13 — 401-3-1 Go deeper (shared channel; no reliable escaping)
+- **Verdict: SUPPORTED.** OWASP: inputs work "as long as the model parses them," no fool-proof prevention (§1.3); Greshake: applications "blur the line between data and instructions" (§1.4); NCSC: "there is only ever 'next token'" (§R6-E). The SQL-injection contrast is the NCSC's own explicit comparison — strengthen the resolution by citing it.
+
+### R6-14 — 401-3-2 (indirect injection documented)
+- **Verdict: SUPPORTED.** OWASP (indirect definition) + Greshake et al. (canonical paper, demonstrated against production Bing Chat) + NCSC advisory. Resolve to all three (NCSC with E4 tag).
+
+### R6-15 — 401-3-2 Go deeper (demonstrated attacks + vendor responses)
+- **Verdict: SUPPORTED.** Greshake demonstrated the class against real products; OWASP documents provider mitigations as a defense layer; NCSC's 2025 advisory confirms ongoing vendor/agency response. The screen wisely avoids naming specific patched incidents ("specific incidents age quickly") — keep that design. Resolve to Greshake + OWASP + NCSC.
+
+### R6-16 — 401-3-3 (cannot be fully prevented; layered mitigations)
+- **Verdict: SUPPORTED.** OWASP verbatim ("unclear if there are fool-proof methods of prevention") — direct fetch; NCSC "may never be totally mitigated… reduce the risk and impact instead," and — worth adding to the screen's honesty — NCSC's sharpest line: if residual risk is intolerable, "it may not be a good use case for LLMs." NCSC primary URL on the E4 browser-verify list; position corroborated by four independent outlets.
+
+### R6-17 — 401-4-1 (leaderboards measure general preference)
+- **Verdict: SUPPORTED, with a naming update.** Arena's own methodology page (fetched): crowdsourced pairwise votes on anonymous side-by-side responses, aggregated into rankings — general human preference by construction. **Correction: LMArena has rebranded — lmarena.ai now 301-redirects to arena.ai.** Suggested text: "e.g. Arena (formerly LMArena)." The "may not predict your task" caution is the contrapositive of Anthropic's audited task-specific eval guidance (dossier-401 §6.1). Resolve to https://arena.ai/how-it-works.
+
+### R6-18 — 401-4-1 Go deeper (benchmark contamination)
+- **Verdict: SUPPORTED.** Zhou et al. 2023 (fetched, §R6-H): benchmark leakage "can dramatically boost the evaluation results… unreliable assessment of model performance." Resolve to https://arxiv.org/abs/2311.01964. (Goodhart's-law clause is standard framing — pedagogy, no cite needed.)
+
+### R6-19 — 401-5-1 (SOC 2 / ISO 27001 as standard diligence artifacts)
+- **Verdict: SUPPORTED — thinnest anchor of the round, wording already appropriately modest.** AICPA SOC 2 (canonical URL, E4 browser-verify) + ISO/IEC 27001 via Microsoft's official compliance page + the M365 Copilot privacy page's own compliance list as a live example (dossier-401 §R6-K). The claim is a professional-practice statement, not a spec — the screen's "standard artifacts to request" phrasing is right-sized; do not strengthen.
+
+### R6-20 — 401-5-2 (GDPR Art. 33, 72 hours)
+- **Verdict: SUPPORTED — verbatim.** "Without undue delay and, where feasible, not later than 72 hours after having become aware of it" (https://gdpr-info.eu/art-33-gdpr/, fetched). The screen's paraphrase is accurate, including the "where feasible" nuance being fairly compressed to "clocks can be short."
+
+### R6-21 / R6-22 — 401-5-3 + Go deeper (EU AI Act)
+- **Verdict: SUPPORTED.** In force 2024, first comprehensive AI law, phased, risk-tiered — dossier §6.10 + dossier-401 §7.1 (Digital Omnibus now official). The Go deeper's tier structure matches the official page. **Currency check (coordinator item b): PASSES gracefully** — the module states *no dates at all*, so 2026-08-02's arrival next month cannot stale it; the Go deeper's "deadlines and guidance documents are still landing" is accurate. Optional (not required): a facilitator-note pointing at dossier-401 §7.1's dated timeline (2026-08-02 general applicability; 2027-12-02/2028-08-02 high-risk waves) for delivery-time Q&A. Resolve to https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai (+ eur-lex).
+
+## Coordinator checks
+- **(a) Incident-response lesson (401-5-2): PASSES the thin-source constraint.** The practice-guidance label is present and prominent; the only hard factual claim is GDPR Art. 33 (verified verbatim). NIST is not claimed on-screen — correct. Optional: add "informed by standard incident-response practice (e.g. NIST SP 800-61r3)" to a facilitator note, not learner text.
+- **(b) EU AI Act currency:** passes — see R6-21/22.
+- **(c) Reused audited sources spot-check: PASSES** — 401-1-3 structured outputs (R4-10 ✓), 401-2-2 context windows (R4-3 ✓), 401-2-4 NIST RMF Core (R5-4 ✓), 401-4-3 hallucination paper (R1 ✓); all URLs and framings intact.
+- **(d) Evergreen:** the four factsVersion Go deepers (401-1-1, 401-2-3, 401-3-2, 401-5-3) added to evergreen-strategy.md's named list, plus an Arena-rebrand monitoring note.
+
+## Round 6 corrections list
+1. **401-3-6:** attribute the trifecta to Simon Willison by name (with URL) and align the third leg to external-communication/exfiltration ability (R6-1).
+2. **401-4-3:** soften "attackers have begun registering" → "researchers have demonstrated registering… and security teams warn attackers can do the same" with the USENIX + The Register sources (R6-2).
+3. **401-1-1 Go deeper:** replace the stale provider snapshot — Anthropic adaptive thinking + effort (not token budgets); OpenAI reasoning integrated in GPT-5.x via reasoning.effort (not dedicated models); Gemini clause keeps with E4-tagged URL (R6-5). Attach the two billing sources for the reasoning-tokens sentence (R6-3).
+4. **401-4-1:** "LMArena" → "Arena (formerly LMArena)" with https://arena.ai/how-it-works (R6-17).
+5. **401-3-3 (optional strengthening):** add NCSC's "may not be a good use case for LLMs" line (R6-16).
+6. Marker resolutions for all SUPPORTED items as listed (no other wording changes).
+
+## Round 6 summary table
+
+| Verdict | Count | Items |
+|---|---|---|
+| SUPPORTED | 18 of 21 | R6-4, R6-6…R6-22 (excl. below) |
+| NEEDS REVISION | 3 | R6-1 (trifecta attribution + third leg), R6-2 (slopsquatting verb), R6-5 (stale provider snapshot) |
+| UNSUPPORTED / CONTESTED | 0 | — |
+
+**Notable:** the author's three flagged uncertainties were exactly the three NEEDS REVISION items plus one verified-clean (billing) — good self-calibration. The 401-1-1 Go deeper going stale *before first audit* (budget_tokens → adaptive thinking) is the strongest evidence yet for the factsVersion mechanism: it was written weeks after the API change and still carried the old surface.
+
+## Round 6 escalation items
+- **None new.** All three corrections are directed and mechanical. Carry-overs: **E4** grows by three (NCSC advisory primary URL; AICPA SOC 2 page; ai.google.dev thinking page) on top of the standing set; E6, E8, E9 still awaiting their respective calls; E7 freeze held.
