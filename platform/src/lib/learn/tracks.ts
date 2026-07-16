@@ -10,6 +10,10 @@ export const LEARNING_PATH: PackId[] = [
   "core-201",
   "core-301",
   "core-401",
+  // Electives & add-ons — after the core ladder; each gates only on core-101,
+  // so they unlock as soon as Foundations is done (or immediately in demo mode).
+  "elec-aec",
+  "addon-copilot",
 ];
 
 /** Track label (mono annotation voice) per pack. */
@@ -18,6 +22,8 @@ export const TRACK_NAME: Record<string, string> = {
   "core-201": "Prompting",
   "core-301": "Governance",
   "core-401": "Advanced",
+  "elec-aec": "Elective · AEC",
+  "addon-copilot": "Add-on · Copilot",
 };
 
 /** Rough time-to-complete estimate for goal-gradient framing. */
