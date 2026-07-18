@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { respond } from "@/lib/ai";
+import { getSession } from "@/lib/auth";
 
 /**
  * POST /api/respond
@@ -26,6 +27,13 @@ const bodySchema = z.object({
 });
 
 export async function POST(request: Request) {
+  // Auth gate: on the deployed app (MOCK_AUTH=false) a valid session is required
+  // so this AI endpoint can't be abused for cost once a real API key is live.
+  // In mock auth, getSession() returns the demo user, so local dev is unchanged.
+  if (!(await getSession())) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
   let json: unknown;
   try {
     json = await request.json();
@@ -48,7 +56,8 @@ export async function POST(request: Request) {
     );
     return NextResponse.json(result, { status: 200 });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Response failed.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    // M3: static client error; details stay server-side only.
+    console.error("[api/respond] error:", err);
+    return NextResponse.json({ error: "Request failed." }, { status: 500 });
   }
 }

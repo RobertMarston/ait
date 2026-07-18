@@ -28,7 +28,9 @@ export interface Session {
   user: User;
 }
 
-const SESSION_COOKIE = "scaffold_session";
+export const SESSION_COOKIE = "scaffold_session";
+/** Login-CSRF state/nonce cookie, set at request-link and verified at callback. */
+export const LOGIN_STATE_COOKIE = "scaffold_login_state";
 
 /** The seeded demo user used while MOCK_AUTH is on. */
 export const DEMO_USER: User = {
@@ -69,11 +71,16 @@ export async function getSession(): Promise<Session | null> {
     return { user: DEMO_USER };
   }
 
-  // Real (Cloudflare D1) implementation goes here: read SESSION_COOKIE, look up
-  // the session row in D1 (env.DB), and hydrate the associated user.
-  throw new Error(
-    "Real auth (Cloudflare D1 + magic links) is not implemented yet. Set MOCK_AUTH=true for local dev.",
-  );
+  // Real (Cloudflare D1) implementation: read SESSION_COOKIE, look up the
+  // session row in D1 (env.DB), and hydrate the associated user. Never throws on
+  // a bad/absent cookie — an unauthenticated visitor is simply `null`.
+  const store = await cookies();
+  const sessionId = store.get(SESSION_COOKIE)?.value;
+  if (!sessionId) return null;
+
+  const { getUserBySession } = await import("./magic-link");
+  const user = await getUserBySession(sessionId);
+  return user ? { user } : null;
 }
 
 /**
@@ -97,8 +104,19 @@ export async function signIn(): Promise<Session> {
   );
 }
 
-/** Clear the current session. */
+/** Clear the current session: delete the D1 session row (real mode) + cookie. */
 export async function signOut(): Promise<void> {
   const store = await cookies();
+  const sessionId = store.get(SESSION_COOKIE)?.value;
+
+  if (!isMockAuth() && sessionId) {
+    try {
+      const { deleteSession } = await import("./magic-link");
+      await deleteSession(sessionId);
+    } catch {
+      // Best-effort: still clear the cookie even if the row delete fails.
+    }
+  }
+
   store.delete(SESSION_COOKIE);
 }

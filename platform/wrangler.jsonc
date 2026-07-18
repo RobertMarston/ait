@@ -1,22 +1,59 @@
 {
-  // Cloudflare Workers configuration for Scaffold.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare Workers configuration for Scaffold, deployed via the OpenNext
+  // Cloudflare adapter (@opennextjs/cloudflare). `npm run deploy` builds
+  // `.open-next/` and uploads this Worker.
   //
-  // The Next.js app is intended to deploy to Cloudflare Workers via the
-  // OpenNext adapter (@opennextjs/cloudflare). That adapter is not wired up yet
-  // — see docs/architecture.md — but the D1 binding below is declared now so
-  // the data/auth backend has a stable name (env.DB) to target.
-  //
-  // Fill in database_id after creating the D1 database:
-  //   npx wrangler d1 create scaffold
-  //   npx wrangler d1 execute scaffold --file=./db/schema.sql
-  "name": "scaffold",
+  // D1 (binding DB, database ait-db) is reachable in the Workers runtime via
+  // getCloudflareContext().env.DB (see src/lib/db). It is NOT available under
+  // `next dev` — local dev stays fully mocked (MOCK_AUTH=true in .env.local).
+  "name": "ait-staging",
+  // Custom entrypoint: wraps the OpenNext-generated fetch handler and adds the
+  // scheduled (Cron Trigger) auth-cleanup handler. See cloudflare-worker.ts.
+  "main": "cloudflare-worker.ts",
   "compatibility_date": "2026-07-12",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Surface Worker errors/logs. Tail live with: npx wrangler tail ait-staging
+  "observability": {
+    "enabled": true
+  },
+  // Daily auth-table maintenance (H2): purge spent/expired login tokens and
+  // expired sessions. Cron triggers are free. Runs 03:00 UTC.
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "ait-staging"
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "scaffold",
-      "database_id": ""
+      "database_name": "ait-db",
+      "database_id": "2df829a8-f1df-4165-934d-70ece9908d5b"
     }
-  ]
+  ],
+  // Deployed staging posture (security review, 2026-07-17): staging runs as a
+  // public browsable demo with a MOCKED session and ZERO real-auth attack
+  // surface — the honest posture until a real email provider + rate limiting +
+  // Turnstile land (see docs/architecture.md "Security — before client pilot").
+  //   MOCK_AUTH=true    → mocked demo session; the magic-link routes exist in
+  //                       code (round-trip-tested) but are not the live auth path.
+  //   DEV_MAILBOX=false → the dev mailbox NEVER surfaces a token. It is also
+  //                       structurally forced OFF whenever MOCK_AUTH!=='true'
+  //                       (request-link route), so this can't be re-opened by a
+  //                       var slip.
+  //   MOCK_AI=true      → mock AI; flip to false only after
+  //                       `wrangler secret put ANTHROPIC_API_KEY`.
+  "vars": {
+    "MOCK_AI": "true",
+    "MOCK_AUTH": "true",
+    "DEV_MAILBOX": "false"
+  }
 }

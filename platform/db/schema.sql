@@ -1,23 +1,32 @@
 -- Scaffold data model (Cloudflare D1 / SQLite).
 --
--- Placeholder schema for the planned D1 backend. Apply with:
---   npx wrangler d1 execute scaffold --file=./db/schema.sql
+-- Apply remotely (staging) with:
+--   npx wrangler d1 execute ait-db --remote --file=./db/schema.sql
 --
--- Auth is passwordless (magic links): a sign-in mints a one-time token row,
--- and consuming the link creates a session row. The session cookie set by
--- src/lib/auth holds the session id.
+-- Multi-tenant learning platform. Auth is passwordless (magic links): a sign-in
+-- mints a one-time login_tokens row (only a SHA-256 hash of the token is stored),
+-- and consuming the link creates a sessions row. The scaffold_session cookie set
+-- by src/lib/auth holds the session id.
+--
+-- Statements are idempotent (IF NOT EXISTS / INSERT OR IGNORE) so re-applying the
+-- file is safe.
+
+-- ─────────────────────────────────────────────────────────── Tenancy & identity
 
 CREATE TABLE IF NOT EXISTS tenants (
-  id         TEXT PRIMARY KEY,
-  name       TEXT NOT NULL,
-  created_at INTEGER NOT NULL DEFAULT (unixepoch())
+  id            TEXT PRIMARY KEY,
+  name          TEXT NOT NULL,
+  branding      TEXT,               -- JSON: { logo, colors, ... }
+  enabled_packs TEXT,               -- JSON array of content-pack ids
+  created_at    INTEGER NOT NULL DEFAULT (unixepoch())
 );
 
 CREATE TABLE IF NOT EXISTS teams (
-  id         TEXT PRIMARY KEY,
-  tenant_id  TEXT NOT NULL REFERENCES tenants(id),
-  name       TEXT NOT NULL,
-  created_at INTEGER NOT NULL DEFAULT (unixepoch())
+  id               TEXT PRIMARY KEY,
+  tenant_id        TEXT NOT NULL REFERENCES tenants(id),
+  name             TEXT NOT NULL,
+  structure_choice TEXT,            -- team's chosen building/structure metaphor
+  created_at       INTEGER NOT NULL DEFAULT (unixepoch())
 );
 
 CREATE TABLE IF NOT EXISTS users (
@@ -26,22 +35,105 @@ CREATE TABLE IF NOT EXISTS users (
   team_id    TEXT NOT NULL REFERENCES teams(id),
   email      TEXT NOT NULL UNIQUE,
   name       TEXT NOT NULL,
-  xp         INTEGER NOT NULL DEFAULT 0,
+  role       TEXT NOT NULL DEFAULT 'learner'
+               CHECK (role IN ('learner', 'manager', 'admin')),
   created_at INTEGER NOT NULL DEFAULT (unixepoch())
 );
 
--- One-time magic-link tokens.
-CREATE TABLE IF NOT EXISTS login_tokens (
-  token      TEXT PRIMARY KEY,
-  email      TEXT NOT NULL,
-  expires_at INTEGER NOT NULL,
-  consumed   INTEGER NOT NULL DEFAULT 0
+CREATE INDEX IF NOT EXISTS idx_users_tenant ON users(tenant_id);
+CREATE INDEX IF NOT EXISTS idx_users_team   ON users(team_id);
+
+-- Federated identities for future OIDC / SSO. A user may have several (one per
+-- provider). `subject` is the provider's stable subject id for the user.
+CREATE TABLE IF NOT EXISTS identities (
+  user_id    TEXT NOT NULL REFERENCES users(id),
+  provider   TEXT NOT NULL,
+  subject    TEXT NOT NULL,
+  created_at INTEGER NOT NULL DEFAULT (unixepoch()),
+  UNIQUE (provider, subject)
 );
 
--- Active sessions (session id is stored in the session cookie).
+CREATE INDEX IF NOT EXISTS idx_identities_user ON identities(user_id);
+
+-- ─────────────────────────────────────────────────────────────────────── Auth
+
+-- One-time magic-link tokens. Only the SHA-256 hash of the token is stored, so a
+-- database leak never yields a usable link. email is kept for the (rare) case a
+-- token is minted before a user row exists; user_id is the resolved user.
+CREATE TABLE IF NOT EXISTS login_tokens (
+  token_hash TEXT PRIMARY KEY,
+  user_id    TEXT REFERENCES users(id),
+  email      TEXT NOT NULL,
+  expires_at INTEGER NOT NULL,
+  used_at    INTEGER,
+  -- SHA-256 of the login-CSRF state/nonce; the callback requires the matching
+  -- scaffold_login_state cookie (login-CSRF / session-fixation defense).
+  state_hash TEXT,
+  created_at INTEGER NOT NULL DEFAULT (unixepoch())
+);
+
+CREATE INDEX IF NOT EXISTS idx_login_tokens_email ON login_tokens(email);
+
+-- Active sessions (session id is stored in the scaffold_session cookie).
 CREATE TABLE IF NOT EXISTS sessions (
   id         TEXT PRIMARY KEY,
   user_id    TEXT NOT NULL REFERENCES users(id),
   expires_at INTEGER NOT NULL,
   created_at INTEGER NOT NULL DEFAULT (unixepoch())
 );
+
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+
+-- ─────────────────────────────────────────────────────── Progress (schema only)
+--
+-- Schema is provisioned this wave, but the app still reads/writes progress via
+-- localStorage (see src/lib/progress). These tables are the D1 target the store
+-- swaps onto later; nothing writes to them yet.
+
+CREATE TABLE IF NOT EXISTS screen_progress (
+  user_id      TEXT NOT NULL REFERENCES users(id),
+  screen_id    TEXT NOT NULL,
+  completed_at INTEGER,
+  xp           INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, screen_id)
+);
+
+-- DOCTRINE: No prompt-text column by design — learner prompt bodies are never
+-- persisted (data-minimization commitment, 2026-07-17). Do not add one.
+CREATE TABLE IF NOT EXISTS drill_attempts (
+  user_id     TEXT NOT NULL REFERENCES users(id),
+  screen_id   TEXT NOT NULL,
+  first_score INTEGER,
+  best_score  INTEGER,
+  last_score  INTEGER,
+  dimensions  TEXT,                 -- JSON: per-dimension scores (numbers only)
+  attempts    INTEGER NOT NULL DEFAULT 0,
+  updated_at  INTEGER NOT NULL DEFAULT (unixepoch()),
+  PRIMARY KEY (user_id, screen_id)
+);
+
+CREATE TABLE IF NOT EXISTS quiz_results (
+  user_id          TEXT NOT NULL REFERENCES users(id),
+  screen_id        TEXT NOT NULL,
+  first_try_correct INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, screen_id)
+);
+
+CREATE TABLE IF NOT EXISTS presence (
+  user_id TEXT NOT NULL REFERENCES users(id),
+  day     TEXT NOT NULL,            -- DATE as ISO 'YYYY-MM-DD'
+  UNIQUE (user_id, day)
+);
+
+-- ──────────────────────────────────────────────────────────────────────── Seed
+-- Demo tenant / team / learner, consistent with DEMO_USER in src/lib/auth.
+
+INSERT OR IGNORE INTO tenants (id, name, branding, enabled_packs) VALUES
+  ('tenant-demo', 'Demo Tenant', '{}',
+   '["core-101","core-201","core-301","core-401","addon-copilot","elective-aec"]');
+
+INSERT OR IGNORE INTO teams (id, tenant_id, name, structure_choice) VALUES
+  ('team-demo', 'tenant-demo', 'Bridge Div. East', NULL);
+
+INSERT OR IGNORE INTO users (id, tenant_id, team_id, email, name, role) VALUES
+  ('user-demo', 'tenant-demo', 'team-demo', 'demo@scaffold.dev', 'Demo Learner', 'learner');
