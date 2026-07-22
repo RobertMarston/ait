@@ -49,18 +49,49 @@ export interface JudgeResult {
   feedback: string;
 }
 
+let warnedMockCoupling = false;
+
 /**
  * Whether the AI seam is running on deterministic mocks (no API key, no network).
  * Exported so route handlers can tell the client — e.g. the token visualizer
  * hides its "Claude actually counts" line in mock mode so no vendor name is ever
  * attached to a simulated number (learner-ui.md §5.1c).
+ *
+ * STRUCTURAL COUPLING (HIGH-1) — real AI spend requires real auth. This mirrors
+ * the DEV_MAILBOX↔MOCK_AUTH guard: whenever auth is mocked (MOCK_AUTH==='true'),
+ * every visitor shares the anonymous `user-demo` session and its single budget
+ * bucket, so running the real model would be anonymous real Anthropic spend +
+ * a trivial DoS of the shared cap. So mock AUTH forces mock AI regardless of
+ * MOCK_AI: a config slip (MOCK_AI=false while MOCK_AUTH=true) can never reach the
+ * real model. Real AI runs ONLY when MOCK_AI=false AND MOCK_AUTH=false together.
  */
 export function isMockAi(): boolean {
-  return process.env.MOCK_AI === "true";
+  const mockAuth = process.env.MOCK_AUTH === "true";
+  const mockAi = process.env.MOCK_AI === "true";
+  if (mockAuth && !mockAi && !warnedMockCoupling) {
+    warnedMockCoupling = true;
+    console.warn(
+      "[ai] MOCK_AI=false with MOCK_AUTH=true is unsafe (real spend behind the " +
+        "shared anonymous demo session); forcing mock AI. Set MOCK_AUTH=false to " +
+        "enable real AI.",
+    );
+  }
+  return mockAi || mockAuth;
 }
 
 let cachedClient: Anthropic | null = null;
 function client(): Anthropic {
+  // Hard structural backstop for HIGH-1: never even construct the real Anthropic
+  // client while auth is mocked. This path is unreachable in normal operation
+  // (isMockAi() forces mock under mock auth so every capability returns mock
+  // before reaching here), but it guarantees the invariant if a future code path
+  // ever forgets the isMockAi() check.
+  if (process.env.MOCK_AUTH === "true") {
+    throw new Error(
+      "Refusing to use the real Anthropic model while MOCK_AUTH=true. Real AI " +
+        "requires real auth (set MOCK_AUTH=false and MOCK_AI=false together).",
+    );
+  }
   if (!cachedClient) {
     const apiKey = process.env.ANTHROPIC_API_KEY;
     if (!apiKey) {

@@ -110,7 +110,10 @@ export async function POST(request: Request) {
     if (user && !cooling) {
       const token = await createLoginToken(user.id, email, state);
       const origin = new URL(request.url).origin;
-      const link = `${origin}/api/auth/callback?token=${token}`;
+      // Gate M1-full: the token rides in the URL *fragment*, so it is never sent
+      // to the server, never logged, and never leaked via Referer. /auth/verify
+      // reads the fragment client-side and POSTs the token to the callback.
+      const link = `${origin}/auth/verify#token=${token}`;
       await sendMagicLink(email);
       if (devMailboxEnabled()) devLink = link;
     } else {

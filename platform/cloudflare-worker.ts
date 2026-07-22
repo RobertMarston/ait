@@ -35,8 +35,15 @@ export default {
           )
             .bind(now)
             .run();
+          // AI-budget counters (gate M2): drop buckets older than a day; only
+          // the current minute/day windows are ever consulted.
+          const counters = await env.DB.prepare(
+            "DELETE FROM usage_counters WHERE window_start < ?1",
+          )
+            .bind(now - 86_400)
+            .run();
           console.log(
-            `[cron] auth cleanup: removed ${tokens.meta.changes ?? 0} tokens, ${sessions.meta.changes ?? 0} sessions`,
+            `[cron] auth cleanup: removed ${tokens.meta.changes ?? 0} tokens, ${sessions.meta.changes ?? 0} sessions, ${counters.meta.changes ?? 0} usage counters`,
           );
         } catch (err) {
           console.error("[cron] auth cleanup failed:", err);

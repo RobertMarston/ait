@@ -84,6 +84,28 @@ CREATE TABLE IF NOT EXISTS sessions (
 
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 
+-- ───────────────────────────────────────────────────── AI spend budget (gate M2)
+--
+-- Per-user rate-limit + daily-budget counters for the AI routes (/api/judge,
+-- /api/respond, /api/count-tokens). Keyed by the session-derived user_id (never
+-- a caller-supplied id). `scope` names a bucket ('model-min', 'model-day',
+-- 'count-min', 'count-day'); `window_start` is the epoch-second start of that
+-- bucket's rolling window. Each request does one atomic UPSERT that increments
+-- request_count/token_estimate and RETURNs the new totals (SQLite serializes
+-- writes, so the count can't be undercounted under concurrency — this is why the
+-- counter lives in D1, not eventually-consistent KV). Old rows are pruned by the
+-- daily auth-cleanup cron (see cloudflare-worker.ts).
+CREATE TABLE IF NOT EXISTS usage_counters (
+  user_id        TEXT NOT NULL,
+  scope          TEXT NOT NULL,
+  window_start   INTEGER NOT NULL,
+  request_count  INTEGER NOT NULL DEFAULT 0,
+  token_estimate INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, scope, window_start)
+);
+
+CREATE INDEX IF NOT EXISTS idx_usage_counters_window ON usage_counters(window_start);
+
 -- ─────────────────────────────────────────────────────── Progress (schema only)
 --
 -- Schema is provisioned this wave, but the app still reads/writes progress via

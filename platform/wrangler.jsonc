@@ -49,8 +49,14 @@
   //                       structurally forced OFF whenever MOCK_AUTH!=='true'
   //                       (request-link route), so this can't be re-opened by a
   //                       var slip.
-  //   MOCK_AI=true      → mock AI; flip to false only after
-  //                       `wrangler secret put ANTHROPIC_API_KEY`.
+  //   MOCK_AI=true      → mock AI. Flip to false ONLY together with
+  //                       MOCK_AUTH=false (never MOCK_AI=false alone) and only
+  //                       after `wrangler secret put ANTHROPIC_API_KEY`. Real AI
+  //                       spend requires real auth: under MOCK_AUTH=true every
+  //                       visitor shares the anonymous user-demo session + budget
+  //                       bucket, so the AI seam STRUCTURALLY forces mock while
+  //                       auth is mocked (src/lib/ai isMockAi()/client()), making
+  //                       a MOCK_AI=false-alone slip a no-op rather than exposure.
   "vars": {
     "MOCK_AI": "true",
     "MOCK_AUTH": "true",

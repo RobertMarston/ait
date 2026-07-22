@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { respond } from "@/lib/ai";
 import { getSession } from "@/lib/auth";
+import { enforceBudget, estimateTokens } from "@/lib/ai/budget";
 
 /**
  * POST /api/respond
@@ -30,7 +31,8 @@ export async function POST(request: Request) {
   // Auth gate: on the deployed app (MOCK_AUTH=false) a valid session is required
   // so this AI endpoint can't be abused for cost once a real API key is live.
   // In mock auth, getSession() returns the demo user, so local dev is unchanged.
-  if (!(await getSession())) {
+  const session = await getSession();
+  if (!session) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
@@ -46,6 +48,20 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: "Invalid request.", issues: z.treeifyError(parsed.error) },
       { status: 400 },
+    );
+  }
+
+  // Per-user AI spend budget (gate M2). Identity is the session user id, never
+  // caller-supplied. Over budget → 429 with Retry-After before any model call.
+  const budget = await enforceBudget(
+    session.user.id,
+    "model",
+    estimateTokens(parsed.data.prompt, 700),
+  );
+  if (!budget.ok) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(budget.retryAfter ?? 60) } },
     );
   }
 
